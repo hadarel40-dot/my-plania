@@ -91,7 +91,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 
 .scene{background:#1a1412!important}
 .vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,8,6,.55) 0%,rgba(15,8,6,0) 30%,rgba(15,8,6,0) 60%,rgba(15,8,6,.6) 100%)}
-.dim{position:absolute;inset:0;background:rgba(25,12,10,.35)}
+.dim{position:absolute;inset:0;background:rgba(25,12,10,.42)}
 .bg.blur{filter:blur(22px) brightness(.9)}
 .cap{position:absolute;left:40px;right:40px;text-align:center;z-index:6}
 .cap>div{margin:12px 0}
@@ -140,7 +140,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 <body>
 <!-- 1 -->
 <section class="scene" data-start="0" data-end="3.4">
-  <img class="bg" data-clip="S01" data-n="105" data-kb="1.0,1.06">
+  <img class="bg" data-seq="C01_0:0.00:1.70:51|C01_1:1.70:1.80:54" data-kb="1.0,1.06">
   <div class="vig"></div>
   <div class="cap" style="top:300px">
     <div class="a" data-in="0.1"><span class="hl cr">כמה פעמים רצית</span></div>
@@ -151,7 +151,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 
 <!-- 2 -->
 <section class="scene" data-start="3.3" data-end="6.7">
-  <img class="bg" data-clip="S02" data-n="105" data-kb="1.0,1.06">
+  <img class="bg" data-seq="C02_0:0.00:1.20:35|C02_1:1.20:1.20:36|C02_2:2.40:1.20:36" data-kb="1.0,1.06">
   <div class="vig"></div>
   <div class="a chip2" data-in="0.1" data-anim="pop" style="top:300px;right:70px;rotate:-4deg">🌐 לבנות אתר</div>
   <div class="a chip2" data-in="0.55" data-anim="pop" style="top:540px;left:60px;rotate:3deg">📄 דף נחיתה</div>
@@ -163,7 +163,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 
 <!-- 3 price -->
 <section class="scene" data-start="6.6" data-end="9.9">
-  <img class="bg" data-clip="S03" data-n="102" data-kb="1.0,1.06">
+  <img class="bg" data-seq="C03_0:0.00:3.40:102" data-kb="1.0,1.06">
   <div class="vig"></div>
   <div class="a price2" data-in="0.25" data-anim="pop" style="rotate:-4deg"><span data-count="0,8500,0.3,1.4"></span> ₪</div>
   <div class="a stk" data-in="0.6" data-anim="fly" style="top:560px;left:640px;font-size:110px">💸</div>
@@ -177,7 +177,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 
 <!-- 4 next thing -->
 <section class="scene" data-start="9.8" data-end="14.1">
-  <img class="bg" data-clip="S04" data-n="132" data-kb="1.0,1.06">
+  <img class="bg" data-seq="C04_0:0.00:4.40:132" data-kb="1.0,1.06">
   <div class="vig"></div>
   <div class="cap" style="top:330px">
     <div class="a" data-in="0.1"><span class="hl cr strike-wrap">זה כבר לא העתיד<i class="strike a" data-in="0.9" data-anim="draw"></i></span></div>
@@ -188,7 +188,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 
 <!-- 5 race up -->
 <section class="scene" data-start="14" data-end="17.7">
-  <img class="bg" data-clip="S05" data-n="114" data-kb="1.0,1.06">
+  <img class="bg" data-seq="C05_0:0.00:1.85:54|C05_1:1.85:1.95:61" data-kb="1.0,1.06">
   <div class="vig"></div>
   <div class="cap" style="top:280px">
     <div class="a" data-in="0.1"><span class="hl cr">עסקים שכבר משתמשים בזה</span></div>
@@ -202,7 +202,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 
 <!-- 6 falling behind -->
 <section class="scene" data-start="17.6" data-end="21.1">
-  <img class="bg" data-clip="S06" data-n="108" data-kb="1.0,1.06">
+  <img class="bg" data-seq="C06_0:0.00:1.80:57|C06_1:1.80:1.80:54" data-kb="1.0,1.06">
   <div class="vig"></div>
   <div class="days">
     <span class="a" data-in="0.2" data-anim="pop">יום 1</span><span class="a" data-in="0.5" data-anim="pop">יום 2</span><span class="a" data-in="0.8" data-anim="pop">יום 3</span><span class="a" data-in="1.1" data-anim="pop">יום 4…</span>
@@ -215,7 +215,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 
 <!-- 7 about -->
 <section class="scene" data-start="21" data-end="24.9">
-  <img class="bg" data-clip="S07" data-n="120" data-kb="1.0,1.06">
+  <img class="bg" data-seq="C07_0:0.00:2.00:60|C07_1:2.00:2.00:61" data-kb="1.0,1.06">
   <div class="vig"></div>
   <div class="cap" style="top:260px">
     <div class="a" data-in="0.1"><span class="hl cr">בדיוק בשביל זה בניתי</span></div>
@@ -229,7 +229,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 
 <!-- 8 Claude tailored -->
 <section class="scene" data-start="24.8" data-end="28.9">
-  <img class="bg blur" data-clip="S08" data-n="126" data-kb="1.12,1.18">
+  <img class="bg" data-seq="C08_0:0.00:4.20:126" data-kb="1.12,1.18">
   <div class="dim"></div>
   <div class="cap" style="top:170px">
     <div class="a" data-in="0.1"><span class="hl cr">נלמד להתאים את ה־AI</span></div>
@@ -252,7 +252,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 
 <!-- 9 posts -->
 <section class="scene" data-start="28.8" data-end="31.6">
-  <img class="bg blur" data-clip="S09" data-n="87" data-kb="1.12,1.18">
+  <img class="bg" data-seq="C09_0:0.00:2.90:88" data-kb="1.12,1.18">
   <div class="dim"></div>
   <div class="cap" style="top:190px"><div class="a" data-in="0.1"><span class="hl big2">🎨 פוסטים וקרוסלות</span></div></div>
   <div class="posts">
@@ -267,7 +267,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 
 <!-- 10 website -->
 <section class="scene" data-start="31.5" data-end="34.8">
-  <img class="bg blur" data-clip="S10" data-n="102" data-kb="1.12,1.18">
+  <img class="bg" data-seq="C10_0:0.00:3.40:100" data-kb="1.12,1.18">
   <div class="dim"></div>
   <div class="cap" style="top:150px"><div class="a" data-in="0.1"><span class="hl big2">🌐 אתר לעסק</span></div></div>
   <div class="a phone" data-in="0.2" data-anim="phone"><div class="scr"><img class="recimg" data-clip2="REC_site,111,0.3,3.0"></div></div>
@@ -276,7 +276,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 
 <!-- 11 content -->
 <section class="scene" data-start="34.7" data-end="37.1">
-  <img class="bg" data-clip="S11" data-n="75" data-kb="1.0,1.06">
+  <img class="bg" data-seq="C11_0:0.00:2.50:76" data-kb="1.0,1.06">
   <div class="vig"></div>
   <div class="cap" style="top:300px"><div class="a" data-in="0.1"><span class="hl big2">🎬 יצירת תוכן</span></div><div class="a" data-in="0.4"><span class="hl cr">שנראה ונשמע כמוך</span></div></div>
   <div class="a editor" data-in="0.5" data-anim="card">
@@ -289,7 +289,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 
 <!-- 12 automations -->
 <section class="scene" data-start="37" data-end="39.6">
-  <img class="bg blur" data-clip="S12" data-n="81" data-kb="1.12,1.18">
+  <img class="bg" data-seq="C12_0:0.00:2.70:81" data-kb="1.12,1.18">
   <div class="dim"></div>
   <div class="cap" style="top:220px"><div class="a" data-in="0.05"><span class="hl big2">⚡ אוטומציות</span></div><div class="a" data-in="0.3"><span class="hl cr">שחוסכות לך המון זמן</span></div></div>
   <div class="notifs">
@@ -301,7 +301,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 
 <!-- 13 forever -->
 <section class="scene" data-start="39.5" data-end="42.8">
-  <img class="bg" data-clip="S13" data-n="102" data-kb="1.0,1.06">
+  <img class="bg" data-seq="C13_0:0.00:1.60:48|C13_1:1.60:1.80:57" data-kb="1.0,1.06">
   <div class="vig"></div>
   <div class="cap" style="top:1180px">
     <div class="a" data-in="0.2"><span class="hl cr">ואת יוצאת עם ידע וכלים</span></div>
@@ -311,7 +311,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 
 <!-- 14 CTA -->
 <section class="scene" data-start="42.7" data-end="50">
-  <img class="bg blur" data-clip="S14" data-n="222" data-kb="1.12,1.18">
+  <img class="bg" data-seq="C14_0:0.00:2.50:75|C14_1:2.50:2.50:76|C14_2:5.00:2.50:75" data-kb="1.12,1.18">
   <div class="dim" style="background:rgba(30,12,12,.45)"></div>
   <div class="a phone sm" data-in="0.1" data-anim="phone"><div class="scr"><img src="shots/signup.png" data-y="0,-2600,0.8,6"></div></div>
   <div class="cap" style="top:120px">
@@ -365,7 +365,15 @@ window.render = async function(t){
       const [px,py] = (sc.bg.dataset.pan||'0,0').split(',').map(Number);
       const k = (k0 + (k1-k0)*p) * (1 + 0.08*(1-ease(L/0.35)));
       sc.bg.style.transform = `translate(${px*p}px,${py*p}px) scale(${k})`;
-      if (sc.bg.dataset.clip){
+      if (sc.bg.dataset.seq){
+        const segs = sc.bg.dataset.seq.split('|').map(x=>{const [d,st,du,n]=x.split(':'); return {d,st:+st,du:+du,n:+n};});
+        let sg = segs[segs.length-1]; for (const g of segs){ if (L < g.st + g.du){ sg = g; break; } }
+        const Lc = Math.max(0, L - sg.st);
+        const i = Math.min(sg.n, Math.max(1, Math.floor(Lc*30 + 0.001) + 1));
+        setSrc(sc.bg, `frames/${sg.d}/f_${String(i).padStart(4,'0')}.jpg`);
+        const kk = (k0 + (k1-k0)*p) * (1 + 0.07*(1-ease(Lc/0.3)));
+        sc.bg.style.transform = `translate(${px*p}px,${py*p}px) scale(${kk})`;
+      } else if (sc.bg.dataset.clip){
         const n = +sc.bg.dataset.n;
         const i = Math.min(n, Math.max(1, Math.floor(L * 30 + 0.001) + 1));
         setSrc(sc.bg, `frames/${sc.bg.dataset.clip}/f_${String(i).padStart(4,'0')}.jpg`);
