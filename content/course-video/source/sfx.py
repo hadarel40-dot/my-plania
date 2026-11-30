@@ -1,5 +1,5 @@
 import json, sys, wave, numpy as np
-sr=44100; T=44.5; N=int(sr*T); out=np.zeros((N,2))
+sr=44100; T=45.2; N=int(sr*T); out=np.zeros((N,2))
 rng=np.random.default_rng(7)
 def tt(d): return np.arange(int(sr*d))/sr
 def bandnoise(d,lo,hi):
@@ -56,6 +56,6 @@ for e in ev:
         add(chaching(),t+1.45)
 # clock tick-tock over the "every day" scene
 x=17.1; i=0
-while x<20.8: add(tick(1500 if i%2==0 else 1100),x,0.1 if i%2==0 else -0.1,0.9); x+=0.5; i+=1
+while x<20.3: add(tick(1500 if i%2==0 else 1100),x,0.1 if i%2==0 else -0.1,0.9); x+=0.5; i+=1
 pk=np.abs(out).max(); out=out*min(1.0,0.6/pk)
 w=wave.open(sys.argv[2],'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((out*32767).astype(np.int16).tobytes()); w.close(); print('peak',pk)
