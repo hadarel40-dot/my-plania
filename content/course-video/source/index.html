@@ -71,40 +71,44 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 .s3 b{background:none!important;color:#faf6f1;font-size:28px;height:auto!important;width:auto!important;margin-bottom:12px!important;direction:rtl;text-align:right}
 .s3 span{display:block;height:90px;border-radius:10px}
 .s3{padding:18px 20px!important}
+.scene{background:var(--cream)}
+.big,.mid{color:var(--wine)}
+.frame{position:absolute;border-radius:46px;overflow:hidden;border:16px solid #fff;box-shadow:0 30px 70px rgba(94,29,29,.22),0 6px 18px rgba(94,29,29,.10);background:#eee}
+.card{background:#fff!important;box-shadow:0 26px 70px rgba(94,29,29,.20)!important;bottom:140px!important}
+.tag{top:120px!important;z-index:5}
 </style>
 </head>
 <body>
-
-<!-- S1 hook: handwritten "מה אוכלים" -->
+<!-- S1 hook -->
 <section class="scene" data-start="0" data-end="3.6">
-  <img class="bg" src="img/IMG_7917.jpg" data-kb="1.12,1.0" data-pan="0,20">
-  <div class="shade top"></div>
-  <div class="wrap light" style="top:250px">
-    <div class="a kicker" data-in="0.15">בעלת עסק, אמא, בעלת בית</div>
-    <div class="a big" data-in="0.55" style="margin-top:26px">ועושה הכול לבד?</div>
+  <div class="blob" style="width:760px;height:760px;background:var(--rose);top:-200px;left:-260px;opacity:.7" data-float="1"></div><div class="blob" style="width:600px;height:600px;background:#f1e3d6;bottom:-160px;right:-200px" data-float="2"></div>
+  <div class="wrap" style="top:190px">
+    <div class="a kicker" data-in="0.15" style="color:var(--muted)">בעלת עסק, אמא, בעלת בית</div>
+    <div class="a big" data-in="0.5" style="margin-top:18px">ועושה הכול לבד?</div>
   </div>
+  <div class="frame a" data-in="0.35" data-anim="pop" style="top:620px;left:150px;width:780px;height:1080px;rotate:-3deg"><img class="bg" src="img/IMG_7917.jpg" data-kb="1.12,1.0" data-pan="0,20"></div>
 </section>
 
-<!-- S2 shopping list, words pop -->
+<!-- S2 -->
 <section class="scene" data-start="3.4" data-end="6.9">
-  <img class="bg" src="img/IMG_5289.jpg" data-kb="1.0,1.1" data-pan="0,-20">
-  <div class="shade"></div>
-  <div class="wrap light" style="top:1260px">
+  <div class="blob" style="width:640px;height:640px;background:var(--rose);top:-180px;right:-240px;opacity:.6" data-float="3"></div><div class="blob" style="width:560px;height:560px;background:#f1e3d6;bottom:-120px;left:-220px" data-float="4"></div>
+  <div class="wrap" style="top:150px">
     <div class="mid">
-      <span class="a word" data-in="0.15">סרטונים.</span><span class="a word" data-in="0.55">אתר.</span><br>
-      <span class="a word" data-in="0.95">דוחות.</span><span class="a word" data-in="1.35">מצגות.</span>
+      <span class="a word" data-in="0.15">סרטונים.</span><span class="a word" data-in="0.5">אתר.</span><br>
+      <span class="a word" data-in="0.85">דוחות.</span><span class="a word" data-in="1.2">מצגות.</span>
     </div>
-    <div class="a body" data-in="1.9" style="margin-top:30px">והכול נשאר עלייך.</div>
+    <div class="a body" data-in="1.7" style="margin-top:20px">והכול נשאר עלייך.</div>
   </div>
+  <div class="frame a" data-in="0.25" data-anim="pop" style="top:700px;left:200px;width:680px;height:1000px;rotate:3deg"><img class="bg" src="img/IMG_5289.jpg" data-kb="1.0,1.1" data-pan="0,-20"></div>
 </section>
 
-<!-- S3 laptop -->
+<!-- S3 -->
 <section class="scene" data-start="6.7" data-end="10.1">
-  <img class="bg" src="img/IMG_7939.jpg" data-kb="1.15,1.02" data-pan="0,-30">
-  <div class="shade"></div>
-  <div class="wrap light" style="bottom:300px">
-    <div class="a mid" data-in="0.2">כל משימה כזו לוקחת שעות.</div>
-    <div class="a body" data-in="0.9" style="margin-top:24px">או עולה כסף שלא תמיד יש בתקציב.<br>והרעיונות מחכים לזמן שלא מגיע.</div>
+  <div class="blob" style="width:760px;height:760px;background:var(--rose);top:-200px;left:-260px;opacity:.7" data-float="1"></div><div class="blob" style="width:600px;height:600px;background:#f1e3d6;bottom:-160px;right:-200px" data-float="2"></div>
+  <div class="frame a" data-in="0.05" data-anim="pop" style="top:190px;left:130px;width:820px;height:1040px;rotate:-2deg"><img class="bg" src="img/IMG_7939.jpg" data-kb="1.15,1.02" data-pan="0,-30"></div>
+  <div class="wrap" style="top:1330px">
+    <div class="a mid" data-in="0.3">כל משימה כזו לוקחת שעות.</div>
+    <div class="a body" data-in="0.9" style="margin-top:20px">או עולה כסף שלא תמיד יש בתקציב.<br>והרעיונות מחכים לזמן שלא מגיע.</div>
   </div>
 </section>
 
@@ -137,7 +141,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 
 <!-- S5-S9 capabilities -->
 <section class="scene" data-start="17.2" data-end="19.8">
-  <img class="bg" data-clip="IMG_6893" data-n="88" data-kb="1.04,1.12">
+  <div class="blob" style="width:760px;height:760px;background:var(--rose);top:-200px;left:-260px;opacity:.7" data-float="1"></div><div class="blob" style="width:600px;height:600px;background:#f1e3d6;bottom:-160px;right:-200px" data-float="2"></div><div class="frame a" data-in="0.05" data-anim="pop" style="top:240px;left:130px;width:820px;height:920px;rotate:2.5deg"><img class="bg" data-clip="IMG_6893" data-n="88" data-kb="1.04,1.12"></div>
   <div class="tag a" data-in="0.1">מה אפשר לעשות עם Claude?&rlm;</div>
   <div class="card a" data-in="0.2" data-anim="card">
     <div class="mini"><div class="trk"><i class="a th" data-in="0.45" data-anim="draw" style="width:30%;background-image:url(thumb/oil.jpg)"></i><i class="a th" data-in="0.65" data-anim="draw" style="width:24%;background-image:url(thumb/cookies.jpg)"></i><i class="a th" data-in="0.85" data-anim="draw" style="width:34%;background-image:url(thumb/food.jpg)"></i></div>
@@ -151,7 +155,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 </section>
 
 <section class="scene" data-start="19.6" data-end="22.2">
-  <img class="bg" src="img/IMG_8451.jpg" data-kb="1.02,1.12" data-pan="0,40">
+  <div class="blob" style="width:760px;height:760px;background:var(--rose);top:-200px;left:-260px;opacity:.7" data-float="1"></div><div class="blob" style="width:600px;height:600px;background:#f1e3d6;bottom:-160px;right:-200px" data-float="2"></div><div class="frame a" data-in="0.05" data-anim="pop" style="top:240px;left:130px;width:820px;height:920px;rotate:-2.5deg"><img class="bg" src="img/IMG_8451.jpg" data-kb="1.02,1.12" data-pan="0,40"></div>
   <div class="tag a" data-in="0.1">מה אפשר לעשות עם Claude?&rlm;</div>
   <div class="card a" data-in="0.2" data-anim="card">
     <div class="mini"><div class="bbar"><span></span><span></span><span></span><b></b></div>
@@ -164,7 +168,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 </section>
 
 <section class="scene" data-start="22.0" data-end="24.6">
-  <img class="bg" src="img/IMG_5709.jpg" data-kb="1.1,1.0">
+  <div class="blob" style="width:760px;height:760px;background:var(--rose);top:-200px;left:-260px;opacity:.7" data-float="1"></div><div class="blob" style="width:600px;height:600px;background:#f1e3d6;bottom:-160px;right:-200px" data-float="2"></div><div class="frame a" data-in="0.05" data-anim="pop" style="top:240px;left:130px;width:820px;height:920px;rotate:2deg"><img class="bg" src="img/IMG_5709.jpg" data-kb="1.1,1.0"></div>
   <div class="tag a" data-in="0.1">מה אפשר לעשות עם Claude?&rlm;</div>
   <div class="card a" data-in="0.2" data-anim="card">
     <div class="mini"><div class="crow"><span class="box"><span class="a chk" data-in="0.8" data-anim="pop">✓</span></span><span class="a ctx" data-in="0.5">לצלם ולערוך סרטון לסדנה</span></div><div class="crow"><span class="box"><span class="a chk" data-in="1.2" data-anim="pop">✓</span></span><span class="a ctx" data-in="0.8999999999999999">לבנות דף נחיתה להרשמה</span></div><div class="crow"><span class="box"><span class="a chk" data-in="1.6" data-anim="pop">✓</span></span><span class="a ctx" data-in="1.3">להכין מצגת למפגש</span></div></div>
@@ -174,10 +178,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
   </div>
 </section>
 
-<section class="scene" data-start="24.4" data-end="27.0" style="background:var(--cream)">
+<section class="scene" data-start="24.4" data-end="27.0">
   <div class="blob" style="width:760px;height:760px;background:var(--rose);top:-180px;left:-260px;opacity:.7" data-float="1"></div><div class="blob" style="width:560px;height:560px;background:#f1e3d6;bottom:600px;right:-220px" data-float="2"></div>
   <div class="tag a" data-in="0.1">מה אפשר לעשות עם Claude?&rlm;</div>
-  <div class="card a" data-in="0.2" data-anim="card">
+  <div class="card a" style="bottom:620px!important" data-in="0.2" data-anim="card">
     <div class="mini"><div class="chart"><i class="a" data-in="0.50" data-anim="grow" style="height:35%"><s>ינו</s></i><i class="a" data-in="0.62" data-anim="grow" style="height:50%"><s>פבר</s></i><i class="a" data-in="0.74" data-anim="grow" style="height:42%"><s>מרץ</s></i><i class="a" data-in="0.86" data-anim="grow" style="height:64%"><s>אפר</s></i><i class="a" data-in="0.98" data-anim="grow" style="height:58%"><s>מאי</s></i><i class="a" data-in="1.10" data-anim="grow" style="height:80%"><s>יוני</s></i><i class="a" data-in="1.22" data-anim="grow" style="height:95%"><s>יולי</s></i></div></div>
     <div class="num">04</div>
     <h2>דוחות כספיים</h2>
@@ -186,7 +190,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 </section>
 
 <section class="scene" data-start="26.8" data-end="29.4">
-  <img class="bg" data-clip="IMG_6546" data-n="115" data-kb="1.04,1.12">
+  <div class="blob" style="width:760px;height:760px;background:var(--rose);top:-200px;left:-260px;opacity:.7" data-float="1"></div><div class="blob" style="width:600px;height:600px;background:#f1e3d6;bottom:-160px;right:-200px" data-float="2"></div><div class="frame a" data-in="0.05" data-anim="pop" style="top:240px;left:130px;width:820px;height:920px;rotate:-2deg"><img class="bg" data-clip="IMG_6546" data-n="115" data-kb="1.04,1.12"></div>
   <div class="tag a" data-in="0.1">מה אפשר לעשות עם Claude?&rlm;</div>
   <div class="card a" data-in="0.2" data-anim="card">
     <div class="mini"><div class="slides"><div class="a sld th" data-in="0.45" data-anim="pop" style="left:60px;top:34px;rotate:-7deg;background-image:url(thumb/pastry.jpg)"></div><div class="a sld th" data-in="0.65" data-anim="pop" style="left:220px;top:22px;rotate:4deg;background-image:url(thumb/cookies.jpg)"></div><div class="a sld s3" data-in="0.85" data-anim="pop" style="left:390px;top:26px;rotate:-1deg"><b>הסדנה שלי</b><span class="th" style="background-image:url(thumb/food.jpg)"></span></div></div></div>
@@ -198,33 +202,33 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 
 <!-- S8 the next thing -->
 <section class="scene" data-start="29.2" data-end="33.5">
-  <img class="bg" data-clip="IMG_5835" data-n="72" data-kb="1.0,1.14">
-  <div class="shade" style="background:rgba(30,12,12,.55)"></div>
-  <div class="wrap light" style="top:640px">
-    <div class="a kicker" data-in="0.15">זה כבר קורה, עכשיו</div>
-    <div class="a big" data-in="0.5" data-anim="pop" style="margin-top:20px;font-size:132px">זה הדבר הבא.</div>
-    <span class="a swoosh" data-in="1.0" data-anim="draw" style="width:60%;background:var(--rose)"></span>
-    <div class="a body" data-in="1.6" style="margin-top:46px">מי שלומדת לעבוד עם AI היום<br>תהיה צעד לפני כולם מחר.</div>
+  <div class="blob" style="width:640px;height:640px;background:var(--rose);top:-180px;right:-240px;opacity:.6" data-float="3"></div><div class="blob" style="width:560px;height:560px;background:#f1e3d6;bottom:-120px;left:-220px" data-float="4"></div>
+  <div class="wrap" style="top:190px">
+    <div class="a kicker" data-in="0.15" style="color:var(--muted)">זה כבר קורה, עכשיו</div>
+    <div class="a big" data-in="0.45" data-anim="pop" style="margin-top:14px;font-size:132px">זה הדבר הבא.</div>
+    <span class="a swoosh" data-in="0.95" data-anim="draw" style="width:60%"></span>
+    <div class="a body" data-in="1.4" style="margin-top:30px">מי שלומדת לעבוד עם AI היום<br>תהיה צעד לפני כולם מחר.</div>
   </div>
+  <div class="frame a" data-in="0.6" data-anim="pop" style="top:900px;left:150px;width:780px;height:860px;rotate:2deg"><img class="bg" data-clip="IMG_5835" data-n="72" data-kb="1.0,1.14"></div>
 </section>
 
 <!-- S9 about -->
 <section class="scene" data-start="33.3" data-end="37.1">
-  <img class="bg" src="img/IMG_5764.jpg" data-kb="1.12,1.0" data-pan="0,20">
-  <div class="shade"></div>
-  <div class="wrap light" style="bottom:240px">
-    <div class="a mid" data-in="0.2">נעים מאוד, אני הדראל</div>
-    <div class="a body" data-in="0.8" style="margin-top:24px">בניתי בעצמי את Plania, אתרים ומערכות<br>לעסקים קטנים, בעזרת AI ובלי מפתח.</div>
-    <div class="a body" data-in="1.6" style="margin-top:18px;font-weight:600">ואני מלמדת רק מה שאני עובדת איתו כל יום.</div>
+  <div class="blob" style="width:760px;height:760px;background:var(--rose);top:-200px;left:-260px;opacity:.7" data-float="1"></div><div class="blob" style="width:600px;height:600px;background:#f1e3d6;bottom:-160px;right:-200px" data-float="2"></div>
+  <div class="frame a" data-in="0.05" data-anim="pop" style="top:150px;left:190px;width:700px;height:980px;rotate:-3deg"><img class="bg" src="img/IMG_5764.jpg" data-kb="1.12,1.0" data-pan="0,20"></div>
+  <div class="wrap" style="top:1230px">
+    <div class="a mid" data-in="0.3">נעים מאוד, אני הדראל</div>
+    <div class="a body" data-in="0.8" style="margin-top:20px">בניתי בעצמי את Plania, אתרים ומערכות<br>לעסקים קטנים, בעזרת AI ובלי מפתח.</div>
+    <div class="a body" data-in="1.5" style="margin-top:16px;font-weight:600;color:var(--wine)">ואני מלמדת רק מה שאני עובדת איתו כל יום.</div>
   </div>
 </section>
 
-<!-- S10 why it matters -->
+<!-- S10 -->
 <section class="scene" data-start="36.9" data-end="40.4">
-  <img class="bg" data-clip="IMG_5844" data-n="128" data-kb="1.0,1.08">
-  <div class="shade"></div>
-  <div class="wrap light" style="bottom:300px">
-    <div class="a mid" data-in="0.2">הטכנולוגיה עובדת בשבילך,</div>
+  <div class="blob" style="width:640px;height:640px;background:var(--rose);top:-180px;right:-240px;opacity:.6" data-float="3"></div><div class="blob" style="width:560px;height:560px;background:#f1e3d6;bottom:-120px;left:-220px" data-float="4"></div>
+  <div class="frame a" data-in="0.05" data-anim="pop" style="top:170px;left:140px;width:800px;height:1060px;rotate:2deg"><img class="bg" data-clip="IMG_5844" data-n="128" data-kb="1.0,1.08"></div>
+  <div class="wrap" style="top:1360px">
+    <div class="a mid" data-in="0.3">הטכנולוגיה עובדת בשבילך,</div>
     <div class="a mid" data-in="0.8">ואת מקבלת בחזרה זמן.</div>
   </div>
 </section>
