@@ -3,9 +3,9 @@ S=sys.argv[1]; B=S+'/build'
 src={'N':S+'/raw/couch.mp4','car':S+'/clips/IMG_5835.mp4','sky':S+'/clips/IMG_6920.mp4','sun':S+'/clips/IMG_6500.mp4','trees':S+'/clips/IMG_5845.mp4'}
 SEG={'a':('N',1.1,2.25),'b':('N',2.4,3.0),'c':('N',3.05,4.0),'d':('N',4.1,5.2),'e':('N',5.3,6.6),'g':('N',7.0,8.0),'h':('N',8.0,8.85),
 'car':('car',0,2.4),'sky':('sky',0,1.8),'sun':('sun',0,2.55),'trees':('trees',0,3.8)}
-durs=[3.5,3.5,3.4,4.4,3.8,3.6,4.0,4.2,2.9,3.4,2.5,2.7,3.4,7.4]
-plan=[['a','b','c','d-z'],['c-z','d','g','h-z'],['e','e-z','b-z','c'],['car','car-zm'],['sky','sun'],['trees','e-m'],
-['g','h','d-z','g-z'],['d','c','a-z','g-m'],['a-m','b','h-z','c'],['c-m','d-z','g','b'],['g-z','h','d'],['b-m','c-z','d-m'],
+durs=[2.56,4.99,3.2,3.8,2.98,3.8,4.2,3.6,1.73,1.45,1.39,2.32,2.53,7.25]
+plan=[['a','b','c','d-z'],['c-z','d','g','h-z','a-m'],['e','e-z','b-z','c'],['car','car-zm'],['sky','sun'],['trees','e-m'],
+['g','h','d-z','g-z','a'],['d','c','a-z','g-m'],['a-m','b','h-z','c'],['c-m','d-z','g','b'],['g-z','h','d'],['b-m','c-z','d-m'],
 ['g-m','sun'],['d','a','g','h','c-z','d-m','g-z','a-m']]
 seqs={}
 for si,(dur,keys) in enumerate(zip(durs,plan),1):
@@ -25,4 +25,4 @@ for si,(dur,keys) in enumerate(zip(durs,plan),1):
         cnt=len(os.listdir(d)); parts.append(f'{name}:{t:.2f}:{L:.2f}:{cnt}'); t+=L
     if t<dur-0.05: print('SHORT',si,t,dur)
     seqs[si]='|'.join(parts); print(si,seqs[si],flush=True)
-json.dump(seqs,open(S+'/work/seqs2.json','w'),indent=1)
+json.dump(seqs,open(S+'/work/seqs3.json','w'),indent=1)
