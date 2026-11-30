@@ -1,5 +1,5 @@
 import numpy as np, wave, sys
-sr=44100; T=47.5; n=int(sr*T); t=np.arange(n)/sr
+sr=44100; T=50.0; n=int(sr*T); t=np.arange(n)/sr
 out=np.zeros(n)
 bpm=92; beat=60/bpm; bar=beat*4
 def f(m): return 440*2**((m-69)/12)
