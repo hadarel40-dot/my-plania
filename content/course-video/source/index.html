@@ -88,192 +88,241 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 .link{flex:1;height:8px;background:#c79b92;border-radius:4px;transform-origin:100% 50%}
 .arrow{font-size:90px;color:var(--wine);font-weight:800;line-height:1}
 .tag{top:120px!important}
+
+.scene{background:#1a1412!important}
+.vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,8,6,.55) 0%,rgba(15,8,6,0) 30%,rgba(15,8,6,0) 60%,rgba(15,8,6,.6) 100%)}
+.dim{position:absolute;inset:0;background:rgba(25,12,10,.35)}
+.bg.blur{filter:blur(22px) brightness(.9)}
+.cap{position:absolute;left:40px;right:40px;text-align:center;z-index:6}
+.cap>div{margin:12px 0}
+.hl{display:inline-block;background:var(--wine);color:#fff;font-family:Rubik;font-weight:800;font-size:66px;line-height:1.25;padding:10px 30px 14px;border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.hl.cr{background:var(--cream);color:var(--wine);font-size:52px;font-weight:700}
+.hl.big2{font-size:84px}.hl.huge{font-size:116px;padding:12px 40px 18px}
+.strike-wrap{position:relative}.strike{position:absolute;left:5%;right:5%;top:52%;height:9px;background:#c0392b;border-radius:5px;transform-origin:100% 50%}
+.stk{position:absolute;font-size:150px;z-index:7;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35))}
+.chip2{position:absolute;background:#fff;color:var(--wine);font-weight:800;font-size:62px;padding:30px 50px;border-radius:999px;box-shadow:0 24px 60px rgba(0,0,0,.35);z-index:6}
+.price2{position:absolute;top:780px;left:170px;background:var(--wine);color:#fff;font-weight:800;font-size:150px;padding:24px 56px;border-radius:40px;box-shadow:0 30px 70px rgba(0,0,0,.45);direction:ltr;z-index:6;border:6px solid #fff}
+.live{position:absolute;top:1480px;left:270px;width:540px;text-align:center;background:#fff;color:var(--wine);font-weight:800;font-size:60px;padding:24px 0;border-radius:999px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.live i,.limit i,.rec i{display:inline-block;width:30px;height:30px;border-radius:50%;background:#e0312b;margin-left:20px;vertical-align:middle}
+.graph{position:absolute;left:90px;top:800px;width:900px;height:520px;overflow:visible}
+.gl{fill:none;stroke:#fff;stroke-width:16;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))}
+.gtag{position:absolute;top:1400px;left:250px;width:580px;text-align:center;background:var(--cream);color:var(--wine);font-weight:800;font-size:56px;padding:22px 0;border-radius:999px}
+.days{position:absolute;top:640px;left:40px;right:40px;display:flex;justify-content:center;gap:18px;direction:rtl}
+.days span{background:#fff;color:var(--wine);font-weight:800;font-size:50px;padding:20px 30px;border-radius:24px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.days span:last-child{background:var(--wine);color:#fff}
+.seats{position:absolute;bottom:250px;left:180px;right:180px;background:#fff;border-radius:40px;padding:40px 30px;text-align:center;box-shadow:0 26px 60px rgba(0,0,0,.35)}
+.seats b{display:block;font-size:66px;color:var(--wine);font-weight:800;margin-top:20px}.seats small{font-size:40px;color:var(--muted)}
+.dots6{display:flex;justify-content:center;gap:16px}.dots6 i{width:66px;height:66px;border-radius:50%;background:var(--rose2)}.dots6 i:nth-child(odd){background:var(--wine)}
+.chat2{position:absolute;left:60px;right:60px;top:560px}
+.badge{position:absolute;bottom:230px;left:70px;right:70px;text-align:center;background:var(--wine);color:#fff;font-weight:700;font-size:48px;padding:26px 20px;border-radius:999px;box-shadow:0 20px 50px rgba(0,0,0,.35);z-index:8}
+.posts{position:absolute;top:470px;left:0;right:0;height:900px}
+.post{position:absolute;width:560px;height:700px;border-radius:34px;padding:50px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 70px rgba(0,0,0,.4);text-align:right}
+.post small{font-size:34px;font-weight:700;letter-spacing:2px}.post b{font-family:Frank;font-size:76px;line-height:1.1}.post u{text-decoration:none;font-size:30px;align-self:flex-start;padding:6px 18px;border-radius:99px;background:rgba(255,255,255,.25)}
+.p1{left:60px;top:0;rotate:-8deg;background:var(--wine);color:var(--cream)}
+.p2{left:260px;top:70px;rotate:3deg;background:var(--cream);color:var(--wine)}
+.p3{left:460px;top:160px;rotate:9deg;background:var(--rose);color:var(--wine)}
+.heart{position:absolute;font-size:96px;z-index:8}
+.phone{position:absolute;top:330px;left:200px;width:680px;height:1350px;border-radius:84px;background:#111;padding:22px;box-shadow:0 40px 90px rgba(0,0,0,.55);z-index:5}
+.phone.sm{top:440px;left:260px;width:560px;height:1020px;border-radius:72px}
+.scr{width:100%;height:100%;overflow:hidden;border-radius:62px;background:#fff}.scr img{width:100%;display:block}
+.editor{position:absolute;left:70px;right:70px;top:1050px;background:#fff;border-radius:40px;padding:36px;box-shadow:0 30px 70px rgba(0,0,0,.4);direction:ltr;overflow:hidden}
+.rec{font-size:40px;font-weight:800;color:#e0312b;margin-bottom:24px;direction:rtl}
+.trk2{height:90px;background:#f6efe6;border-radius:16px;display:flex;gap:10px;padding:10px;margin-bottom:14px}.trk2 i{display:block;height:100%;border-radius:12px;background:var(--wine);transform-origin:0 50%}.trk2.t2{height:56px}
+.ph{position:absolute;top:110px;bottom:24px;right:80px;width:8px;background:#e0312b;border-radius:4px}
+.notifs{position:absolute;top:640px;left:60px;right:60px}
+.notif{display:flex;align-items:center;gap:30px;background:rgba(255,255,255,.95);border-radius:40px;padding:30px 40px;margin-bottom:28px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.notif span{font-size:76px}.notif b{display:block;font-size:50px;color:var(--ink)}.notif small{font-size:32px;color:var(--muted)}
+.limit{position:absolute;top:1500px;left:200px;right:200px;text-align:center;background:var(--cream);color:var(--wine);font-weight:800;font-size:54px;padding:22px 0;border-radius:999px;z-index:7;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.down{position:absolute;bottom:60px;left:0;right:0;text-align:center;z-index:7}.down span{display:inline-block;color:#fff;font-weight:800;font-size:56px;text-shadow:0 4px 20px rgba(0,0,0,.6)}.down b{display:block;font-size:110px;line-height:1.1}
 </style>
 </head>
 <body>
-<!-- A1 -->
+<!-- 1 -->
 <section class="scene" data-start="0" data-end="3.4">
-  <div class="blob" style="width:760px;height:760px;background:var(--rose);top:-200px;left:-260px;opacity:.7" data-float="1"></div><div class="blob" style="width:600px;height:600px;background:#f1e3d6;bottom:-160px;right:-200px" data-float="2"></div>
-  <div class="wrap" style="top:190px">
-    <div class="a kicker" data-in="0.1" style="color:var(--muted)">כמה פעמים רצית</div>
-    <div class="a big" data-in="0.4" style="margin-top:14px">לשדרג משהו<br>בעסק?</div>
+  <img class="bg" src="img/IMG_8451.jpg" data-kb="1.18,1.04" data-pan="0,30">
+  <div class="vig"></div>
+  <div class="cap" style="top:300px">
+    <div class="a" data-in="0.1"><span class="hl cr">כמה פעמים רצית</span></div>
+    <div class="a" data-in="0.45"><span class="hl big2">לשדרג משהו בעסק?</span></div>
   </div>
-  <div class="frame a" data-in="0.3" data-anim="pop" style="top:700px;left:150px;width:780px;height:1040px;rotate:-3deg"><img class="bg" src="img/IMG_7917.jpg" data-kb="1.12,1.0" data-pan="0,20"></div>
+  <div class="a stk" data-in="1.0" data-anim="pop" data-wob="1" style="top:640px;left:120px">🤔</div>
 </section>
 
-<!-- A2 chips -->
-<section class="scene" data-start="3.2" data-end="6.6">
-  <div class="blob" style="width:640px;height:640px;background:var(--rose);top:-180px;right:-240px;opacity:.6" data-float="3"></div><div class="blob" style="width:560px;height:560px;background:#f1e3d6;bottom:-120px;left:-220px" data-float="4"></div>
-  <div class="frame a" data-in="0.05" data-anim="pop" style="top:430px;left:170px;width:740px;height:1060px;rotate:2deg"><img class="bg" src="img/IMG_8451.jpg" data-kb="1.02,1.12" data-pan="0,30"></div>
-  <div class="a chip" data-in="0.35" data-anim="pop" style="top:300px;right:110px;rotate:-4deg">🌐 לבנות אתר</div>
-  <div class="a chip" data-in="1.0" data-anim="pop" style="top:1060px;left:70px;rotate:3deg">🎨 לעצב פוסטים</div>
-  <div class="a chip" data-in="1.7" data-anim="pop" style="top:1560px;right:90px;rotate:-2deg">🎬 ואפילו רק לערוך סרטונים</div>
+<!-- 2 -->
+<section class="scene" data-start="3.3" data-end="6.7">
+  <img class="bg" src="img/IMG_7939.jpg" data-kb="1.2,1.05" data-pan="0,-30">
+  <div class="vig"></div>
+  <div class="a chip2" data-in="0.15" data-anim="pop" style="top:420px;right:80px;rotate:-4deg">🌐 לבנות אתר</div>
+  <div class="a chip2" data-in="0.85" data-anim="pop" style="top:820px;left:70px;rotate:3deg">🎨 לעצב פוסטים</div>
+  <div class="a chip2" data-in="1.55" data-anim="pop" style="top:1220px;right:60px;rotate:-2deg">🎬 ואפילו רק לערוך סרטונים</div>
 </section>
 
-<!-- A3 price -->
-<section class="scene" data-start="6.4" data-end="9.8">
-  <div class="blob" style="width:760px;height:760px;background:var(--rose);top:-200px;left:-260px;opacity:.7" data-float="1"></div><div class="blob" style="width:600px;height:600px;background:#f1e3d6;bottom:-160px;right:-200px" data-float="2"></div>
-  <div class="frame a" data-in="0.05" data-anim="pop" style="top:170px;left:200px;width:680px;height:900px;rotate:-2deg"><img class="bg" src="img/IMG_5764.jpg" data-kb="1.12,1.0" data-pan="0,20"></div>
-  <div class="a price" data-in="0.4" data-anim="pop" style="rotate:4deg"><span data-count="0,8500,0.5,1.6"></span> ₪</div>
-  <div class="wrap" style="top:1440px">
-    <div class="a mid" data-in="1.1">וויתרת.</div>
-    <div class="a body" data-in="1.6" style="margin-top:14px">כי זה פשוט עולה אלפי שקלים.</div>
-  </div>
-</section>
-
-<!-- B1 next thing -->
-<section class="scene" data-start="9.6" data-end="14">
-  <div class="blob" style="width:640px;height:640px;background:var(--rose);top:-180px;right:-240px;opacity:.6" data-float="3"></div><div class="blob" style="width:560px;height:560px;background:#f1e3d6;bottom:-120px;left:-220px" data-float="4"></div>
-  <div class="wrap" style="top:180px">
-    <div class="a kicker" data-in="0.1" style="color:var(--muted)">זה כבר מזמן לא העתיד</div>
-    <div class="a big" data-in="0.6" data-anim="pop" style="margin-top:14px;font-size:132px">זה הדבר הבא.</div>
-    <span class="a swoosh" data-in="1.1" data-anim="draw" style="width:60%"></span>
-    <div class="a pill" data-in="2.2" data-anim="pop" style="margin-top:40px">והוא כאן ועכשיו</div>
-  </div>
-  <div class="frame a" data-in="0.4" data-anim="pop" style="top:860px;left:150px;width:780px;height:900px;rotate:2deg"><img class="bg" data-clip="IMG_5835" data-n="72" data-kb="1.0,1.14"></div>
-</section>
-
-<!-- B2 race -->
-<section class="scene" data-start="13.8" data-end="21">
-  <div class="blob" style="width:760px;height:760px;background:var(--rose);top:-200px;left:-260px;opacity:.7" data-float="1"></div><div class="blob" style="width:600px;height:600px;background:#f1e3d6;bottom:-160px;right:-200px" data-float="2"></div>
-  <div class="wrap" style="top:230px">
-    <div class="a mid" data-in="0.2">עסקים שכבר משתמשים בזה</div>
-    <div class="a big" data-in="0.7" style="margin-top:6px">רצים קדימה</div>
-  </div>
-  <div class="race">
-    <div class="rrow"><span class="rl">עם AI</span><div class="rt"><i class="a" data-in="1.0" data-dur="2.4" data-anim="draw" style="width:96%;background:linear-gradient(270deg,#5E1D1D,#c79b92)"><em>🚀</em></i></div></div>
-    <div class="rrow"><span class="rl">בלי</span><div class="rt"><i class="a" data-in="1.0" data-dur="2.4" data-anim="draw" style="width:28%;background:#e3d9cc"><em>🐢</em></i></div></div>
-  </div>
-  <div class="wrap" style="top:1330px">
-    <div class="a body" data-in="3.6">וכל יום בלי הכלים האלה</div>
-    <div class="a mid" data-in="4.2" style="margin-top:10px">משאיר אותך מאחור.</div>
+<!-- 3 price -->
+<section class="scene" data-start="6.6" data-end="9.9">
+  <img class="bg" src="img/IMG_5764.jpg" data-kb="1.0,1.14" data-pan="0,10">
+  <div class="vig"></div>
+  <div class="a price2" data-in="0.25" data-anim="pop" style="rotate:-4deg"><span data-count="0,8500,0.3,1.4"></span> ₪</div>
+  <div class="a stk" data-in="0.6" data-anim="fly" style="top:560px;left:640px;font-size:110px">💸</div>
+  <div class="a stk" data-in="0.9" data-anim="fly" style="top:700px;left:180px;font-size:90px">💸</div>
+  <div class="a stk" data-in="1.2" data-anim="fly" style="top:480px;left:420px;font-size:80px">💸</div>
+  <div class="cap" style="top:1400px">
+    <div class="a" data-in="1.5"><span class="hl big2">וויתרת.</span></div>
+    <div class="a" data-in="1.9"><span class="hl cr">כי זה עולה אלפי שקלים</span></div>
   </div>
 </section>
 
-<!-- C1 about -->
-<section class="scene" data-start="20.8" data-end="24.8">
-  <div class="blob" style="width:640px;height:640px;background:var(--rose);top:-180px;right:-240px;opacity:.6" data-float="3"></div><div class="blob" style="width:560px;height:560px;background:#f1e3d6;bottom:-120px;left:-220px" data-float="4"></div>
-  <div class="frame a" data-in="0.05" data-anim="pop" style="top:150px;left:210px;width:660px;height:900px;rotate:-3deg"><img class="bg" src="img/IMG_8401.jpg" data-kb="1.1,1.0" data-pan="0,20"></div>
-  <div class="wrap" style="top:1140px">
-    <div class="a kicker" data-in="0.3" style="color:var(--muted)">בדיוק בשביל זה בניתי</div>
-    <div class="a big" data-in="0.7" style="margin-top:10px">2 ערבים מעשיים</div>
-    <div class="a six" data-in="1.5"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="a body" data-in="1.7" style="margin-top:6px">קבוצה אינטימית, <b style="color:var(--wine)">עד 6 משתתפות</b></div>
+<!-- 4 next thing -->
+<section class="scene" data-start="9.8" data-end="14.1">
+  <img class="bg" data-clip="IMG_5835" data-n="72" data-kb="1.05,1.2">
+  <div class="vig"></div>
+  <div class="cap" style="top:330px">
+    <div class="a" data-in="0.1"><span class="hl cr strike-wrap">זה כבר לא העתיד<i class="strike a" data-in="0.9" data-anim="draw"></i></span></div>
+    <div class="a" data-in="1.2" data-anim="pop"><span class="hl huge">זה הדבר הבא</span></div>
+  </div>
+  <div class="a live" data-in="2.3" data-anim="pop"><i data-blink="1"></i>כאן ועכשיו</div>
+</section>
+
+<!-- 5 race up -->
+<section class="scene" data-start="14" data-end="17.7">
+  <img class="bg" data-clip="IMG_6920" data-n="55" data-kb="1.1,1.0">
+  <div class="vig"></div>
+  <div class="cap" style="top:280px">
+    <div class="a" data-in="0.1"><span class="hl cr">עסקים שכבר משתמשים בזה</span></div>
+    <div class="a" data-in="0.5"><span class="hl big2">רצים קדימה 🚀</span></div>
+  </div>
+  <svg class="graph" viewBox="0 0 900 520">
+    <polyline class="gl a" data-in="0.8" data-anim="stroke" points="20,480 160,430 300,440 440,330 580,300 720,170 880,40" />
+  </svg>
+  <div class="a gtag" data-in="2.2" data-anim="pop">+ זמן &nbsp;+ לקוחות</div>
+</section>
+
+<!-- 6 falling behind -->
+<section class="scene" data-start="17.6" data-end="21.1">
+  <img class="bg" data-clip="IMG_5845" data-n="115" data-kb="1.15,1.05">
+  <div class="vig"></div>
+  <div class="days">
+    <span class="a" data-in="0.2" data-anim="pop">יום 1</span><span class="a" data-in="0.5" data-anim="pop">יום 2</span><span class="a" data-in="0.8" data-anim="pop">יום 3</span><span class="a" data-in="1.1" data-anim="pop">יום 4…</span>
+  </div>
+  <div class="cap" style="top:1300px">
+    <div class="a" data-in="0.3"><span class="hl cr">כל יום בלי הכלים האלה</span></div>
+    <div class="a" data-in="1.4"><span class="hl big2">משאיר אותך מאחור</span></div>
   </div>
 </section>
 
-<!-- C2 Claude tailored -->
-<section class="scene" data-start="24.6" data-end="28.8">
-  <div class="blob" style="width:760px;height:760px;background:var(--rose);top:-200px;left:-260px;opacity:.7" data-float="1"></div><div class="blob" style="width:600px;height:600px;background:#f1e3d6;bottom:-160px;right:-200px" data-float="2"></div>
-  <div class="wrap" style="top:200px">
-    <div class="a kicker" data-in="0.1" style="color:var(--muted)">נלמד להתאים את ה־AI</div>
-    <div class="a mid" data-in="0.35" style="margin-top:10px">בדיוק לעסק שלך</div>
+<!-- 7 about -->
+<section class="scene" data-start="21" data-end="24.9">
+  <img class="bg" src="img/IMG_8401.jpg" data-kb="1.15,1.02" data-pan="0,20">
+  <div class="vig"></div>
+  <div class="cap" style="top:260px">
+    <div class="a" data-in="0.1"><span class="hl cr">בדיוק בשביל זה בניתי</span></div>
+    <div class="a" data-in="0.5" data-anim="pop"><span class="hl huge">2 ערבים מעשיים</span></div>
   </div>
-  <div class="chat" style="top:620px">
-    <div class="a bubble me" data-in="0.5" data-anim="slide-l"><span data-type="זה העסק שלי, זה הקהל שלי. תכתבי בקול שלי" data-type-start="0.6" data-type-dur="1.1"></span></div>
-    <div class="a bubble ai" data-in="1.9" data-anim="slide-r">
+  <div class="a seats" data-in="1.4" data-anim="pop">
+    <div class="dots6"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <b>עד 6 משתתפות</b><small>קבוצה קטנה ואינטימית</small>
+  </div>
+</section>
+
+<!-- 8 Claude tailored -->
+<section class="scene" data-start="24.8" data-end="28.9">
+  <img class="bg blur" src="img/IMG_7939.jpg" data-kb="1.2,1.25">
+  <div class="dim"></div>
+  <div class="cap" style="top:170px">
+    <div class="a" data-in="0.1"><span class="hl cr">נלמד להתאים את ה־AI</span></div>
+    <div class="a" data-in="0.4"><span class="hl big2">בדיוק לעסק שלך</span></div>
+  </div>
+  <div class="chat2">
+    <div class="a bubble me" data-in="0.6" data-anim="slide-l"><span data-type="זה העסק שלי, זה הקהל שלי. תכתוב בקול שלי" data-type-start="0.7" data-type-dur="1.1"></span></div>
+    <div class="a bubble ai" data-in="2.0" data-anim="slide-r">
       <div class="who"><i></i>Claude</div>
-      <div class="dots" data-show="1.9" data-hide="2.5"><span></span><span></span><span></span></div>
-      <div data-show="2.5">
-        <div class="a" data-in="2.5" style="font-weight:600">מעולה, עכשיו אני מכירה אותך ✨</div>
-        <div class="a line" data-in="2.7" data-anim="draw" style="width:92%"></div>
-        <div class="a line" data-in="2.85" data-anim="draw" style="width:76%"></div>
+      <div class="dots" data-show="2.0" data-hide="2.6"><span></span><span></span><span></span></div>
+      <div data-show="2.6">
+        <div class="a" data-in="2.6" style="font-weight:600">מעולה, עכשיו אני מכיר את העסק שלך ✨</div>
+        <div class="a line" data-in="2.8" data-anim="draw" style="width:92%"></div>
+        <div class="a line" data-in="2.95" data-anim="draw" style="width:74%"></div>
       </div>
     </div>
   </div>
+  <div class="a badge" data-in="3.0" data-anim="pop">✅ מתחילות מהבסיס, גם בלי רקע טכני</div>
 </section>
 
-<section class="scene" data-start="28.6" data-end="31.4">
-  <div class="blob" style="width:760px;height:760px;background:var(--rose);top:-200px;left:-260px;opacity:.7" data-float="1"></div><div class="blob" style="width:600px;height:600px;background:#f1e3d6;bottom:-160px;right:-200px" data-float="2"></div>
-  <div class="frame a" data-in="0.05" data-anim="pop" style="top:240px;left:130px;width:820px;height:920px;rotate:2.5deg"><img class="bg" data-clip="IMG_6546" data-n="115" data-kb="1.04,1.12"></div>
-  <div class="tag a" data-in="0.1">מה נלמד?</div>
-  <div class="card a" data-in="0.2" data-anim="card">
-    <div class="mini"><div class="carou" data-x="0,520,0.6,1.8"><span class="th" style="background-image:url(thumb/food.jpg)"><b>1</b></span><span class="th" style="background-image:url(thumb/cookies.jpg)"><b>2</b></span><span class="th" style="background-image:url(thumb/pastry.jpg)"><b>3</b></span><span class="th" style="background-image:url(thumb/basil.jpg)"><b>4</b></span><span class="th" style="background-image:url(thumb/oil.jpg)"><b>5</b></span><span class="th" style="background-image:url(thumb/sunset.jpg)"><b>6</b></span></div></div>
-    <div class="num">01</div>
-    <h2>פוסטים וקרוסלות</h2>
-    <p>מעוצבים, בשפה שלך<br>ולא בתבנית גנרית.</p>
+<!-- 9 posts -->
+<section class="scene" data-start="28.8" data-end="31.6">
+  <img class="bg blur" src="img/IMG_5768.jpg" data-kb="1.2,1.3">
+  <div class="dim"></div>
+  <div class="cap" style="top:190px"><div class="a" data-in="0.1"><span class="hl big2">🎨 פוסטים וקרוסלות</span></div></div>
+  <div class="posts">
+    <div class="a post p1" data-in="0.3" data-anim="pop"><small>PLANIA'S</small><b>3 דברים שהעסק שלך צריך</b><u>1/5</u></div>
+    <div class="a post p2" data-in="0.55" data-anim="pop"><small>טיפ</small><b>הלקוחות שלך רוצים מקום אחד</b><u>2/5</u></div>
+    <div class="a post p3" data-in="0.8" data-anim="pop"><small>✨</small><b>איך חוסכים 5 שעות בשבוע</b><u>3/5</u></div>
   </div>
+  <div class="a heart" data-in="1.4" data-anim="fly" style="left:700px;top:1350px">❤️</div>
+  <div class="a heart" data-in="1.7" data-anim="fly" style="left:820px;top:1420px">❤️</div>
+  <div class="a heart" data-in="2.0" data-anim="fly" style="left:620px;top:1460px">❤️</div>
 </section>
 
-<section class="scene" data-start="31.2" data-end="34.0">
-  <div class="blob" style="width:760px;height:760px;background:var(--rose);top:-200px;left:-260px;opacity:.7" data-float="1"></div><div class="blob" style="width:600px;height:600px;background:#f1e3d6;bottom:-160px;right:-200px" data-float="2"></div>
-  <div class="frame a" data-in="0.05" data-anim="pop" style="top:240px;left:130px;width:820px;height:920px;rotate:-2.5deg"><img class="bg" src="img/IMG_8451.jpg" data-kb="1.1,1.0" data-pan="0,20"></div>
-  <div class="tag a" data-in="0.1">מה נלמד?</div>
-  <div class="card a" data-in="0.2" data-anim="card">
-    <div class="mini"><div class="bbar"><span></span><span></span><span></span><b></b></div>
-<div class="a bhero" data-in="0.45" data-anim="draw" style="background-image:url(thumb/sunset.jpg);background-size:cover;background-position:center"><em>העסק שלך</em><u>צרי קשר</u></div>
-<div style="display:flex;gap:12px;margin-top:12px"><div class="a bcol th" data-in="0.8" data-anim="pop" style="background-image:url(thumb/food.jpg)"></div><div class="a bcol th" data-in="0.95" data-anim="pop" style="background-image:url(thumb/cookies.jpg)"></div><div class="a bcol th" data-in="1.1" data-anim="pop" style="background-image:url(thumb/pastry.jpg)"></div></div></div>
-    <div class="num">02</div>
-    <h2>אתר לעסק</h2>
-    <p>שמציג אותך ואת השירותים שלך,<br>בלי לדעת לתכנת.</p>
-  </div>
+<!-- 10 website -->
+<section class="scene" data-start="31.5" data-end="34.8">
+  <img class="bg blur" src="img/IMG_8451.jpg" data-kb="1.2,1.3">
+  <div class="dim"></div>
+  <div class="cap" style="top:150px"><div class="a" data-in="0.1"><span class="hl big2">🌐 אתר לעסק</span></div></div>
+  <div class="a phone" data-in="0.2" data-anim="phone"><div class="scr"><img src="shots/business.png" data-y="0,-1500,0.6,2.6"></div></div>
+  <div class="a badge" data-in="1.4" data-anim="pop" style="bottom:150px">נבנה עם AI, בלי מתכנת 💪</div>
 </section>
 
-<section class="scene" data-start="33.8" data-end="36.6">
-  <div class="blob" style="width:760px;height:760px;background:var(--rose);top:-200px;left:-260px;opacity:.7" data-float="1"></div><div class="blob" style="width:600px;height:600px;background:#f1e3d6;bottom:-160px;right:-200px" data-float="2"></div>
-  <div class="frame a" data-in="0.05" data-anim="pop" style="top:240px;left:130px;width:820px;height:920px;rotate:2deg"><img class="bg" data-clip="IMG_6893" data-n="88" data-kb="1.04,1.12"></div>
-  <div class="tag a" data-in="0.1">מה נלמד?</div>
-  <div class="card a" data-in="0.2" data-anim="card">
-    <div class="mini"><div class="trk"><i class="a th" data-in="0.45" data-anim="draw" style="width:30%;background-image:url(thumb/oil.jpg)"></i><i class="a th" data-in="0.65" data-anim="draw" style="width:24%;background-image:url(thumb/cookies.jpg)"></i><i class="a th" data-in="0.85" data-anim="draw" style="width:34%;background-image:url(thumb/food.jpg)"></i></div>
-<div class="trk"><i class="a th" data-in="1.0" data-anim="draw" style="width:40%;background-image:url(thumb/basil.jpg)"></i><i class="a" data-in="1.15" data-anim="draw" style="width:22%;background:#e9cfc4"></i></div>
-<div class="trk sm"><i class="a" data-in="1.2" data-anim="draw" style="width:86%;background:#5E1D1D"></i></div>
-<div class="playhead" data-x="0,-740,0.4,2.0"></div></div>
-    <div class="num">03</div>
-    <h2>יצירת תוכן</h2>
-    <p>רעיונות, טקסטים וסרטונים<br>בלי לבהות במסך ריק.</p>
+<!-- 11 content -->
+<section class="scene" data-start="34.7" data-end="37.1">
+  <img class="bg" src="img/IMG_5768.jpg" data-kb="1.15,1.0">
+  <div class="vig"></div>
+  <div class="cap" style="top:300px"><div class="a" data-in="0.1"><span class="hl big2">🎬 יצירת תוכן</span></div><div class="a" data-in="0.4"><span class="hl cr">שנראה ונשמע כמוך</span></div></div>
+  <div class="a editor" data-in="0.5" data-anim="card">
+    <div class="rec"><i data-blink="1"></i>REC 00:15</div>
+    <div class="trk2"><i class="a" data-in="0.8" data-anim="draw" style="width:34%"></i><i class="a" data-in="1.0" data-anim="draw" style="width:22%;background:#c79b92"></i><i class="a" data-in="1.2" data-anim="draw" style="width:30%"></i></div>
+    <div class="trk2 t2"><i class="a" data-in="1.1" data-anim="draw" style="width:70%;background:#e9cfc4"></i></div>
+    <div class="ph" data-x="0,-760,0.6,1.6"></div>
   </div>
 </section>
 
-<section class="scene" data-start="36.4" data-end="39.2">
-  <div class="blob" style="width:760px;height:760px;background:var(--rose);top:-200px;left:-260px;opacity:.7" data-float="1"></div><div class="blob" style="width:600px;height:600px;background:#f1e3d6;bottom:-160px;right:-200px" data-float="2"></div>
-  <div class="frame a" data-in="0.05" data-anim="pop" style="top:240px;left:130px;width:820px;height:920px;rotate:-2deg"><img class="bg" src="img/IMG_5709.jpg" data-kb="1.1,1.0"></div>
-  <div class="tag a" data-in="0.1">מה נלמד?</div>
-  <div class="card a" data-in="0.2" data-anim="card">
-    <div class="mini"><div class="flow"><div class="a node" data-in="0.4" data-anim="pop">📩<small>פנייה חדשה</small></div><div class="a link" data-in="0.7" data-anim="draw"></div><div class="a node" data-in="0.95" data-anim="pop">⚙️<small>תשובה אוטומטית</small></div><div class="a link" data-in="1.25" data-anim="draw"></div><div class="a node done" data-in="1.5" data-anim="pop">✅<small>נשמר בטבלה</small></div></div></div>
-    <div class="num">04</div>
-    <h2>אוטומציות</h2>
-    <p>שעושות את העבודה החוזרת<br>וחוסכות לך המון זמן.</p>
+<!-- 12 automations -->
+<section class="scene" data-start="37" data-end="39.6">
+  <img class="bg blur" src="img/IMG_7939.jpg" data-kb="1.25,1.3" data-pan="0,-40">
+  <div class="dim"></div>
+  <div class="cap" style="top:220px"><div class="a" data-in="0.05"><span class="hl big2">⚡ אוטומציות</span></div><div class="a" data-in="0.3"><span class="hl cr">שחוסכות לך המון זמן</span></div></div>
+  <div class="notifs">
+    <div class="a notif" data-in="0.5" data-anim="drop"><span>📩</span><div><b>פנייה חדשה מהאתר</b><small>עכשיו</small></div></div>
+    <div class="a notif" data-in="1.0" data-anim="drop"><span>🤖</span><div><b>נשלחה תשובה אוטומטית</b><small>עכשיו</small></div></div>
+    <div class="a notif" data-in="1.5" data-anim="drop"><span>📊</span><div><b>הפרטים נשמרו בטבלה</b><small>עכשיו</small></div></div>
   </div>
 </section>
 
-
-
-<!-- D1 forever -->
-<section class="scene" data-start="39" data-end="42.4">
-  <div class="blob" style="width:640px;height:640px;background:var(--rose);top:-180px;right:-240px;opacity:.6" data-float="3"></div><div class="blob" style="width:560px;height:560px;background:#f1e3d6;bottom:-120px;left:-220px" data-float="4"></div>
-  <div class="frame a" data-in="0.05" data-anim="pop" style="top:170px;left:140px;width:800px;height:1060px;rotate:2deg"><img class="bg" src="img/IMG_7939.jpg" data-kb="1.12,1.0" data-pan="0,-20"></div>
-  <div class="wrap" style="top:1350px">
-    <div class="a kicker" data-in="0.2" style="color:var(--muted)">ואת יוצאת עם ידע וכלים</div>
-    <div class="a mid" data-in="0.6" style="margin-top:10px">שנשארים איתך לתמיד</div>
+<!-- 13 forever -->
+<section class="scene" data-start="39.5" data-end="42.8">
+  <img class="bg" data-clip="IMG_6500" data-n="78" data-kb="1.0,1.12">
+  <div class="vig"></div>
+  <div class="cap" style="top:1180px">
+    <div class="a" data-in="0.2"><span class="hl cr">ואת יוצאת עם ידע וכלים</span></div>
+    <div class="a" data-in="0.7"><span class="hl big2">שנשארים איתך לתמיד ✨</span></div>
   </div>
 </section>
 
-<!-- D2 CTA -->
-<section class="scene" data-start="42.2" data-end="50">
-  <div class="blob" style="width:700px;height:700px;background:var(--rose);top:-260px;right:-240px;opacity:.65" data-float="1"></div>
-  <div class="wrap" style="top:150px">
-    <div class="a" data-in="0.1"><img src="logo.png" style="width:280px"></div>
-    <div class="a kicker" data-in="0.3" style="color:var(--muted);margin-top:34px">ההרשמה למחזור הראשון פתוחה</div>
-    <div class="a mid" data-in="0.5" style="margin-top:8px">קורס AI לבעלות עסקים</div>
+<!-- 14 CTA -->
+<section class="scene" data-start="42.7" data-end="50">
+  <img class="bg blur" src="img/IMG_8401.jpg" data-kb="1.2,1.3">
+  <div class="dim" style="background:rgba(30,12,12,.45)"></div>
+  <div class="a phone sm" data-in="0.1" data-anim="phone"><div class="scr"><img src="shots/signup.png" data-y="0,-2600,0.8,6"></div></div>
+  <div class="cap" style="top:120px">
+    <div class="a" data-in="0.3"><span class="hl cr">ההרשמה למחזור הראשון</span></div>
+    <div class="a" data-in="0.6" data-anim="pop"><span class="hl huge">פתוחה!</span></div>
   </div>
-  <div style="position:absolute;left:90px;right:90px;top:640px">
-    <div class="a detail" data-in="0.9" data-anim="slide-r"><span class="ico">🗓️</span><span><b>2 ערבים מעשיים</b> · 15.12 ו־22.12</span></div>
-    <div class="a detail" data-in="1.1" data-anim="slide-r"><span class="ico">🕕</span><span>ימי שלישי, 18:00 עד 21:00</span></div>
-    <div class="a detail" data-in="1.3" data-anim="slide-r"><span class="ico">📍</span><span>מרכז קליקה, איתמר</span></div>
-    <div class="a detail" data-in="1.5" data-anim="slide-r" style="border:0"><span class="ico">👩‍💻</span><span><b>עד 6 משתתפות</b> בלבד</span></div>
-  </div>
-  <div class="wrap" style="bottom:170px">
-    <div class="a" data-in="2.2" data-anim="pop"><span class="pill" data-pulse="3">מספר המקומות מוגבל</span></div>
-    <div class="a kicker" data-in="2.8" style="margin-top:44px;color:var(--wine);font-weight:700">כל הפרטים ממש כאן למטה</div>
-    <div class="a" data-in="3.0"><div class="arrow" data-bob="1">↓</div></div>
-  </div>
+  <div class="a limit" data-in="1.4" data-anim="pop"><i data-blink="1"></i>מספר המקומות מוגבל</div>
+  <div class="a down" data-in="2.2"><span>כל הפרטים כאן למטה</span><b data-bob="1">👇</b></div>
 </section>
 
 <div class="grain"></div>
 <div class="progress" id="prog"></div>
 
 <script>
-const TOTAL = 50, FPS = 30, XF = 0.2;
+const TOTAL = 50, FPS = 30, XF = 0.1;
 const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x,0),1), 3);
 const easeBack = x => { x=Math.min(Math.max(x,0),1); const c=1.6; return 1 + (c+1)*Math.pow(x-1,3) + c*Math.pow(x-1,2); };
 const scenes = [...document.querySelectorAll('.scene')].map(el => ({
@@ -286,6 +335,9 @@ const scenes = [...document.querySelectorAll('.scene')].map(el => ({
   movers: [...el.querySelectorAll('[data-x]')],
   counts: [...el.querySelectorAll('[data-count]')],
   bobs: [...el.querySelectorAll('[data-bob]')],
+  ys: [...el.querySelectorAll('[data-y]')],
+  blinks: [...el.querySelectorAll('[data-blink]')],
+  wobs: [...el.querySelectorAll('[data-wob]')],
   pulses: [...el.querySelectorAll('[data-pulse]')],
 }));
 const pending = [];
@@ -306,7 +358,7 @@ window.render = async function(t){
     if (sc.bg){
       const [k0,k1] = (sc.bg.dataset.kb||'1,1.08').split(',').map(Number);
       const [px,py] = (sc.bg.dataset.pan||'0,0').split(',').map(Number);
-      const k = k0 + (k1-k0)*p;
+      const k = (k0 + (k1-k0)*p) * (1 + 0.08*(1-ease(L/0.35)));
       sc.bg.style.transform = `translate(${px*p}px,${py*p}px) scale(${k})`;
       if (sc.bg.dataset.clip){
         const n = +sc.bg.dataset.n;
@@ -319,6 +371,10 @@ window.render = async function(t){
       a.style.opacity = Math.min(1, Math.max(0, (L - tin) / 0.35));
       if (kind === 'pop'){ const b = easeBack((L - tin)/0.6); a.style.transform = `scale(${0.6 + 0.4*b})`; }
       else if (kind === 'draw'){ a.style.transform = `scaleX(${k})`; a.style.opacity = L>tin?1:0; }
+      else if (kind === 'card' || kind === 'phone'){ const b = easeBack((L - tin)/0.7); a.style.transform = `translateY(${300*(1-b)}px)`; }
+      else if (kind === 'stroke'){ const q=ease((L-tin)/1.4); a.style.strokeDasharray=1400; a.style.strokeDashoffset=1400*(1-q); a.style.opacity=L>tin?1:0; }
+      else if (kind === 'fly'){ const q=Math.max(0,L-tin); a.style.transform=`translateY(${-260*ease(q/1.2)}px) scale(${0.6+0.6*Math.min(1,q/0.3)})`; a.style.opacity = L<tin?0:Math.max(0,1-Math.max(0,(q-0.7)/0.6)); }
+      else if (kind === 'drop'){ const b=easeBack((L-tin)/0.6); a.style.transform=`translateY(${-140*(1-b)}px)`; }
       else if (kind === 'grow'){ a.style.transform = `scaleY(${k})`; a.style.opacity = L>tin?1:0; }
       else if (kind === 'slide-l'){ a.style.transform = `translateX(${-80*(1-k)}px)`; }
       else if (kind === 'slide-r'){ a.style.transform = `translateX(${80*(1-k)}px)`; }
@@ -339,6 +395,9 @@ window.render = async function(t){
     for (const m of sc.movers){ const [x0,x1,st,du]=m.dataset.x.split(',').map(Number); const q=Math.min(1,Math.max(0,(L-st)/du)); m.style.transform=`translateX(${x0+(x1-x0)*q}px)`; }
     for (const c of sc.counts){ const [a0,a1,st,du]=c.dataset.count.split(',').map(Number); const q=ease((L-st)/du); c.textContent=Math.round(a0+(a1-a0)*q).toLocaleString('en-US')+(q>=1?'+':''); }
     for (const bb of sc.bobs){ bb.style.transform=`translateY(${Math.abs(Math.sin(L*4))*24}px)`; }
+    for (const m of sc.ys){ const [y0,y1,st,du]=m.dataset.y.split(',').map(Number); const q=Math.min(1,Math.max(0,(L-st)/du)); const e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2; m.style.transform=`translateY(${y0+(y1-y0)*e}px)`; }
+    for (const bl of sc.blinks){ bl.style.opacity = (Math.sin(L*7)>-0.2)?1:0.15; }
+    for (const w of sc.wobs){ w.style.rotate = `${Math.sin(L*5)*10}deg`; }
     for (const f of sc.floats){ const ph = +f.dataset.float; f.style.transform = `translate(${Math.sin(L*0.8+ph)*40}px,${Math.cos(L*0.6+ph)*40}px)`; }
     for (const pu of sc.pulses){ const st = +pu.dataset.pulse; const s = L>st ? 1 + 0.04*Math.max(0,Math.sin((L-st)*5)) : 1; pu.style.transform = `scale(${s})`; }
   }
