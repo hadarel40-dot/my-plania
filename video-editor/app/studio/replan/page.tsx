@@ -8,7 +8,7 @@ import { buildDriveReel } from "@/lib/studio/drive-reel";
 import { Btn, Field, Loading, Note, PageHead, Select, Tag, toast } from "@/components/studio/ui";
 import { cn } from "@/lib/utils";
 
-interface Option { content_type: ContentType; format: "reel" | "carousel"; title: string; idea: string; hook: string; why: string; template: string; trend?: string }
+interface Option { content_type: ContentType; format: "reel" | "carousel"; title: string; idea: string; hook: string; why: string; template: string; trend?: string; score?: number }
 interface Item { id: string; title: string; format: string; stage: string; planned_date: string; content_type?: string | null; hook: string; draft_id: string | null }
 
 const DAY = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
@@ -194,6 +194,7 @@ export default function ReplanPage() {
                     <p className="s-serif text-lg leading-snug">{o.hook}</p>
                     <p className="mt-1 text-[13px]">{o.idea}</p>
                     <p className="mt-1 text-[11px] text-[#6A6158]">{o.why}</p>
+                    {o.score != null && <p className="mt-1.5 me-1 inline-block rounded-full bg-[#E2ECDF] px-2 py-0.5 text-[11px] font-bold text-[#3E6B4F]">ציון הוק {o.score}</p>}
                     {o.trend && <p className="mt-1.5 inline-block rounded-full bg-[#F6E7A6]/70 px-2 py-0.5 text-[11px] font-bold text-[#5E1D1D]">טרנד: {o.trend}</p>}
                   </Card>
                 ))}

@@ -7,6 +7,7 @@ import { cleanDeep } from "./clean";
 import { SPLIT_LOOK, applyCaptionDefaults, type BrandKit } from "./brand";
 import { ACCOUNTS, NICHES, type Beat, type Carousel, type Materials, type Check, type Draft, type DraftData, type Hook, type ScreenCard } from "./config";
 import { scoreHook, words } from "./hookscore";
+import { MIN_SCORE, filterPassing, strengthenHooks } from "./quality";
 
 /**
  * מנוע הריל, לפי כללי הסקיל ig-reel. הוא כותב רק לטיוטה עצמה:
@@ -90,6 +91,15 @@ ${voice}
 }
 
 export async function writeHooks(draft: Draft, voice: string): Promise<DraftData> {
+  // שער איכות: כותבים, משכתבים מה שמתחת ל-80, ומציגים רק מה שעבר. אם אף הוק לא עבר, סבב כתיבה נוסף
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const out = await writeHooksOnce(draft, voice);
+    if (out.hooks?.length) return out;
+  }
+  throw new Error(`לא הגעתי להוק מעל ${MIN_SCORE}. כדאי להוסיף לרעיון עובדה או מספר אמיתי (כמה זמן, כמה כסף, כמה פעמים) ולנסות שוב.`);
+}
+
+async function writeHooksOnce(draft: Draft, voice: string): Promise<DraftData> {
   const raw = cleanDeep(await askBrain({ prefer: "claude",
     schema: HooksSchema,
     system: "את מנהלת סושיאל שמבינה שיווק, וכותבת הוקים לריל אינסטגרם בעברית מדוברת.",
@@ -113,7 +123,8 @@ one_idea: הרעיון האחד של הריל במשפט. too_many_ideas: true �
 missing_facts: מה כדאי שהיא תשלים (מספר, מחיר, זמן) כדי שההוק יהיה ספציפי.
 בלי אימוג'י ובלי מקפים ארוכים.` }],
   }));
-  const hooks: Hook[] = raw.hooks.slice(0, 3).map((h) => ({ formula: h.formula, spoken: h.spoken, on_screen: h.on_screen, why: h.why, ...scoreHook(h.spoken, h) }));
+  const strong = await strengthenHooks(raw.hooks.slice(0, 3), context(draft, voice));
+  const hooks: Hook[] = filterPassing(strong).map((h) => ({ formula: h.formula, spoken: h.spoken, on_screen: h.on_screen ?? h.spoken, why: h.why, checks: h.checks, weakest: h.weakest, flags: h.flags, score: h.score, ready: h.ready }));
   hooks.sort((a, b) => b.score - a.score);
   const checks: Check[] = [];
   if (raw.too_many_ideas) checks.push({ id: "one_idea", label: "רעיון אחד לריל", pass: false, detail: `יש כאן יותר מרעיון אחד. הרעיון המרכזי: ${raw.one_idea}` });

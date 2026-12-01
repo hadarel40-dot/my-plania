@@ -1,4 +1,5 @@
 import "server-only";
+import { MIN_SCORE, filterPassing, strengthenHooks } from "./quality";
 import { z } from "zod";
 import { askBrain, type BrainPart } from "@/lib/ai/brain";
 import { cleanDeep } from "./clean";
@@ -372,17 +373,22 @@ const HOOK_RULES = `לכל רעיון שלושה הוקים מנוסחות שו�
 - stakes_score ו-direct_score בין 0 ל-100, stakes_reason במשפט.
 מספר שלא מבוסס על משהו אמיתי נכתב {{המספר שלך}}.`;
 
-function finishSuggestions(raw: z.infer<typeof IdeaSuggestSchema>, trends: TrendItem[], source: SuggestionOut["source"], sourceUrl: string | null): SuggestionOut[] {
-  return raw.suggestions.map((x) => {
+/** שער איכות לרעיונות: כל ההוקים משוכתבים עד 80 ומעלה, ורעיון שאף הוק שלו לא עבר לא מוצג */
+async function finishSuggestions(raw: z.infer<typeof IdeaSuggestSchema>, trends: TrendItem[], source: SuggestionOut["source"], sourceUrl: string | null, context: string): Promise<SuggestionOut[]> {
+  const flat = raw.suggestions.flatMap((x, si) => x.hooks.slice(0, 3).map((h) => ({ ...h, si })));
+  const strong = await strengthenHooks(flat, context);
+  return raw.suggestions.map((x, si) => {
     const trend = trends[x.trend];
-    const hooks: Hook[] = x.hooks.slice(0, 3).map((h) => ({ formula: h.formula, spoken: h.spoken, on_screen: h.on_screen, ...scoreHook(h.spoken, h) })).sort((a, b) => b.score - a.score);
+    const hooks: Hook[] = filterPassing(strong.filter((h) => h.si === si))
+      .map((h) => ({ formula: h.formula, spoken: h.spoken, on_screen: h.on_screen, checks: h.checks, weakest: h.weakest, flags: h.flags, score: h.score, ready: h.ready }))
+      .sort((a, b) => b.score - a.score);
     const tpl = TEMPLATES.find((t) => t.id === x.template && (t.kind === "carousel") === (x.format === "carousel"));
     return {
       title: x.title, idea: x.idea, why: x.why, account: x.account, niche: x.niche, format: x.format, hooks, template: tpl?.id ?? null,
       source: source === "studio" && trend ? "trend" : source,
       source_url: source === "studio" ? trend?.source_url ?? null : sourceUrl,
     };
-  });
+  }).filter((x) => x.hooks.length > 0);
 }
 
 /** חמש הצעות חדשות. היא בוחרת מה לשמור ומה לא */
@@ -407,7 +413,7 @@ ${performance}
 
 ${input.focus ? `מה היא מקדמת עכשיו (לתת לזה עדיפות): ${input.focus}\n\n` : ""}כבר הוצע או קיים (לא לחזור): ${JSON.stringify(input.existing.slice(0, 60))}
 
-תני ${input.count ?? 5} הצעות מגוונות: בין שני החשבונות, בין הנישות ובין הפורמטים (רובם רילס, לפחות קרוסלה אחת). לכל הצעה:
+תני ${(input.count ?? 5) + 2} הצעות מגוונות: בין שני החשבונות, בין הנישות ובין הפורמטים (רובם רילס, לפחות קרוסלה אחת). לכל הצעה:
 - title: כותרת קצרה, עד 8 מילים. idea: מה קורה בסרטון או בקרוסלה ומה הצופה מקבלת, במשפט או שניים.
 - why: למה זה יעבוד, לפי הנתונים למעלה (טרנד מסוים, פוסט שעבד, או משהו שהיא אהבה).
 - trend: מספר הטרנד שההצעה נשענת עליו, או -1.
@@ -415,7 +421,8 @@ ${input.focus ? `מה היא מקדמת עכשיו (לתת לזה עדיפות):
 ${TEMPLATE_RULE}
 ${HOOK_RULES}` }],
   }));
-  return finishSuggestions(raw, input.trends, "studio", null);
+  // מבקשים קצת יותר, כי רעיון שלא עבר את שער האיכות לא מוצג
+  return (await finishSuggestions(raw, input.trends, "studio", null, input.voices)).slice(0, input.count ?? 5);
 }
 
 /** השראה: קישור לסרטון או תמונות ממנו (או שלה), והופכים אותה לרעיון שמתאים לה */
@@ -438,7 +445,7 @@ ${HOOK_RULES}
 בלי אימוג'י ובלי מקפים ארוכים. אם אי אפשר להבין מההשראה כלום (אין טקסט ואין תמונה), כתבי ב-why מה חסר, ועדיין הציעי לפי ההערה שלה.` }];
   input.images.slice(0, 4).forEach((img) => parts.push({ image: img }));
   const raw = cleanDeep(await askBrain({ prefer: "claude", schema: IdeaSuggestSchema, system: "את מנהלת סושיאל שהופכת השראה לרעיון מקורי שמתאים ליוצרת.", parts }));
-  return finishSuggestions(raw, [], "inspiration", input.url);
+  return finishSuggestions(raw, [], "inspiration", input.url, input.voices);
 }
 
 // ---------- תכנון השבוע מחדש: כמה אפשרויות לכל יום
@@ -499,10 +506,19 @@ ${carouselMixBlock(input.carouselsThisMonth ?? [])}
 כבר קיים (לא לחזור): ${JSON.stringify(input.existing.slice(0, 50))}
 תבניות: ${JSON.stringify(input.templates)}
 
-לכל יום תני בדיוק 3 אפשרויות שונות באמת זו מזו: סוג תוכן אחר (story סיפור אישי, viral ויראלי, value ערך, trust אמון והוכחה), זווית אחרת, ולפחות ריל אחד וקרוסלה אחת ביום.
+לכל יום תני בדיוק 4 אפשרויות שונות באמת זו מזו (רק ההוקים שיעברו ציון 80 יוצגו לה, אז כל הוק צריך להיות חזק: מספר או {{המספר שלך}}, שם, מילת סיכון, המילה החשובה בהתחלה, ופנייה אליה): סוג תוכן אחר (story סיפור אישי, viral ויראלי, value ערך, trust אמון והוכחה), זווית אחרת, ולפחות ריל אחד וקרוסלה אחת ביום.
 בכל השבוע יחד, שכל ארבעת סוגי התוכן יופיעו.
 לכל אפשרות: title (עד 8 מילים), idea (מה רואים ומה הצופה מקבלת, משפט או שניים), hook (המשפט הראשון על המסך, עד 8 מילים), why (למה זה יעבוד, רק לפי מה שלמעלה), template (id מהרשימה שמתאים לפורמט), trend (השם המדויק של הטרנד מהרשימה אם האפשרות בנויה עליו, אחרת ריק).
 האפשרות הראשונה בכל יום היא ההמלצה שלך ליום הזה. ההמלצות של כל השבוע יחד צריכות להיות שבוע שלם ומאוזן לפי המטרה: כל ארבעת סוגי התוכן (במשקל שמתאים למטרה), רילס וקרוסלות לסירוגין, ולפחות שתיים שבנויות על טרנדים מהרשימה (אם יש טרנדים מתאימים).` }],
   }));
-  return days;
+  // שער איכות: ההוק של כל אפשרות נבדק ומשוכתב עד 80, ואפשרות שלא עברה לא מוצגת
+  const flat = days.flatMap((d, di) => d.options.map((o, oi) => ({ spoken: o.hook, di, oi })));
+  const strong = await strengthenHooks(flat, input.voice);
+  return days.map((d, di) => ({
+    ...d,
+    options: d.options.flatMap((o, oi) => {
+      const h = strong.find((x) => x.di === di && x.oi === oi);
+      return h && h.score >= MIN_SCORE ? [{ ...o, hook: h.spoken, score: h.score }] : [];
+    }),
+  }));
 }

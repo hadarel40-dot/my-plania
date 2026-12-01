@@ -17,7 +17,7 @@ export default function HooksPage() {
   const hooks = useMemo(() => [
     ...(drafts ?? []).flatMap((d) => (d.data.hooks ?? []).map((h: Hook, i: number) => ({ h, href: `/studio/reel?id=${d.id}`, label: `${d.idea.slice(0, 70)} · ${formatDate(d.updated_at)}`, chosen: d.data.chosen === i && !!d.data.script }))),
     ...sugg.flatMap((x) => (x.hooks ?? []).map((h) => ({ h, href: "/studio/ideas", label: `הצעה: ${x.title.slice(0, 60)}${x.status === "saved" ? " (נשמרה)" : ""}`, chosen: false }))),
-  ].filter((x) => !onlyReady || x.h.ready).sort((a, b) => b.h.score - a.h.score), [drafts, sugg, onlyReady]);
+  ].filter((x) => x.h.score >= 80 || x.chosen).filter((x) => !onlyReady || x.h.ready).sort((a, b) => b.h.score - a.h.score), [drafts, sugg, onlyReady]);
 
   return (
     <>

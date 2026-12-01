@@ -13,6 +13,7 @@ import { applyReelChanges, type Segment } from "@/lib/studio/reel-edit";
 import { advise, buildVoice, inspire, planToday, planWeek, preferencesBlock, type Feedback, researchTrends, suggestFromEdit, weekOptions, weeklyStats, writeReview } from "@/lib/studio/insights";
 import { instagramConfigured, loadAccounts } from "@/lib/studio/instagram";
 import { learnFromPosts, matchPublished, saveLearnings } from "@/lib/studio/learn";
+import { MIN_SCORE, filterPassing, strengthenHooks } from "@/lib/studio/quality";
 import { StudioError, getVoice, requireStudioAdmin, todayIL, voiceBlock } from "@/lib/studio/server";
 
 /** הגרסה הרגועה כברירת מחדל (כמו בתהליך השבועי): רשימה ממוספרת, הוק קבוע, או קופסה לבנה */
@@ -73,7 +74,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ op:
           current: car ? `${car.slides[0]?.headline ?? ""} ${car.slides[0]?.body ?? ""}` : cards[0].text,
           rest: car ? car.slides.slice(1).map((x) => x.headline).join(" | ") : cards.slice(1).map((x) => x.text).join(" | "),
         });
-        return NextResponse.json({ hooks });
+        // שער איכות: רק פתיחות עם ציון 80 ומעלה מוצגות
+        const strong = await strengthenHooks(hooks.map((h) => ({ ...h, spoken: h.headline })), draft.idea);
+        const passing = filterPassing(strong).map((h) => ({ headline: h.spoken, body: h.body, score: h.score })).sort((a, b) => b.score - a.score);
+        if (!passing.length) throw new StudioError(`לא מצאתי פתיחה מעל ${MIN_SCORE} הפעם. אפשר לנסות שוב`, 422);
+        return NextResponse.json({ hooks: passing });
       }
       case "rewrite": {
         // שכתוב מהיר של שקופית או כרטיס: קצר יותר, חד יותר, אישי יותר, פשוט יותר

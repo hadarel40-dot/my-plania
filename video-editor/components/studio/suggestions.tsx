@@ -218,7 +218,8 @@ export function Suggestions({ compact = false }: { compact?: boolean }) {
       db().from("studio_suggestions").select("*").eq("status", "new").order("created_at", { ascending: false }).limit(30),
       db().from("studio_items").select("planned_date").gte("planned_date", todayIL()).neq("stage", "published"),
     ]);
-    setList((data as Suggestion[]) ?? []);
+    // רק רעיונות שיש להם הוק עם ציון 80 ומעלה (הצעות ישנות חלשות לא מוצגות)
+    setList(((data as Suggestion[]) ?? []).map((x) => ({ ...x, hooks: (x.hooks ?? []).filter((h) => h.score >= 80) })).filter((x) => x.hooks.length > 0));
     setBusyDays(new Set((items ?? []).map((i) => i.planned_date as string)));
   }, []);
   useEffect(() => { load(); }, [load]);

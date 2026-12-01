@@ -5,7 +5,7 @@ import { studioCall } from "@/lib/studio/client";
 import { toast } from "./ui";
 import { cn } from "@/lib/utils";
 
-export interface LabHook { headline: string; body: string }
+export interface LabHook { headline: string; body: string; score?: number }
 
 /**
  * מעבדת הוקים: חמש פתיחות חלופיות לשער או לכרטיס הראשון, כל אחת בזווית אחרת.
@@ -30,7 +30,7 @@ export function HookLab({ draftId, onPick, current }: { draftId: string; current
         </div>
         <button type="button" onClick={load} disabled={busy}
           className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#5E1D1D] px-4 text-[13px] font-bold text-[#FAF6F1] disabled:opacity-60">
-          {busy ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}{hooks ? "5 אחרות" : "5 פתיחות אחרות"}
+          {busy ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}{hooks ? "פתיחות אחרות" : "פתיחות חזקות יותר"}
         </button>
       </div>
       {hooks && (
@@ -41,7 +41,10 @@ export function HookLab({ draftId, onPick, current }: { draftId: string; current
               className={cn("rounded-xl border border-[#E3D9CC] bg-white p-3 text-right transition hover:border-[#5E1D1D] disabled:opacity-60", picking === i && "border-[#5E1D1D]")}>
               <span className="s-serif block text-[17px] leading-snug text-[#2A2622]">{h.headline}</span>
               {h.body && <span className="mt-0.5 block text-[12px] text-[#6A6158]">{h.body}</span>}
-              <span className="mt-1.5 block text-[11px] font-bold text-[#B5848E]">{picking === i ? "מחליפה..." : "להחליף לזו"}</span>
+              <span className="mt-1.5 flex items-center justify-between text-[11px] font-bold text-[#B5848E]">
+                {picking === i ? "מחליפה..." : "להחליף לזו"}
+                {h.score != null && <span className="rounded-full bg-[#E2ECDF] px-2 py-0.5 text-[#3E6B4F]">ציון {h.score}</span>}
+              </span>
             </button>
           ))}
         </div>
