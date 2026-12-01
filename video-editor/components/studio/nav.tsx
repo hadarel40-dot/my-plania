@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BarChart3, CalendarDays, Camera, ChevronLeft, Clapperboard, Film, GalleryHorizontal, Layers, LayoutTemplate, Library, Lightbulb, MessageCircle, MoreHorizontal, Palette, PenLine, Plus, Quote, Sparkles, TrendingUp, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { FOCUS_PAGES, SECTIONS } from "@/lib/studio/sitemap";
 
 export type NavCounts = Partial<Record<"ideas" | "hooks" | "trends" | "board" | "film" | "scripts" | "carousels" | "pick", number>>;
 
@@ -11,12 +12,11 @@ export type NavCounts = Partial<Record<"ideas" | "hooks" | "trends" | "board" | 
  * ארבע לשוניות גדולות, כל אחת עושה דבר אחד (כמו בדשבורד שהיא אהבה): השבוע, המותג, רעיונות, תוצאות.
  * כל השאר נמצא ב"עוד", כדי שהמסך יישאר נקי.
  */
-const TABS: { href: string; label: string; match: string[] }[] = [
-  { href: "/studio", label: "השבוע", match: ["/studio/board", "/studio/replan", "/studio/reel", "/studio/carousel", "/studio/pick", "/studio/new", "/studio/own-video"] },
-  { href: "/studio/voice", label: "המותג", match: ["/studio/voice", "/studio/templates"] },
-  { href: "/studio/ideas", label: "רעיונות", match: ["/studio/ideas", "/studio/trends", "/studio/hooks", "/studio/film"] },
-  { href: "/studio/performance", label: "תוצאות", match: ["/studio/performance", "/studio/review"] },
-];
+/** ארבע הלשוניות הן ארבעת האזורים של מפת הסטודיו. דפי יצירה ודפים של פוסט אחד שייכים ל"השבוע" */
+const TABS: { href: string; label: string; match: string[] }[] = SECTIONS.map((sec, i) => ({
+  href: sec.href, label: sec.label,
+  match: [...sec.pages.flatMap((p) => [p.href, ...(p.match ?? [])]).filter((h) => h !== "/studio"), ...(i === 0 ? FOCUS_PAGES : [])],
+}));
 
 type MoreLink = { href: string; label: string; hint: string; icon: LucideIcon; count?: keyof NavCounts };
 /** הכי חשוב למעלה: שתי פעולות יצירה גדולות, ואז קבוצות קצרות של קישורים */
@@ -24,25 +24,8 @@ const CREATE: MoreLink[] = [
   { href: "/studio/own-video", label: "ריל מהסרטונים שלי", hint: "מעלים, והריל נבנה", icon: Film },
   { href: "/studio/replan", label: "ליצור את השבוע", hint: "הכול מוכן בלחיצה", icon: Sparkles },
 ];
-const MORE: { title: string; links: MoreLink[] }[] = [
-  { title: "התוכן שלי", links: [
-    { href: "/studio/board", label: "לוח התוכן", hint: "כל הפוסטים לפי ימים", icon: CalendarDays, count: "board" },
-    { href: "/studio/carousel", label: "קרוסלות", hint: "כל הקרוסלות", icon: GalleryHorizontal, count: "carousels" },
-    { href: "/studio/reel", label: "רילס", hint: "כל הרילס והתסריטים", icon: Clapperboard, count: "scripts" },
-    { href: "/studio/pick", label: "כל הגרסאות", hint: "לבחור גרסה לכל פוסט", icon: Layers, count: "pick" },
-  ] },
-  { title: "השראה", links: [
-    { href: "/studio/trends", label: "טרנדים", hint: "מה עולה עכשיו", icon: TrendingUp, count: "trends" },
-    { href: "/studio/hooks", label: "משפטי פתיחה", hint: "רק מעל ציון 80", icon: Quote },
-    { href: "/studio/templates", label: "תבניות", hint: "מבנים מוכנים", icon: LayoutTemplate },
-  ] },
-  { title: "עוד", links: [
-    { href: "/studio/new", label: "ריל חדש מתסריט", hint: "לצלם לפי תסריט", icon: PenLine },
-    { href: "/studio/film", label: "רשימת צילום", hint: "מה לצלם השבוע", icon: Camera, count: "film" },
-    { href: "/studio/library", label: "ספרייה", hint: "כל הטיוטות", icon: Library },
-    { href: "/studio/review", label: "סקירה שבועית", hint: "מה עבד השבוע", icon: BarChart3 },
-  ] },
-];
+/** "עוד": מפת כל הדפים לפי האזורים, עם משפט לכל דף */
+const MORE: { title: string; about: string; links: MoreLink[] }[] = SECTIONS.map((sec) => ({ title: sec.label, about: sec.about, links: sec.pages.map((p) => ({ href: p.href, label: p.label, hint: p.hint, icon: p.icon })) }));
 
 const activeTab = (path: string) => {
   if (path === "/studio") return 0;
@@ -97,9 +80,9 @@ export function StudioNav({ counts }: { counts: NavCounts }) {
           </div>
           <div className="mt-4 grid gap-4 md:grid-cols-2 md:gap-x-6">
             {MORE.map((g) => (
-              <section key={g.title} className={g.title === "עוד" ? "md:col-span-2" : ""}>
-                <p className="mb-1 px-1 text-[11px] font-black tracking-wide text-[#9A8C85]">{g.title}</p>
-                <ul className={cn("overflow-hidden rounded-2xl border border-[#EFE6DC] bg-white", g.title === "עוד" && "md:grid md:grid-cols-2")}>
+              <section key={g.title}>
+                <p className="mb-1 px-1 text-[12px] font-black text-[#5E1D1D]">{g.title} <span className="font-semibold text-[#9A8C85]">· {g.about}</span></p>
+                <ul className="overflow-hidden rounded-2xl border border-[#EFE6DC] bg-white">
                   {g.links.map((l) => {
                     const n = l.count ? counts[l.count] : 0;
                     const here = path === l.href;
@@ -189,10 +172,9 @@ export function BottomBar() {
   const on = activeTab(path);
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
-  const icons = [CalendarDays, Palette, Lightbulb, BarChart3];
   const tab = (i: number) => {
     const t = TABS[i];
-    const Icon = icons[i];
+    const Icon = SECTIONS[i].icon;
     return (
       <Link key={t.href} href={t.href} aria-current={on === i ? "page" : undefined}
         className={cn("flex flex-1 flex-col items-center justify-center gap-0.5 pt-1 text-[11px] font-bold transition", on === i ? "text-[#5E1D1D]" : "text-[#9A8C85]")}>
@@ -205,14 +187,14 @@ export function BottomBar() {
     <>
       <nav aria-label="ניווט ראשי" className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E3D9CC] bg-[#FFFDFB]/95 pb-[max(env(safe-area-inset-bottom),6px)] backdrop-blur md:hidden">
         <div className="mx-auto flex h-[60px] max-w-md items-stretch px-2">
-          {tab(0)}{tab(2)}
+          {tab(0)}{tab(1)}
           <div className="flex flex-1 items-start justify-center">
             <button type="button" onClick={() => setOpen(true)} aria-label="ליצור"
               className="-mt-5 grid size-14 place-items-center rounded-full bg-[#5E1D1D] text-[#FAF6F1] shadow-[0_10px_24px_-8px_rgba(94,29,29,0.9)] ring-4 ring-[#FFFDFB] transition active:scale-95">
               <Plus className="size-7" />
             </button>
           </div>
-          {tab(1)}{tab(3)}
+          {tab(2)}{tab(3)}
         </div>
       </nav>
       {open && <CreateSheet onClose={() => setOpen(false)} />}

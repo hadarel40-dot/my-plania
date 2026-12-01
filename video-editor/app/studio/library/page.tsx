@@ -15,7 +15,6 @@ const TABS = [
   { key: "ideas", label: "רעיונות" },
   { key: "reels", label: "רילס" },
   { key: "carousels", label: "קרוסלות" },
-  { key: "editor", label: "בעורך" },
   { key: "drive", label: "בדרייב" },
 ] as const;
 type Tab = (typeof TABS)[number]["key"];
@@ -61,7 +60,7 @@ export default function LibraryPage() {
       </div>
       {!items ? <Loading /> : (
         <div className="space-y-6">
-          {(section("ideas") || tab === "all") && tab !== "reels" && tab !== "carousels" && tab !== "editor" && tab !== "drive" && (
+          {(section("ideas") || tab === "all") && tab !== "reels" && tab !== "carousels" && tab !== "drive" && (
             <Group title="בלוח ובתור" count={ideas.length + board.length}>
               {[...board, ...ideas].slice(0, tab === "all" ? 12 : 300).map((i) => (
                 <Row key={i.id} href={i.draft_id ? `/studio/reel?id=${i.draft_id}` : "/studio/ideas"} title={i.title}
@@ -85,7 +84,8 @@ export default function LibraryPage() {
               ))}
             </Group>
           )}
-          {section("editor") && (
+          {/* העורך הוסר מהסטודיו: פרויקטים ישנים בעורך לא מוצגים כאן */}
+          {false && section("all") && (
             <Group title="פרויקטים בעורך" count={projs.length}>
               {emptyProjects > 0 && (
                 <button type="button" onClick={() => setShowEmpty(!showEmpty)} className="col-span-full text-right text-[12px] text-[#6A6158] underline underline-offset-4">
