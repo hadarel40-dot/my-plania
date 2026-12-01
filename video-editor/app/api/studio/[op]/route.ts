@@ -218,6 +218,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ op:
             edit: { segments, cards, ...(talking ? { sound: true } : {}) },
             // בלי דיבור: מעבר רך בין הרגעים, כדי שהחיבור ייראה זורם ולא קטוע
             reel_design: talking ? { transition: "cut" } : { transition: "fade", motion: "off" },
+            recommended: talking ? { variant: "C", design: { transition: "cut" } } : { variant: calmVariant(input.content_type, cards), design: { transition: "fade", motion: "off" } },
           },
         }).select("id").single();
         if (error || !dr) throw new StudioError(error?.message ?? "לא נשמר", 500);

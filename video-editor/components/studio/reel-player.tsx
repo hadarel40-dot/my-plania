@@ -290,6 +290,7 @@ function ReelPlayerInner({ draft, onChange }: { draft: Draft; onChange: (d: Draf
         </div>
 
         <div className="min-w-0 space-y-5">
+          <ReadyVersions draft={draft} variant={variant ?? ""} onPick={(v, d) => applyPreset(v, d)} />
           <EditsDone draft={draft} style={style} design={design} />
           <ReelStrip kit={kit} assets={assets} playerRef={playerRef} fps={timeline.fps} />
           <div>
@@ -909,6 +910,47 @@ function ReelStrip({ kit, assets, playerRef, fps }: { kit: NonNullable<Draft["da
           ))}
         </div>
         <span className="pointer-events-none absolute -top-1 bottom-0 w-[2px] rounded bg-white" style={{ left: `${Math.min(100, (now / total) * 100)}%` }} />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * גרסאות מוכנות לבחירה: ההמלצה שלי (הגרסה שהסטודיו בחר לסוג התוכן), ועוד שתיים שונות ממנה.
+ * לחיצה מחליפה את כל הריל לגרסה הזאת, ואפשר לחזור להמלצה בכל רגע.
+ */
+function ReadyVersions({ draft, variant, onPick }: { draft: Draft; variant: string; onPick: (variant: string, design: ReelDesign) => void }) {
+  const rec: { variant: string; design: unknown; why?: string } = draft.data.recommended ?? { variant: draft.data.chosen_variant ?? "B", design: draft.data.reel_design ?? {} };
+  // שתי חלופות קבועות לכל ריל (לפי המזהה שלו), בסגנונות שונים מההמלצה ומזו מזו
+  const seed = [...draft.id].reduce((n, ch) => n + ch.charCodeAt(0), 0);
+  const pool = DESIGN_PRESETS.filter((p) => p.variant !== rec.variant);
+  const alts: typeof pool = [];
+  for (let i = 0; alts.length < 2 && i < pool.length; i++) {
+    const p = pool[(seed + i * 3) % pool.length];
+    if (!alts.some((a) => a.variant === p.variant)) alts.push(p);
+  }
+  const versions = [
+    { key: "rec", label: "ההמלצה שלי", hint: rec.why ?? "רגוע ונקי, מתאים לסוג התוכן", variant: rec.variant, design: rec.design as ReelDesign },
+    ...alts.map((a) => ({ key: a.id, label: a.label, hint: "גרסה אחרת לבחירה", variant: a.variant, design: a.design })),
+  ];
+  return (
+    <div>
+      <p className="mb-2 text-[13px] font-bold text-[#5E1D1D]">גרסאות מוכנות לבחירה</p>
+      <div className="grid grid-cols-3 gap-2">
+        {versions.map((v) => {
+          const on = variant === v.variant;
+          return (
+            <button key={v.key} type="button" onClick={() => onPick(v.variant, v.design)} aria-pressed={on}
+              className={cn("relative overflow-hidden rounded-2xl border-2 text-right transition", on ? "border-[#5E1D1D] shadow-[0_10px_20px_-14px_rgba(94,29,29,0.9)]" : "border-[#E3D9CC] hover:border-[#B5848E]")}>
+              {v.key === "rec" && <span className="absolute right-1.5 top-1.5 z-10 rounded-full bg-[#3E6B4F] px-2 py-0.5 text-[10px] font-black text-white">ההמלצה שלי</span>}
+              <StylePreview id={styleForVariant(v.variant)} design={v.design} />
+              <span className={cn("block px-2 py-1.5", on ? "bg-[#5E1D1D] text-[#FAF6F1]" : "bg-white text-[#2A2622]")}>
+                <span className="block truncate text-[12px] font-bold">{v.key === "rec" ? "המומלצת" : v.label}</span>
+                <span className={cn("block truncate text-[10px]", on ? "text-[#FAF6F1]/75" : "text-[#9A8C85]")}>{v.hint}</span>
+              </span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );

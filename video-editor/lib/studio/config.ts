@@ -155,6 +155,8 @@ export interface DraftData {
   content_type?: ContentType;
   /** המטרה של השבוע שבו הפוסט נוצר (לגדול, סמכות, למכור, להשקה): משנה את הסוף ואת הקריאה לפעולה */
   goal?: WeekGoal;
+  /** הגרסה שהסטודיו ממליץ עליה לריל (סגנון ועיצוב), כדי להציג אותה ראשונה עם "ההמלצה שלי" */
+  recommended?: { variant: string; design: Record<string, unknown>; why?: string };
   /** קרוסלה שנוצרה מריל: הטיוטה של הריל, כדי לחזור אליו */
   from_reel?: string;
   /** תבנית מוכנה (lib/studio/templates.ts) */

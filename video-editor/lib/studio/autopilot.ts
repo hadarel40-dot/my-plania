@@ -103,7 +103,8 @@ export async function autopilotStep(store: PilotStore, opts: { skipTrends?: bool
   }
 
   // 3. קרוסלה אחת: נכתבת, מעוצבת, ומקבלת תמונות מהדרייב
-  const car = r.items.find((x) => x.auto && x.format === "carousel" && !x.draft_id && x.stage === "idea");
+  // כל קרוסלה משובצת שעוד אין לה תוכן, גם כזאת שהיא יצרה בעצמה
+  const car = r.items.find((x) => x.format === "carousel" && !x.draft_id && x.stage === "idea" && !!x.planned_date);
   if (car) {
     const idea = (car.notes || car.title).split("\n\nלמה:")[0];
     const trend = car.notes.match(/טרנד: (.+)$/m)?.[1];
@@ -119,12 +120,13 @@ export async function autopilotStep(store: PilotStore, opts: { skipTrends?: bool
       } catch { /* בלי תמונות מהדרייב: הקרוסלה עדיין מוכנה */ }
     }
     await store.updateDraft(id, data);
-    await store.updateItem(car.id, { draft_id: id, stage: "draft", caption: data.carousel?.caption ?? "", hook: data.carousel?.slides[0]?.headline ?? car.hook });
+    // לפוסט שהיא יצרה: רק מחברים את התוכן, בלי לשנות לו שלב
+    await store.updateItem(car.id, car.auto ? { draft_id: id, stage: "draft", caption: data.carousel?.caption ?? "", hook: data.carousel?.slides[0]?.headline ?? car.hook } : { draft_id: id, caption: data.carousel?.caption ?? "" });
     return { done: false, did: `נכתבה קרוסלה: ${car.title}` };
   }
 
   // 4. ריל אחד מהדרייב: נבחרים סרטונים מתאימים, ונכתבים כרטיסים. ההכנה של הקטעים קורית כשהיא פותחת את הריל
-  const reel = driveConfigured() ? r.items.find((x) => x.auto && x.format === "reel" && !x.draft_id && x.stage === "idea") : undefined;
+  const reel = driveConfigured() ? r.items.find((x) => x.format === "reel" && !x.draft_id && x.stage === "idea" && !!x.planned_date) : undefined;
   if (reel) {
     const idea = (reel.notes || reel.title).split("\n\nלמה:")[0];
     const files = (await listDriveMedia(null, 150)).filter((f) => f.mimeType.startsWith("video/")).slice(0, 100);
@@ -148,9 +150,13 @@ export async function autopilotStep(store: PilotStore, opts: { skipTrends?: bool
     const type = reel.content_type ?? "story";
     const id = await store.insertDraft({
       idea: reel.title, account: reel.account, niche: reel.niche, mode: "full", facts: "",
-      data: { content_type: type as Draft["data"]["content_type"], caption: written.caption, chosen_variant: calmVariant(type, cards), edit: { segments, cards }, reel_design: { transition: "fade", motion: "off" } },
+      data: {
+        content_type: type as Draft["data"]["content_type"], caption: written.caption, chosen_variant: calmVariant(type, cards), edit: { segments, cards }, reel_design: { transition: "fade", motion: "off" },
+        // ההמלצה: הגרסה הרגועה שמתאימה לסוג התוכן. בדשבורד מוצגות לידה עוד שתי גרסאות לבחירה
+        recommended: { variant: calmVariant(type, cards), design: { transition: "fade", motion: "off" } },
+      },
     });
-    await store.updateItem(reel.id, { draft_id: id, stage: "draft", caption: written.caption });
+    await store.updateItem(reel.id, reel.auto ? { draft_id: id, stage: "draft", caption: written.caption } : { draft_id: id, caption: written.caption });
     return { done: false, did: `נבנה ריל: ${reel.title}` };
   }
 
