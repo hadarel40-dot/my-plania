@@ -124,7 +124,7 @@ function DriveConvert({ draft, onChange }: { draft: Draft; onChange: (d: Draft) 
       const todo = segs.map((x, i) => (x.path.startsWith("drive:") ? i : -1)).filter((i) => i >= 0);
       for (const [n, i] of todo.entries()) {
         const x = segs[i];
-        const c = await driveClipToLibrary(x.path.slice(6), { from: x.from ?? 0, seconds: x.seconds, onProgress: (p) => setStep(`מכינה סרטון ${n + 1} מתוך ${todo.length} (${Math.round(p * 100)}%)`) });
+        const c = await driveClipToLibrary(x.path.slice(6), { from: x.from, seconds: x.seconds, onProgress: (p) => setStep(`מכינה סרטון ${n + 1} מתוך ${todo.length} (${Math.round(p * 100)}%)`) });
         segs[i] = { path: c.path, width: c.w, height: c.h, seconds: x.seconds };
       }
       const { data, error } = await db().from("studio_drafts").update({ data: { ...draft.data, edit: { ...kit, segments: segs } } }).eq("id", draft.id).select("*").single();

@@ -1,13 +1,14 @@
 "use client";
 import { useState } from "react";
-import { CheckCircle2, Circle, Clock, Loader2, Trash2, Wand2 } from "lucide-react";
-import { db } from "@/lib/studio/client";
+import { CheckCircle2, Circle, Clock, Loader2, Shuffle, Trash2, Wand2 } from "lucide-react";
+import { db, studioCall } from "@/lib/studio/client";
 import { buildDriveReel } from "@/lib/studio/drive-reel";
 import type { ContentType } from "@/lib/studio/config";
 import { toast } from "./ui";
 import { cn } from "@/lib/utils";
 
-export interface ActionItem { id: string; title: string; account: string; format: string; stage: string; planned_date: string | null; post_time?: string | null; hook: string; notes?: string | null; content_type?: string | null; draft_id: string | null }
+export interface ItemOption { content_type: string; format: "reel" | "carousel"; title: string; idea: string; hook: string; why: string; template: string; trend?: string; score?: number }
+export interface ActionItem { id: string; title: string; account: string; format: string; stage: string; planned_date: string | null; post_time?: string | null; hook: string; notes?: string | null; content_type?: string | null; draft_id: string | null; options?: ItemOption[] | null; auto?: boolean }
 
 /**
  * הפעולות על פוסט בלוח, בלחיצה אחת:
@@ -35,6 +36,27 @@ export function ItemActions({ item, onChange, compact = false }: { item: ActionI
     const { data, error } = await db().from("studio_items").update({ post_time }).eq("id", item.id).select("*").single();
     if (error) return toast(error.message, true);
     onChange(data as ActionItem);
+  };
+
+  // אפשרויות: הטייס האוטומטי שומר לכל יום כמה אפשרויות. החלפה מחליפה את הפוסט, והגרסה החדשה נבנית מיד
+  const [showOpts, setShowOpts] = useState(false);
+  const others = (item.options ?? []).filter((o) => o.title !== item.title);
+  const switchTo = async (o: ItemOption) => {
+    setBusy("opt");
+    try {
+      const { error } = await db().from("studio_items").update({
+        title: o.title, hook: o.hook, format: o.format, content_type: o.content_type, template: o.template || null,
+        notes: `${o.idea}\n\nלמה: ${o.why}${o.trend ? `\n\nטרנד: ${o.trend}` : ""}`, draft_id: null, stage: "idea", caption: "",
+      }).eq("id", item.id);
+      if (error) throw new Error(error.message);
+      setShowOpts(false);
+      toast("מחליפה ובונה את האפשרות החדשה...");
+      for (let i = 0; i < 4; i++) { const r = await studioCall<{ done: boolean }>("autopilot", {}); if (r.done) break; }
+      const { data } = await db().from("studio_items").select("*").eq("id", item.id).single();
+      if (data) onChange(data as ActionItem);
+      toast("האפשרות החדשה מוכנה");
+    } catch (e) { toast((e as Error).message, true); }
+    finally { setBusy(""); }
   };
 
   const remove = async () => {
@@ -79,6 +101,26 @@ export function ItemActions({ item, onChange, compact = false }: { item: ActionI
             <Wand2 className="size-3.5" />לבנות ריל
           </button>
         )
+      )}
+      {others.length > 0 && item.stage !== "published" && (
+        <div>
+          <button type="button" disabled={!!busy} onClick={() => setShowOpts((v) => !v)} aria-expanded={showOpts}
+            className={cn(btn, "w-full gap-1.5 border-[#E3D9CC] bg-[#FAF6F1] px-2 text-[#5E1D1D] hover:border-[#5E1D1D] disabled:opacity-60")}>
+            {busy === "opt" ? <Loader2 className="size-3.5 animate-spin" /> : <Shuffle className="size-3.5" />}{busy === "opt" ? "מחליפה..." : `עוד ${others.length} אפשרויות`}
+          </button>
+          {showOpts && (
+            <ul className="mt-1.5 space-y-1.5">
+              {others.map((o) => (
+                <li key={o.title}>
+                  <button type="button" disabled={!!busy} onClick={() => switchTo(o)} className="w-full rounded-xl border border-[#E3D9CC] bg-white p-2 text-right hover:border-[#5E1D1D]">
+                    <span className="block text-[12px] font-bold leading-snug text-[#2A2622]">{o.hook}</span>
+                    <span className="mt-0.5 block text-[10px] font-semibold text-[#9A8C85]">{o.format === "carousel" ? "קרוסלה" : "ריל"}{o.score != null ? ` · ציון ${o.score}` : ""}{o.trend ? " · טרנד" : ""}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       )}
       {item.planned_date && (
         <label className="flex min-h-[32px] items-center gap-1.5 rounded-full border border-[#E3D9CC] bg-white px-2.5 text-[12px] font-bold text-[#5E1D1D]">

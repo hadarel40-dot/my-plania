@@ -107,9 +107,9 @@ async function loadRange(from: string, to: string, account = "all") {
 }
 
 /** הפוסט של היום (ואם אין, הבא בתור): מה עולה, באיזו גרסה, ומה עושים עכשיו */
-export function TodayPost({ today, account = "all" }: { today: string; account?: string }) {
+export function TodayPost({ today, account = "all", refreshKey = 0 }: { today: string; account?: string; refreshKey?: number }) {
   const [data, setData] = useState<Awaited<ReturnType<typeof loadRange>> | null>(null);
-  useEffect(() => { setData(null); loadRange(today, addDays(today, 6), account).then(setData); }, [today, account]);
+  useEffect(() => { loadRange(today, addDays(today, 6), account).then(setData); }, [today, account, refreshKey]);
   if (!data) return <Panel label="מה עולה היום"><Loading /></Panel>;
   const todays = data.items.filter((i) => i.planned_date === today && i.stage !== "published");
   const next = todays[0] ?? data.items.find((i) => i.stage !== "published");
@@ -204,11 +204,11 @@ const longDate = (iso: string) => new Intl.DateTimeFormat("he-IL", { day: "numer
  * השבוע, בגדול ובנקי: כותרת, שורה בכתב יד, ושבעה ימים עם התמונות של הפוסטים.
  * בטלפון מחליקים בין הימים. לוחצים על פוסט כדי לפתוח אותו, ועל יום ריק כדי לשבץ בו משהו.
  */
-export function WeekBoard({ today, account = "all" }: { today: string; account?: string }) {
+export function WeekBoard({ today, account = "all", refreshKey = 0 }: { today: string; account?: string; refreshKey?: number }) {
   const start = sundayOf(today);
   const days = useMemo(() => Array.from({ length: 7 }, (_, i) => addDays(start, i)), [start]);
   const [data, setData] = useState<Awaited<ReturnType<typeof loadRange>> | null>(null);
-  useEffect(() => { setData(null); loadRange(days[0], days[6], account).then(setData); }, [days, account]);
+  useEffect(() => { loadRange(days[0], days[6], account).then(setData); }, [days, account, refreshKey]);
   const items = data?.items ?? [];
   const types = new Set(items.map((x) => x.content_type || (x.draft_id ? data?.drafts[x.draft_id]?.data.content_type : null)).filter(Boolean));
   return (

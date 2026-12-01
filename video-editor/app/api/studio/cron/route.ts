@@ -4,6 +4,8 @@ import { SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/supabase/env";
 import { autoDraft, autoSuggest, cronStore } from "@/lib/studio/auto";
 import { researchTrends } from "@/lib/studio/insights";
 import { todayIL } from "@/lib/studio/server";
+import { autopilotStep } from "@/lib/studio/autopilot";
+import { cronStore as pilotStore } from "@/lib/studio/autopilot-stores";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -22,6 +24,15 @@ export async function GET(request: Request) {
 
   // תוכן אוטומטי: ?job=ideas (רעיונות לתור) או ?job=draft (טיוטה אחת ושיבוץ). כל ריצה קצרה
   const job = new URL(request.url).searchParams.get("job");
+  // הטייס האוטומטי: צעד אחד בכל הפעלה (המשימה רצה כמה פעמים בלילה, כל פעם צעד, כדי להיכנס במגבלת הזמן)
+  if (job === "auto") {
+    try {
+      return NextResponse.json(await autopilotStep(pilotStore(db, secret)));
+    } catch (e) {
+      console.error("autopilot", (e as Error).message);
+      return NextResponse.json({ error: (e as Error).message }, { status: 500 });
+    }
+  }
   if (job === "ideas" || job === "draft") {
     try {
       const store = cronStore(db, secret);

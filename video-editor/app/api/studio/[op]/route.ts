@@ -14,6 +14,8 @@ import { advise, buildVoice, inspire, planToday, planWeek, preferencesBlock, typ
 import { instagramConfigured, loadAccounts } from "@/lib/studio/instagram";
 import { learnFromPosts, matchPublished, saveLearnings } from "@/lib/studio/learn";
 import { MIN_SCORE, filterPassing, polishHebrew, strengthenHooks } from "@/lib/studio/quality";
+import { autopilotStep, weekTasks } from "@/lib/studio/autopilot";
+import { sessionStore } from "@/lib/studio/autopilot-stores";
 import { StudioError, getVoice, requireStudioAdmin, todayIL, voiceBlock } from "@/lib/studio/server";
 
 /** הגרסה הרגועה כברירת מחדל (כמו בתהליך השבועי): רשימה ממוספרת, הוק קבוע, או קופסה לבנה */
@@ -79,6 +81,22 @@ export async function POST(request: Request, { params }: { params: Promise<{ op:
         const passing = filterPassing(strong).map((h) => ({ headline: h.spoken, body: h.body, score: h.score })).sort((a, b) => b.score - a.score);
         if (!passing.length) throw new StudioError(`לא מצאתי פתיחה מעל ${MIN_SCORE} הפעם. אפשר לנסות שוב`, 422);
         return NextResponse.json({ hooks: passing });
+      }
+      case "autopilot": {
+        // הטייס האוטומטי: צעד אחד בכל קריאה. הדשבורד קורא שוב ושוב עד done (כשהמשימה הלילית לא הספיקה)
+        const r = await autopilotStep(sessionStore(supabase));
+        return NextResponse.json(r);
+      }
+      case "week-tasks": {
+        // לחשב מחדש את משימות השבוע
+        const today = todayIL();
+        const sunday = (() => { const d = new Date(`${today}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - d.getUTCDay()); return d.toISOString().slice(0, 10); })();
+        const store = sessionStore(supabase);
+        const end = (() => { const d = new Date(`${today}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + 7); return d.toISOString().slice(0, 10); })();
+        const r = await store.range(today, end);
+        const tasks = await weekTasks(r.items, r.trends?.items ?? []);
+        await store.saveTasks(sunday, tasks);
+        return NextResponse.json({ tasks });
       }
       case "polish": {
         // לתקן רק את העברית בקרוסלה קיימת (התאמה, משפטים חסרים, קיצורים), בלי לכתוב מחדש. אפשר לחזור לגרסה הקודמת

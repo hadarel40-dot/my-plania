@@ -7,6 +7,7 @@ import { ACCOUNTS, NICHES, labelOf, type Account, type Stage } from "@/lib/studi
 import { db, studioCall, todayIL } from "@/lib/studio/client";
 import { Btn, Loading, Note, Panel, Tag, toast } from "@/components/studio/ui";
 import { TodayPost, WeekBoard } from "@/components/studio/today";
+import { AutopilotStatus, WeekTasks } from "@/components/studio/autopilot";
 import { cn } from "@/lib/utils";
 
 interface Rec { title: string; why: string; what_to_shoot: string; action: string; action_label: string; idea: string; account: string; niche: string; impact: string }
@@ -27,6 +28,8 @@ export default function HomePage() {
   const [open, setOpen] = useState<number | null>(null);
   // איזה חשבון מוצג (נשמר בטלפון, כדי שבפעם הבאה ייפתח אותו חשבון)
   const [account, setAccountState] = useState<string>("all");
+  // מתעדכן אחרי כל צעד של הטייס האוטומטי, כדי שהלוח יראה מיד מה נוסף
+  const [tick, setTick] = useState(0);
   useEffect(() => { try { const v = localStorage.getItem("studio-account"); if (v) setAccountState(v); } catch { /* מצב פרטי */ } }, []);
   const setAccount = (v: string) => { setAccountState(v); try { localStorage.setItem("studio-account", v); } catch { /* מצב פרטי */ } };
   useEffect(() => {
@@ -37,11 +40,13 @@ export default function HomePage() {
   return (
     <div className="space-y-5">
       <AccountSwitch value={account} onChange={setAccount} />
-      <WeekBoard today={today} account={account} />
+      <AutopilotStatus onStep={() => setTick((t) => t + 1)} />
+      <WeekBoard today={today} account={account} refreshKey={tick} />
       <div className="grid gap-5 lg:grid-cols-[1fr_1.1fr]">
-        <TodayPost today={today} account={account} />
-        <Reset today={today} items={items} />
+        <TodayPost today={today} account={account} refreshKey={tick} />
+        <WeekTasks refreshKey={tick} />
       </div>
+      <Reset today={today} items={items} />
       <p className="text-center text-[12px] text-[#9A8C85]">
         {open ? <> · <Link href="/studio/ideas" className="font-bold text-[#5E1D1D] underline underline-offset-4">{open} רעיונות מחכים</Link></> : null}
       </p>
