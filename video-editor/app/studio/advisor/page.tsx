@@ -92,7 +92,7 @@ export default function AdvisorPage() {
         {busy && <div className="flex justify-end"><div className="rounded-2xl border border-[#E3D9CC] bg-[#FAF6F1] px-4 py-3"><Loading>חושבת, מסתכלת על המספרים...</Loading></div></div>}
         <div ref={end} />
       </div>
-      <div className="sticky bottom-0 mt-4 rounded-2xl border border-[#E3D9CC] bg-[#FAF6F1] p-2 shadow-[0_-4px_20px_-10px_rgba(31,27,22,0.25)]">
+      <div className="sticky bottom-[76px] z-30 mt-4 md:bottom-0 rounded-2xl border border-[#E3D9CC] bg-[#FAF6F1] p-2 shadow-[0_-4px_20px_-10px_rgba(31,27,22,0.25)]">
         <Label className="px-2 pb-1">מה תרצי לשאול?</Label>
         <div className="flex items-end gap-2">
           <textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(text); } }}

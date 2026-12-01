@@ -203,7 +203,7 @@ export default function ReplanPage() {
               </div>
             </section>
           ))}
-          <div className="sticky bottom-3 flex flex-wrap items-center gap-3 rounded-2xl border border-[#5E1D1D] bg-[#FAF6F1] p-3 shadow-[0_8px_24px_-10px_rgba(31,27,22,0.4)]">
+          <div className="sticky bottom-[84px] z-30 flex md:bottom-3 flex-wrap items-center gap-3 rounded-2xl border border-[#5E1D1D] bg-[#FAF6F1] p-3 shadow-[0_8px_24px_-10px_rgba(31,27,22,0.4)]">
             <Btn busy={busy === "build"} disabled={!changes || !!busy} onClick={() => build()}>{busy === "build" ? "בונה..." : `לבנות את השבוע (${changes} שינויים)`}</Btn>
             {progress && <span className="text-[13px] text-[#4E4540]">{progress}</span>}
             {built && <Link href="/studio/board" className="text-[13px] font-bold underline">ללוח</Link>}

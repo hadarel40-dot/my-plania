@@ -126,6 +126,9 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .studio ::selection { background: rgb(181 132 142 / 0.35); }
 /* אחידות בכל הדפים: שדות ותפריטים נפתחים באותו גובה ואותה פינה כמו הכפתורים */
 .studio select { min-height: 40px; border-radius: 0.75rem; }
+/* באייפון שדה תאריך מתעלם מהרוחב ונראה שונה: מיישרים אותו לשאר השדות */
+.studio input[type="date"] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; min-height: 42px; text-align: right; }
+.studio input[type="date"]::-webkit-date-and-time-value { text-align: right; }
 .studio input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]) { border-radius: 0.75rem; }
 /* נגיעה של Plania's: קו בורדו עליון על הלשוניות, כמו באתר */
 .studio nav[aria-label="ניווט בסטודיו"] > div:first-child { border-top: 4px solid #5E1D1D; }
@@ -147,6 +150,11 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
   .studio :is(button, a.underline, a.rounded-full, a[class*="rounded-["]):not(.absolute):not(.fixed):not(.sticky)::after {
     content: ""; position: absolute; inset: -9px 0; min-height: 40px;
   }
+}
+
+/* באייפון: שדה עם טקסט קטן מ-16 פיקסלים גורם להגדלה של כל הדף בכל לחיצה. בטלפון כל השדות 16 */
+@media (pointer: coarse) {
+  .studio input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), .studio textarea, .studio select { font-size: 16px; }
 }
 
 /* פס התקדמות שזז (בניית ריל מהדרייב) */

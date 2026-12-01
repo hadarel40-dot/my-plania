@@ -140,7 +140,7 @@ export function toast(message: string, bad = false) {
   const el = document.createElement("div");
   el.textContent = message;
   el.setAttribute("role", "status");
-  el.className = `fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-xl px-4 py-2 text-sm shadow-md ${bad ? "bg-[#F3DCD5] text-[#8A3324]" : "bg-[#5E1D1D] text-[#FAF6F1]"}`;
+  el.className = `fixed bottom-[92px] md:bottom-4 left-1/2 z-[80] max-w-[90vw] -translate-x-1/2 text-center rounded-xl px-4 py-2 text-sm shadow-md ${bad ? "bg-[#F3DCD5] text-[#8A3324]" : "bg-[#5E1D1D] text-[#FAF6F1]"}`;
   document.body.appendChild(el);
   setTimeout(() => el.remove(), bad ? 6000 : 3000);
 }

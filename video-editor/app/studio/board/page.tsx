@@ -120,8 +120,8 @@ function ItemEditor({ item, onClose, onSaved, onDeleted }: { item: Item; onClose
   };
 
   return (
-    <div className="fixed inset-0 z-40 flex justify-start bg-[#2A2622]/30" onClick={onClose}>
-      <div className="h-full w-full max-w-lg overflow-y-auto border-l border-[#E3D9CC] bg-[#F0E8DF] p-5" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="עריכת פריט">
+    <div className="fixed inset-0 z-[70] flex justify-start bg-[#2A2622]/30" onClick={onClose}>
+      <div className="h-[100dvh] w-full max-w-lg overflow-y-auto overscroll-contain border-l border-[#E3D9CC] bg-[#F0E8DF] p-5 pb-[max(env(safe-area-inset-bottom),32px)]" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="עריכת פריט">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="s-serif text-xl">{item.id ? "עריכת פריט" : "פריט חדש"}</h2>
           <button type="button" aria-label="סגירה" onClick={onClose}><X className="size-5" /></button>

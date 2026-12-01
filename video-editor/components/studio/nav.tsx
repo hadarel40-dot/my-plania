@@ -64,7 +64,7 @@ export function StudioNav({ counts }: { counts: NavCounts }) {
         className={cn("grid size-11 shrink-0 place-items-center rounded-full border transition", more ? "border-[#5E1D1D] bg-[#5E1D1D] text-[#FAF6F1]" : "border-[#E3D9CC] bg-white/70 text-[#5E1D1D]")}>
         {more ? <X className="size-5" /> : <MoreHorizontal className="size-5" />}
       </button>
-      {more && <button type="button" aria-label="לסגור" onClick={() => setMore(false)} className="fixed inset-0 z-40 cursor-default bg-[#2A2622]/30 backdrop-blur-[3px]" />}
+      {more && <button type="button" aria-label="לסגור" onClick={() => setMore(false)} className="fixed inset-0 z-[45] cursor-default bg-[#2A2622]/30 backdrop-blur-[3px]" />}
       {more && (
         // בטלפון: גיליון שעולה מלמטה. במחשב: חלון קטן מתחת לכפתור
         <div className="fixed inset-x-0 bottom-0 z-50 max-h-[86vh] overflow-y-auto rounded-t-[28px] bg-[#FFFDFB] px-4 pb-6 pt-2 shadow-[0_-20px_50px_-20px_rgba(31,27,22,0.45)] md:absolute md:inset-x-auto md:bottom-auto md:left-0 md:top-[calc(100%+10px)] md:max-h-[80vh] md:w-[600px] md:rounded-[24px] md:border md:border-[#E3D9CC] md:p-5"
