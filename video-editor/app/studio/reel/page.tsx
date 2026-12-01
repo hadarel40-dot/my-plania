@@ -50,7 +50,7 @@ function ReelStudio() {
             <ul className="space-y-1">
               {listed.map((d) => (
                 <li key={d.id}>
-                  <Link href={`/studio/reel?id=${d.id}`} className={`block rounded-lg border px-2.5 py-2 text-sm ${d.id === id ? "border-[#5E1D1D] bg-[#FAF6F1]" : "border-transparent hover:border-[#E3D9CC]"}`}>
+                  <Link href={`/studio/reel?id=${d.id}`} className={`block rounded-xl border px-2.5 py-2 text-sm ${d.id === id ? "border-[#5E1D1D] bg-[#FAF6F1]" : "border-transparent hover:border-[#E3D9CC]"}`}>
                     <span className="line-clamp-2 block">{d.idea}<b>{versionLabels(listed)[d.id] ?? ""}</b></span>
                     <span className="mt-0.5 block text-[11px] text-[#6A6158]">{labelOf(ACCOUNTS, d.account)} · {formatDate(d.updated_at)}</span>
                   </Link>

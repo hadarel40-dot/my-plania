@@ -157,8 +157,8 @@ function VariantCard({ v, urls, chosen, onChoose, onReact, onComment }: { v: Var
       <div className="p-2.5">
         <button type="button" onClick={onChoose} className="block w-full text-right text-[13px] font-bold"><span className="s-serif me-1 text-base">{v.id}</span>{v.label}</button>
         <div className="mt-2 flex items-center gap-1.5">
-          <button type="button" aria-label="אהבתי" onClick={() => onReact("like")} className={cn("rounded-lg border p-1.5", v.reaction === "like" ? "border-[#3E6B4F] bg-[#E2ECDF]" : "border-[#E3D9CC]")}><ThumbsUp className="size-4" /></button>
-          <button type="button" aria-label="לא אהבתי" onClick={() => onReact("dislike")} className={cn("rounded-lg border p-1.5", v.reaction === "dislike" ? "border-[#A3402F] bg-[#F4E1D2]" : "border-[#E3D9CC]")}><ThumbsDown className="size-4" /></button>
+          <button type="button" aria-label="אהבתי" onClick={() => onReact("like")} className={cn("rounded-xl border p-1.5", v.reaction === "like" ? "border-[#3E6B4F] bg-[#E2ECDF]" : "border-[#E3D9CC]")}><ThumbsUp className="size-4" /></button>
+          <button type="button" aria-label="לא אהבתי" onClick={() => onReact("dislike")} className={cn("rounded-xl border p-1.5", v.reaction === "dislike" ? "border-[#A3402F] bg-[#F4E1D2]" : "border-[#E3D9CC]")}><ThumbsDown className="size-4" /></button>
           <button type="button" onClick={() => setWriting(!writing)} className="ms-auto text-[12px] underline underline-offset-4">{v.comment ? "ההערה שלך" : "הערה"}</button>
         </div>
         {writing && (

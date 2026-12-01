@@ -15,7 +15,7 @@ export default function IdeasPage() {
   const [items, setItems] = useState<Item[] | null>(null);
   const [title, setTitle] = useState("");
   const [account, setAccount] = useState<Account>("hadarelifergan");
-  const [niche, setNiche] = useState<Niche>("travel");
+  const [niche, setNiche] = useState<Niche>("business");
   const load = () => db().from("studio_items").select("id, title, account, niche, notes, created_at, planned_date, format, auto").eq("stage", "idea").order("created_at", { ascending: false }).then(({ data }) => setItems((data as Item[]) ?? []));
   useEffect(() => { load(); }, []);
   useEffect(() => { const n = NICHES.filter((x) => x.account === account); if (!n.some((x) => x.value === niche)) setNiche(n[0].value); }, [account]); // eslint-disable-line react-hooks/exhaustive-deps

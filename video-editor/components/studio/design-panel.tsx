@@ -42,7 +42,7 @@ function FontField({ label, value, onChange }: { label: string; value: string; o
   return (
     <div>
       <Label className="mb-1">{label}</Label>
-      <select value={value} onChange={(e) => onChange(e.target.value)} className="w-full rounded-lg border border-[#DDD4C6] bg-white/70 px-2 py-1.5 text-[15px]" style={{ fontFamily: `"${value}"` }}>
+      <select value={value} onChange={(e) => onChange(e.target.value)} className="w-full rounded-xl border border-[#DDD4C6] bg-white/70 px-2 py-1.5 text-[15px]" style={{ fontFamily: `"${value}"` }}>
         {FONTS.map((f) => <option key={f.family} value={f.family} style={{ fontFamily: `"${f.family}"` }}>{f.label}</option>)}
       </select>
       <p className="mt-1 truncate text-[18px] leading-tight" style={{ fontFamily: `"${value}"`, fontWeight: 700 }}>תכנון שבוע בלי לשבור את הראש</p>
@@ -65,7 +65,7 @@ function Choice<T extends string>({ label, value, options, onChange }: { label: 
       <Label className="mb-1">{label}</Label>
       <div className="flex gap-1">
         {options.map(([v, l]) => (
-          <button key={v} type="button" onClick={() => onChange(v)} className={cn("rounded-lg border px-2.5 py-1 text-[12px] font-semibold", value === v ? "border-[#5E1D1D] bg-[#5E1D1D] text-[#FAF6F1]" : "border-[#E3D9CC] bg-white/70")}>{l}</button>
+          <button key={v} type="button" onClick={() => onChange(v)} className={cn("rounded-xl border px-2.5 py-1 text-[12px] font-semibold", value === v ? "border-[#5E1D1D] bg-[#5E1D1D] text-[#FAF6F1]" : "border-[#E3D9CC] bg-white/70")}>{l}</button>
         ))}
       </div>
     </div>
@@ -145,11 +145,11 @@ export function BrandKitEditor({ account }: { account: Account }) {
       <div className="grid gap-3 rounded-xl bg-[#F2ECE4] p-3 md:grid-cols-2">
         <div>
           <Label className="mb-1">קריאה לפעולה קבועה (בסוף כל כיתוב)</Label>
-          <input className="w-full rounded-lg border border-[#DDD4C6] bg-white/70 px-3 py-2 text-sm" value={draft.cta ?? ""} onChange={(e) => setDraft({ ...draft, cta: e.target.value })} placeholder="למשל: הקישור בביו, 5 הדקות הראשונות בחינם" />
+          <input className="w-full rounded-xl border border-[#DDD4C6] bg-white/70 px-3 py-2 text-sm" value={draft.cta ?? ""} onChange={(e) => setDraft({ ...draft, cta: e.target.value })} placeholder="למשל: הקישור בביו, 5 הדקות הראשונות בחינם" />
         </div>
         <div>
           <Label className="mb-1">תגיות קבועות</Label>
-          <input className="w-full rounded-lg border border-[#DDD4C6] bg-white/70 px-3 py-2 text-sm" dir="auto" value={draft.hashtags ?? ""} onChange={(e) => setDraft({ ...draft, hashtags: e.target.value })} placeholder="#Plania #תכנוןארוחות #מהמבשליםהיום" />
+          <input className="w-full rounded-xl border border-[#DDD4C6] bg-white/70 px-3 py-2 text-sm" dir="auto" value={draft.hashtags ?? ""} onChange={(e) => setDraft({ ...draft, hashtags: e.target.value })} placeholder="#Plania #תכנוןארוחות #מהמבשליםהיום" />
         </div>
         <p className="text-[11px] text-[#6A6158] md:col-span-2">כל קרוסלה חדשה מקבלת אוטומטית את העיצוב, הקריאה לפעולה והתגיות של החשבון. בקרוסלה קיימת: "פונטים וצבעים" ואז "להחיל את המותג".</p>
       </div>

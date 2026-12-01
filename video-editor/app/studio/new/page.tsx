@@ -112,7 +112,7 @@ export default function NewReelPage() {
             <div className="grid gap-5 md:grid-cols-2">
               <div>
                 <p className="mb-1 text-[12px] font-bold text-[#6A6158]">טקסט על המסך</p>
-                <ol className="space-y-1.5">{(draft.data.cards ?? []).map((c, i) => <li key={i} className="rounded-lg bg-[#F2ECE4] px-3 py-1.5 text-sm font-semibold">{c.text}</li>)}</ol>
+                <ol className="space-y-1.5">{(draft.data.cards ?? []).map((c, i) => <li key={i} className="rounded-xl bg-[#F2ECE4] px-3 py-1.5 text-sm font-semibold">{c.text}</li>)}</ol>
               </div>
               <div>
                 <p className="mb-1 text-[12px] font-bold text-[#6A6158]">מה מצלמים</p>

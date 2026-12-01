@@ -10,7 +10,7 @@ export const ACCOUNTS: { value: Account; label: string; niches: Niche[]; about: 
     value: "hadarelifergan",
     label: "@hadarelifergan",
     niches: ["travel", "business"],
-    about: "העמוד האישי. בעיקר אישי, עם פרסום עדין לשירותים: תכנון טיולים עם אפליקציה אישית שכוללת את המסלול, ואתרים ומערכות דיגיטליות לעסקים קטנים.",
+    about: "העמוד האישי שלה. היא מלמדת קורסים למתחילות בעבודה עם Claude: איך בונים בעצמן אתרים, אפליקציות ומערכות לעסקים קטנים, בלי רקע טכני. הקהל: נשים, בעלות עסקים קטנים ויוצרות שרוצות לבנות לבד עם AI. לצד זה תוכן אישי מהחיים שלה, שמקרב ובונה אמון. בלי טיולים.",
   },
   {
     value: "plania.il",
@@ -21,8 +21,9 @@ export const ACCOUNTS: { value: Account; label: string; niches: Niche[]; about: 
 ];
 
 export const NICHES: { value: Niche; label: string; account: Account; search: string }[] = [
-  { value: "travel", label: "תכנון טיולים", account: "hadarelifergan", search: "תכנון טיולים (משפחות ישראליות, טיולים לחו\"ל ובארץ, מסלולים, תקציב, אפליקציות ומסמכים)" },
-  { value: "business", label: "מערכות לעסקים קטנים", account: "hadarelifergan", search: "מערכות ואוטומציות לעסקים קטנים (אתרים, ניהול לקוחות, הצעות מחיר, כלים דיגיטליים לבעלות עסקים בישראל)" },
+  // הערכים במסד נשארים (travel, business), השמות והתוכן התעדכנו: תוכן אישי, וקורסי Claude ובנייה לעסקים קטנים
+  { value: "travel", label: "תוכן אישי", account: "hadarelifergan", search: "תוכן אישי שלה (הדרך שלה, מאחורי הקלעים, איך היא לומדת ובונה, רגעים מהחיים) שמקרב לקהל של @hadarelifergan" },
+  { value: "business", label: "קורסי Claude ובנייה לעסקים", account: "hadarelifergan", search: "קורסים למתחילות ב-Claude: לבנות לבד אתרים, אפליקציות ומערכות לעסקים קטנים בעזרת AI, בלי רקע טכני (טיפים, הדגמות, לפני ואחרי, מה בנו התלמידות)" },
   { value: "home", label: "ארגון הבית", account: "plania.il", search: "ארגון הבית (שגרה, ניהול משק בית, הפרעת קשב בבית, רשימות, מערכות פשוטות לאמהות עובדות)" },
   { value: "meals", label: "תכנון ארוחות", account: "plania.il", search: "תכנון ארוחות (תפריט שבועי, רשימת קניות, הכנה מראש, מה מכינים היום, בישול משפחתי)" },
 ];

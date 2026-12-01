@@ -67,7 +67,7 @@ function AccountSwitch({ value, onChange }: { value: string; onChange: (v: strin
 function Reset({ today, items }: { today: string; items: Item[] | null }) {
   const router = useRouter();
   const [recs, setRecs] = useState<Rec[] | null>(null);
-  const [busy, setBusy] = useState(true);
+  const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState<Record<string, boolean>>({});
   const [open, setOpen] = useState<number | null>(null);
@@ -81,7 +81,11 @@ function Reset({ today, items }: { today: string; items: Item[] | null }) {
     catch (e) { setError((e as Error).message); }
     finally { setBusy(false); }
   };
-  useEffect(() => { load(); }, []);
+  // מקופל כברירת מחדל, כדי שהשבוע יהיה במרכז. ההמלצות נטענות רק כשפותחים (חוסך בקשות AI)
+  const [expanded, setExpanded] = useState(false);
+  useEffect(() => { try { setExpanded(localStorage.getItem("studio-reset-open") === "1"); } catch { /* מצב פרטי */ } }, []);
+  const toggleExpanded = () => setExpanded((v) => { try { localStorage.setItem("studio-reset-open", v ? "0" : "1"); } catch { /* מצב פרטי */ } return !v; });
+  useEffect(() => { if (expanded && !recs) load(); }, [expanded]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const week = useMemo(() => {
     const s = weekStart(today);
@@ -100,7 +104,12 @@ function Reset({ today, items }: { today: string; items: Item[] | null }) {
   ];
 
   return (
-    <Panel label={`היום · ${weekday}`} title="האיפוס" accent="שלך" aside={<Btn variant="ghost" busy={busy} onClick={() => load(true)}>לחשב מחדש</Btn>}>
+    <Panel label={`היום · ${weekday}`} title="האיפוס" accent="שלך" aside={
+      <div className="flex items-center gap-1">
+        {expanded && <Btn variant="ghost" busy={busy} onClick={() => load(true)}>לחשב מחדש</Btn>}
+        <Btn variant="line" className="min-h-[36px] px-3 text-[13px]" onClick={toggleExpanded} aria-expanded={expanded}>{expanded ? "לקפל" : empty ? `להציג (${empty} ימים פנויים)` : "להציג"}</Btn>
+      </div>}>
+      {!expanded ? <p className="text-[13px] text-[#6A6158]">המלצות להיום: מה לצלם, מה לשבץ ומה עולה בטרנדים. נפתח בלחיצה.</p> : <>
       {error && <Note tone="bad">{error}</Note>}
       {busy && !recs ? <Loading>מסתכלת על הטרנדים, הלוח והביצועים...</Loading> : (
         <ul className="divide-y divide-[#F0E8DF]">
@@ -131,6 +140,7 @@ function Reset({ today, items }: { today: string; items: Item[] | null }) {
         </ul>
       )}
       <p className="mt-2 text-[11px] text-[#6A6158]">לוחצים על משימה כדי לראות למה ומה לצלם. ההמלצות נשענות על הטרנדים, על הלוח, ועל נתוני אינסטגרם כשהם זמינים. בלי מספרים מומצאים.</p>
+      </>}
     </Panel>
   );
 }

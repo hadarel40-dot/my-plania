@@ -40,7 +40,7 @@ export default function BoardPage() {
   return (
     <>
       <PageHead label="תכנון" title="לוח" accent="התוכן" sub="השלבים זזים רק כשאת מזיזה אותם. הסטודיו לא מפרסם כלום: הפרסום נשאר אצלך.">
-        <Btn onClick={() => setEditing({ title: "", account: account === "all" ? "hadarelifergan" : account, niche: "travel", format: "reel", stage: "idea", planned_date: null, hook: "", caption: "", notes: "", draft_id: null, ig_permalink: "" })}>
+        <Btn onClick={() => setEditing({ title: "", account: account === "all" ? "hadarelifergan" : account, niche: account === "plania.il" ? "meals" : "business", format: "reel", stage: "idea", planned_date: null, hook: "", caption: "", notes: "", draft_id: null, ig_permalink: "" })}>
           <Plus className="size-4" /> פריט חדש
         </Btn>
       </PageHead>
@@ -63,13 +63,13 @@ export default function BoardPage() {
                 <h2 className="s-serif mb-2 flex items-baseline justify-between px-1 text-base">{stage.label}<span className="text-xs font-normal text-[#6A6158]">{list.length}</span></h2>
                 <ul className="space-y-2">
                   {list.map((item) => (
-                    <li key={item.id} className="rounded-lg border border-[#E3D9CC] bg-[#FAF6F1] p-2.5">
+                    <li key={item.id} className="rounded-xl border border-[#E3D9CC] bg-[#FAF6F1] p-2.5">
                       <button type="button" className="w-full text-right" onClick={() => setEditing(item)}>
                         <span className="block text-sm font-semibold leading-snug">{item.title}</span>
                         <span className="mt-1 flex flex-wrap gap-1"><Tag>{labelOf(FORMATS, item.format)}</Tag>{item.content_type && <Tag tone="butter">{labelOf(CONTENT_TYPES, item.content_type)}</Tag>}<Tag tone={item.account === "plania.il" ? "green" : "wine"}>{labelOf(ACCOUNTS, item.account)}</Tag></span>
                         <span className="mt-1 block text-[11px] text-[#6A6158]">{item.planned_date ? formatDate(item.planned_date) : "בלי תאריך"}</span>
                       </button>
-                      <select aria-label="שלב" value={item.stage} onChange={(e) => move(item, e.target.value as Stage)} className="mt-2 w-full rounded-lg border border-[#DDD4C6] bg-white/70 px-1.5 py-1 text-xs">
+                      <select aria-label="שלב" value={item.stage} onChange={(e) => move(item, e.target.value as Stage)} className="mt-2 w-full rounded-xl border border-[#DDD4C6] bg-white/70 px-1.5 py-1 text-xs">
                         {STAGES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
                       </select>
                     </li>
@@ -131,7 +131,7 @@ function ItemEditor({ item, onClose, onSaved, onDeleted }: { item: Item; onClose
             <Field label="כותרת"><input className={inputCls} value={form.title} onChange={(e) => set("title")(e.target.value)} /></Field>
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label="חשבון"><Select value={form.account} onChange={set("account")} options={ACCOUNTS} /></Field>
-              <Field label="נישה"><Select value={(form.niche ?? "travel") as string} onChange={(v) => set("niche")(v)} options={NICHES} /></Field>
+              <Field label="נישה"><Select value={(form.niche ?? "business") as string} onChange={(v) => set("niche")(v)} options={NICHES} /></Field>
               <Field label="פורמט"><Select value={form.format} onChange={(v) => set("format")(v)} options={FORMATS} /></Field>
               <Field label="תאריך מתוכנן"><input type="date" className={inputCls} value={form.planned_date ?? ""} onChange={(e) => set("planned_date")(e.target.value || null)} /></Field>
             </div>

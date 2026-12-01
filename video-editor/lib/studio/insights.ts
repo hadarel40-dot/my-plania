@@ -161,7 +161,7 @@ export async function planWeek(input: { focus: string; trends: TrendItem[]; exis
   const { ideas } = cleanDeep(await askBrain({ prefer: "claude",
     schema: WeekSchema,
     system: "את מנהלת הסושיאל שלה ומתכננת איתה את השבוע. עברית ישירה וחמה, בלי אימוג'י, בלי מקפים ארוכים, בלי קלישאות. אסור להמציא מספרים.",
-    parts: [{ text: `שני חשבונות: @hadarelifergan (אישי: תכנון טיולים ומערכות לעסקים קטנים) ו-@plania.il (Plania: ארגון הבית ותכנון ארוחות).
+    parts: [{ text: `שני חשבונות: @hadarelifergan (קורסים למתחילות ב-Claude: לבנות אתרים, אפליקציות ומערכות לעסקים קטנים, ותוכן אישי) ו-@plania.il (Plania: ארגון הבית ותכנון ארוחות).
 מה היא מקדמת השבוע: ${input.focus.trim() || "לא כתבה. לפי מה שעובד ומה שעולה עכשיו."}
 
 טרנדים מאומתים: ${JSON.stringify(input.trends.slice(0, 12).map((t) => ({ niche: t.niche, kind: t.kind, title: t.title, idea: t.reel_idea })))}
@@ -398,7 +398,7 @@ export async function generateSuggestions(input: { trends: TrendItem[]; feedback
     prefer: "claude",
     schema: IdeaSuggestSchema,
     system: "את מנהלת הסושיאל שלה. מציעה רעיונות שמתאימים בדיוק לעסק ולקול שלה, נשענים על מה שעולה עכשיו ועל מה שעבד לה, ולומדת ממה שהיא אהבה ולא אהבה. עברית מדוברת, בלי אימוג'י, בלי מקפים ארוכים, בלי קלישאות. אסור להמציא מספרים.",
-    parts: [{ text: `שני חשבונות: @hadarelifergan (אישי: תכנון טיולים ומערכות לעסקים קטנים) ו-@plania.il (Plania: ארגון הבית ותכנון ארוחות).
+    parts: [{ text: `שני חשבונות: @hadarelifergan (קורסים למתחילות ב-Claude: לבנות אתרים, אפליקציות ומערכות לעסקים קטנים, ותוכן אישי) ו-@plania.il (Plania: ארגון הבית ותכנון ארוחות).
 
 הקול שלה:
 ${input.voices}
@@ -432,7 +432,7 @@ ${input.pageText ? `מה שמופיע בעמוד (כותרת ותיאור):\n${i
 ${input.note ? `מה היא כתבה: ${input.note}` : ""}
 ${input.images.length ? "מצורפות תמונות מההשראה (פריימים מהסרטון או התמונה עצמה)." : ""}
 
-שני חשבונות: @hadarelifergan (אישי: תכנון טיולים ומערכות לעסקים קטנים) ו-@plania.il (Plania: ארגון הבית ותכנון ארוחות).
+שני חשבונות: @hadarelifergan (קורסים למתחילות ב-Claude: לבנות אתרים, אפליקציות ומערכות לעסקים קטנים, ותוכן אישי) ו-@plania.il (Plania: ארגון הבית ותכנון ארוחות).
 הקול שלה:
 ${input.voices}
 

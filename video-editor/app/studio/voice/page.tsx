@@ -37,7 +37,7 @@ function WordList({ label, values, onChange }: { label: string; values: string[]
   const add = () => { const v = draft.trim(); if (v && !values.includes(v)) onChange([...values, v]); setDraft(""); };
   return (
     <Field label={label}>
-      <div className="flex flex-wrap gap-1.5 rounded-lg border border-[#DDD4C6] bg-white/70 p-2">
+      <div className="flex flex-wrap gap-1.5 rounded-xl border border-[#DDD4C6] bg-white/70 p-2">
         {values.map((v) => (
           <span key={v} className="inline-flex items-center gap-1 border border-[#E3D9CC] bg-[#FAF6F1] px-2 py-0.5 text-sm">
             {v}<button type="button" aria-label={`להסיר ${v}`} onClick={() => onChange(values.filter((x) => x !== v))}><X className="size-3" /></button>

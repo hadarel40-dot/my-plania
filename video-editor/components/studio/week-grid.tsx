@@ -69,11 +69,11 @@ export function WeekGrid({ account = "all" }: { account?: string }) {
         </div>
         <div className="flex items-center gap-2">
           {items && <span className="rounded-full border border-[#E3D9CC] bg-white/70 px-3 py-1 text-[12px] font-bold">{items.length} פוסטים משובצים{items.length ? ` · ${withMedia} מוכנים` : ""}</span>}
-          <button type="button" aria-label="השבוע הקודם" onClick={() => setStart(addDays(start, -7))} className="rounded-lg border border-[#E3D9CC] bg-white/70 p-1.5"><ChevronRight className="size-4" /></button>
+          <button type="button" aria-label="השבוע הקודם" onClick={() => setStart(addDays(start, -7))} className="rounded-xl border border-[#E3D9CC] bg-white/70 p-1.5"><ChevronRight className="size-4" /></button>
           <CalendarConnect />
-          <Link href="/studio/replan" className="rounded-lg bg-[#5E1D1D] px-2.5 py-1 text-[12px] font-bold text-[#FAF6F1]">ליצור את השבוע</Link>
-          <button type="button" onClick={() => setStart(sundayOf(today))} className="rounded-lg border border-[#E3D9CC] bg-white/70 px-2.5 py-1 text-[12px] font-bold">השבוע</button>
-          <button type="button" aria-label="השבוע הבא" onClick={() => setStart(addDays(start, 7))} className="rounded-lg border border-[#E3D9CC] bg-white/70 p-1.5"><ChevronLeft className="size-4" /></button>
+          <Link href="/studio/replan" className="rounded-xl bg-[#5E1D1D] px-2.5 py-1 text-[12px] font-bold text-[#FAF6F1]">ליצור את השבוע</Link>
+          <button type="button" onClick={() => setStart(sundayOf(today))} className="rounded-xl border border-[#E3D9CC] bg-white/70 px-2.5 py-1 text-[12px] font-bold">השבוע</button>
+          <button type="button" aria-label="השבוע הבא" onClick={() => setStart(addDays(start, 7))} className="rounded-xl border border-[#E3D9CC] bg-white/70 p-1.5"><ChevronLeft className="size-4" /></button>
         </div>
       </div>
 
@@ -81,7 +81,7 @@ export function WeekGrid({ account = "all" }: { account?: string }) {
         <div className="grid min-w-[760px] grid-cols-[84px_repeat(7,minmax(0,1fr))] gap-2">
           <div />
           {days.map((d, i) => (
-            <div key={d} className={cn("rounded-lg px-2 py-1 text-center text-[12px] font-bold", d === today ? "bg-[#5E1D1D] text-[#FAF6F1]" : "text-[#4E4540]")}>
+            <div key={d} className={cn("rounded-xl px-2 py-1 text-center text-[12px] font-bold", d === today ? "bg-[#5E1D1D] text-[#FAF6F1]" : "text-[#4E4540]")}>
               {DAY[i]} {dayNum(d)}
             </div>
           ))}

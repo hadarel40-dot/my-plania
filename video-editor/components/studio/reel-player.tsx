@@ -521,7 +521,7 @@ function VoiceOver({ draft, onChange, reelSeconds, voUrl, onStart, onStop }: { d
           <p className="text-[12px] leading-relaxed text-[#6A6158]">לוחצים "להקליט", והריל מתחיל להתנגן בלי קול. מדברים בקצב של הכרטיסים, והטקסט של כל כרטיס מודגש כשמגיע הזמן שלו. ההקלטה נעצרת לבד בסוף הריל ({Math.round(reelSeconds)} שניות).</p>
           <ol className="space-y-1.5 rounded-xl bg-[#FAF6F1] p-3">
             {kit.cards.map((c, i) => (
-              <li key={i} className={cn("rounded-lg px-2 py-1.5 text-[14px] leading-snug transition", rec && now === i ? "bg-[#5E1D1D] font-bold text-[#FAF6F1]" : "text-[#2A2622]")}>
+              <li key={i} className={cn("rounded-xl px-2 py-1.5 text-[14px] leading-snug transition", rec && now === i ? "bg-[#5E1D1D] font-bold text-[#FAF6F1]" : "text-[#2A2622]")}>
                 {(c.headline ?? c.text).replace(/\*/g, "")}{c.headline && c.body ? `. ${c.body}` : ""}
               </li>
             ))}
@@ -887,7 +887,7 @@ function ReelStrip({ kit, assets, playerRef, fps }: { kit: NonNullable<Draft["da
         <span>ציר הזמן</span><span dir="ltr">{now.toFixed(1)}s / {total.toFixed(1)}s</span>
       </div>
       <div dir="ltr" className="relative">
-        <div className="flex h-[54px] gap-[2px] overflow-hidden rounded-lg">
+        <div className="flex h-[54px] gap-[2px] overflow-hidden rounded-xl">
           {kit.segments.map((x, i) => {
             const url = assets?.[`seg-${i + 1}`]?.url;
             const start = acc; acc += x.seconds;

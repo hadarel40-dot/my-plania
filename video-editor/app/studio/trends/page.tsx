@@ -45,7 +45,7 @@ export default function TrendsPage() {
             className={`rounded-full border px-3 py-1.5 text-sm ${niche === n.value ? "border-[#5E1D1D] bg-[#5E1D1D] text-[#FBF8F3]" : "border-[#E3D9CC] hover:border-[#5E1D1D]"}`}>{n.label}</button>
         ))}
         {(reports?.length ?? 0) > 1 && (
-          <select value={report?.date ?? ""} onChange={(e) => setPicked(e.target.value)} className="mr-auto rounded-lg border border-[#DDD4C6] bg-white/70 px-2 py-1.5 text-sm">
+          <select value={report?.date ?? ""} onChange={(e) => setPicked(e.target.value)} className="mr-auto rounded-xl border border-[#DDD4C6] bg-white/70 px-2 py-1.5 text-sm">
             {reports!.map((r) => <option key={r.date} value={r.date}>{formatDate(r.date)}</option>)}
           </select>
         )}

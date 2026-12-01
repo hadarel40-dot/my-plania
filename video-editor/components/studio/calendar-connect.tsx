@@ -31,7 +31,7 @@ export function CalendarConnect({ className = "" }: { className?: string }) {
   const webcal = feed?.replace(/^https?:/, "webcal:");
   return (
     <>
-      <button type="button" onClick={show} className={`inline-flex items-center gap-1 rounded-lg border border-[#E3D9CC] bg-white/70 px-2.5 py-1 text-[12px] font-bold text-[#5E1D1D] hover:border-[#5E1D1D] ${className}`}>
+      <button type="button" onClick={show} className={`inline-flex items-center gap-1 rounded-xl border border-[#E3D9CC] bg-white/70 px-2.5 py-1 text-[12px] font-bold text-[#5E1D1D] hover:border-[#5E1D1D] ${className}`}>
         <CalendarPlus className="size-3.5" />ליומן שלי
       </button>
       {open && (

@@ -32,10 +32,11 @@ async function search(query: string, lang: "he" | "en"): Promise<Article[]> {
 }
 
 export const NEWS_QUERIES: { niche: string; q: string; lang: "he" | "en" }[] = [
-  { niche: "travel", q: "טיולים טרנד רשתות חברתיות", lang: "he" },
-  { niche: "travel", q: "travel planning trend TikTok OR Instagram", lang: "en" },
-  { niche: "business", q: "עסקים קטנים אינסטגרם", lang: "he" },
-  { niche: "business", q: "small business Instagram Reels trend", lang: "en" },
+  // @hadarelifergan: קורסי Claude ובנייה לעסקים קטנים, ותוכן אישי של יוצרת
+  { niche: "business", q: "Claude AI לבנות אתר בלי קוד", lang: "he" },
+  { niche: "business", q: "Claude AI build website app no code trend", lang: "en" },
+  { niche: "business", q: "vibe coding small business tools Instagram Reels", lang: "en" },
+  { niche: "travel", q: "creator behind the scenes building with AI reels trend", lang: "en" },
   { niche: "home", q: "ארגון הבית טיפים טרנד", lang: "he" },
   { niche: "home", q: "home organization TikTok trend", lang: "en" },
   { niche: "meals", q: "תכנון ארוחות מתכונים טרנד", lang: "he" },

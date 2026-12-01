@@ -184,11 +184,11 @@ function SuggestionCard({ s, busyDays, onDone }: { s: Suggestion; busyDays: Set<
             <div className="flex flex-wrap gap-1.5">
               {Array.from({ length: 7 }, (_, i) => addDays(today, i + 1)).map((d) => (
                 <button key={d} type="button" disabled={busy} onClick={() => save(d)}
-                  className={cn("rounded-lg border px-2 py-1 text-[12px] font-semibold", busyDays.has(d) ? "border-[#E3D9CC] text-[#9A8C85]" : "border-[#5E1D1D] bg-white/80")}>
+                  className={cn("rounded-xl border px-2 py-1 text-[12px] font-semibold", busyDays.has(d) ? "border-[#E3D9CC] text-[#9A8C85]" : "border-[#5E1D1D] bg-white/80")}>
                   {DAYS[new Date(`${d}T12:00:00`).getDay()]} {formatDate(d)}{busyDays.has(d) ? " · תפוס" : ""}
                 </button>
               ))}
-              <button type="button" disabled={busy} onClick={() => save(null)} className="rounded-lg border border-dashed border-[#9A8C85] px-2 py-1 text-[12px]">בלי תאריך</button>
+              <button type="button" disabled={busy} onClick={() => save(null)} className="rounded-xl border border-dashed border-[#9A8C85] px-2 py-1 text-[12px]">בלי תאריך</button>
             </div>
             <button type="button" className="mt-2 text-[12px] underline" onClick={() => setMode("")}>ביטול</button>
           </div>
@@ -197,7 +197,7 @@ function SuggestionCard({ s, busyDays, onDone }: { s: Suggestion; busyDays: Set<
           <div>
             <Label className="mb-1.5">למה לא? (כדי שאלמד)</Label>
             <div className="flex flex-wrap gap-1.5">
-              {REASONS.map((r) => <button key={r} type="button" disabled={busy} onClick={() => dismiss(r)} className="rounded-lg border border-[#E3D9CC] bg-white/80 px-2 py-1 text-[12px] hover:border-[#5E1D1D]">{r}</button>)}
+              {REASONS.map((r) => <button key={r} type="button" disabled={busy} onClick={() => dismiss(r)} className="rounded-xl border border-[#E3D9CC] bg-white/80 px-2 py-1 text-[12px] hover:border-[#5E1D1D]">{r}</button>)}
             </div>
             <button type="button" className="mt-2 text-[12px] underline" onClick={() => setMode("")}>ביטול</button>
           </div>

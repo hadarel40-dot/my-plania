@@ -124,6 +124,9 @@ html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 .studio .s-accent { font-family: "Bellefair", "Frank Ruhl Libre", Georgia, serif; font-weight: 400; letter-spacing: 0; color: #5E1D1D; }
 .studio h1, .studio h2 { color: #5E1D1D; }
 .studio ::selection { background: rgb(181 132 142 / 0.35); }
+/* אחידות בכל הדפים: שדות ותפריטים נפתחים באותו גובה ואותה פינה כמו הכפתורים */
+.studio select { min-height: 40px; border-radius: 0.75rem; }
+.studio input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]) { border-radius: 0.75rem; }
 /* נגיעה של Plania's: קו בורדו עליון על הלשוניות, כמו באתר */
 .studio nav[aria-label="ניווט בסטודיו"] > div:first-child { border-top: 4px solid #5E1D1D; }
 

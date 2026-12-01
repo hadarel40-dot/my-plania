@@ -181,14 +181,14 @@ export function WeekStrip({ today }: { today: string }) {
                 const dr = x.draft_id ? data!.drafts[x.draft_id] : undefined;
                 const t = data!.thumbs[thumbPath(dr) ?? ""];
                 return (
-                  <Link key={x.id} href={dr ? `/studio/reel?id=${dr.id}` : "/studio/board"} title={x.title} className="mb-1 block overflow-hidden rounded-lg border border-[#E3D9CC] bg-[#F2ECE4]">
+                  <Link key={x.id} href={dr ? `/studio/reel?id=${dr.id}` : "/studio/board"} title={x.title} className="mb-1 block overflow-hidden rounded-xl border border-[#E3D9CC] bg-[#F2ECE4]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     {t ? <img src={t} alt="" className="aspect-square w-full object-cover" /> : <p className="line-clamp-3 p-1 text-[10px] font-semibold leading-tight">{x.title}</p>}
                     <p className="truncate px-1 py-0.5 text-[10px] font-bold">{FORMAT[x.format] ?? x.format}</p>
                   </Link>
                 );
               })}
-              {!list.length && <div className="aspect-square rounded-lg border border-dashed border-[#E3D9CC]" />}
+              {!list.length && <div className="aspect-square rounded-xl border border-dashed border-[#E3D9CC]" />}
             </div>
           );
         })}

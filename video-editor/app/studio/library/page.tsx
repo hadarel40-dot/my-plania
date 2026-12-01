@@ -57,7 +57,7 @@ export default function LibraryPage() {
         {TABS.map((t) => (
           <button key={t.key} type="button" onClick={() => setTab(t.key)} className={cn("rounded-full border px-3 py-1.5 text-sm font-semibold", tab === t.key ? "border-[#5E1D1D] bg-[#5E1D1D] text-[#FAF6F1]" : "border-[#E3D9CC] bg-[#FAF6F1] hover:border-[#5E1D1D]")}>{t.label}</button>
         ))}
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="חיפוש" className="mr-auto w-48 rounded-lg border border-[#DDD4C6] bg-white/70 px-3 py-1.5 text-sm focus:border-[#5E1D1D] focus:outline-none" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="חיפוש" className="mr-auto w-48 rounded-xl border border-[#DDD4C6] bg-white/70 px-3 py-1.5 text-sm focus:border-[#5E1D1D] focus:outline-none" />
       </div>
       {!items ? <Loading /> : (
         <div className="space-y-6">

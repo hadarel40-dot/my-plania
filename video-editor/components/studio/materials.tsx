@@ -43,7 +43,7 @@ export function MaterialsPanel({ draft, onChange }: { draft: Draft; onChange: (d
               {m.matches.map((x, i) => (
                 <div key={i} className="flex gap-3 rounded-xl border border-[#E3D9CC] bg-white/70 p-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/api/studio/drive-thumb?id=${x.file_id}`} alt="" className="h-20 w-14 shrink-0 rounded-lg bg-[#F0E8DF] object-cover" />
+                  <img src={`/api/studio/drive-thumb?id=${x.file_id}`} alt="" className="h-20 w-14 shrink-0 rounded-xl bg-[#F0E8DF] object-cover" />
                   <div className="min-w-0">
                     <Label>{x.target}</Label>
                     <p className="truncate text-[13px] font-semibold" title={byId[x.file_id]?.name}>{byId[x.file_id]?.name}</p>

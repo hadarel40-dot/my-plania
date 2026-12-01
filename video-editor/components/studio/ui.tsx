@@ -95,7 +95,7 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
   );
 }
 
-export const inputCls = "w-full rounded-lg border border-[#DDD4C6] bg-white/70 px-3 py-2 text-sm text-[#2A2622] placeholder:text-[#6A6158]/70 focus:border-[#5E1D1D] focus:outline-none";
+export const inputCls = "w-full min-h-[42px] rounded-xl border border-[#DDD4C6] bg-white/80 px-3 py-2 text-[14px] text-[#2A2622] placeholder:text-[#6A6158]/70 focus:border-[#5E1D1D] focus:outline-none";
 
 export function Select<T extends string>({ value, onChange, options, className }: { value: T; onChange: (v: T) => void; options: readonly { value: T; label: string }[]; className?: string }) {
   return (
@@ -140,7 +140,7 @@ export function toast(message: string, bad = false) {
   const el = document.createElement("div");
   el.textContent = message;
   el.setAttribute("role", "status");
-  el.className = `fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-lg px-4 py-2 text-sm shadow-md ${bad ? "bg-[#F3DCD5] text-[#8A3324]" : "bg-[#5E1D1D] text-[#FAF6F1]"}`;
+  el.className = `fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-xl px-4 py-2 text-sm shadow-md ${bad ? "bg-[#F3DCD5] text-[#8A3324]" : "bg-[#5E1D1D] text-[#FAF6F1]"}`;
   document.body.appendChild(el);
   setTimeout(() => el.remove(), bad ? 6000 : 3000);
 }

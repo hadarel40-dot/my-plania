@@ -352,7 +352,7 @@ export function CarouselView({ draft, onChange }: { draft: Draft; onChange: (d: 
               <span className="px-1.5 text-[12px] font-bold text-[#6A6158]">בלי תמונות</span>
               {([["cream", "שמנת"], ["ink", "כהה"], ["butter", "צהוב"]] as const).map(([v, l]) => (
                 <button key={v} type="button" role="radio" aria-checked={style === v} onClick={() => setStyle(v)}
-                  className={`min-h-[32px] rounded-lg px-2.5 text-[12px] font-bold transition ${style === v ? "bg-[#5E1D1D] text-[#FAF6F1]" : "text-[#5E1D1D] hover:bg-[#F2ECE4]"}`}>{l}</button>
+                  className={`min-h-[32px] rounded-xl px-2.5 text-[12px] font-bold transition ${style === v ? "bg-[#5E1D1D] text-[#FAF6F1]" : "text-[#5E1D1D] hover:bg-[#F2ECE4]"}`}>{l}</button>
               ))}
             </div>
           </div>
@@ -454,8 +454,8 @@ function SlideEditor({ edit, setEdit, images, account }: { edit: Carousel; setEd
             <div className="flex gap-3">
               {images?.[i] ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={images[i]} alt="" className="hidden h-[125px] w-[100px] shrink-0 rounded-lg border border-[#E3D9CC] object-cover sm:block" />
-              ) : <div className="hidden h-[125px] w-[100px] shrink-0 rounded-lg border border-dashed border-[#DDD4C6] sm:block" />}
+                <img src={images[i]} alt="" className="hidden h-[125px] w-[100px] shrink-0 rounded-xl border border-[#E3D9CC] object-cover sm:block" />
+              ) : <div className="hidden h-[125px] w-[100px] shrink-0 rounded-xl border border-dashed border-[#DDD4C6] sm:block" />}
               <div className="min-w-0 flex-1">
                 <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
                   <span className="s-serif text-lg">{i + 1}</span>
@@ -536,7 +536,7 @@ function DrivePicker({ onPick, onClose }: { onPick: (id: string) => void; onClos
           <input className={`${inputCls} min-w-[160px] flex-1`} placeholder="חיפוש לפי שם או תיקייה" value={q} onChange={(e) => setQ(e.target.value)} />
           <div className="flex gap-1 rounded-xl border border-[#E3D9CC] bg-white p-1">
             {([["all", "הכול"], ["image", "תמונות"], ["video", "מסרטונים"]] as const).map(([v, l]) => (
-              <button key={v} type="button" onClick={() => setKind(v)} className={`min-h-[32px] rounded-lg px-2.5 text-[12px] font-bold ${kind === v ? "bg-[#5E1D1D] text-[#FAF6F1]" : "text-[#5E1D1D]"}`}>{l}</button>
+              <button key={v} type="button" onClick={() => setKind(v)} className={`min-h-[32px] rounded-xl px-2.5 text-[12px] font-bold ${kind === v ? "bg-[#5E1D1D] text-[#FAF6F1]" : "text-[#5E1D1D]"}`}>{l}</button>
             ))}
           </div>
         </div>
@@ -562,7 +562,7 @@ function DrivePicker({ onPick, onClose }: { onPick: (id: string) => void; onClos
 
 /** בחירה קטנה לשקופית אחת: "כמו בכולן" או ערך משלה */
 function SlideChoice<T extends string>({ label, value, onChange, options }: { label: string; value: T | undefined; onChange: (v: T | undefined) => void; options: [T, string][] }) {
-  const chip = (on: boolean) => `min-h-[30px] rounded-lg px-2 text-[12px] font-bold transition ${on ? "bg-[#5E1D1D] text-[#FAF6F1]" : "text-[#5E1D1D] hover:bg-[#F2ECE4]"}`;
+  const chip = (on: boolean) => `min-h-[30px] rounded-xl px-2 text-[12px] font-bold transition ${on ? "bg-[#5E1D1D] text-[#FAF6F1]" : "text-[#5E1D1D] hover:bg-[#F2ECE4]"}`;
   return (
     <div className="flex items-center gap-1 rounded-xl border border-[#E3D9CC] bg-white/80 p-1" role="radiogroup" aria-label={label}>
       <span className="px-1 text-[11px] font-bold text-[#9A8C85]">{label}</span>
@@ -647,7 +647,7 @@ function FromReel({ reelId, slides }: { reelId: string; slides: number }) {
   }, [reelId]);
   return (
     <a href={`/studio/reel?id=${reelId}`} className="flex items-center gap-3 rounded-2xl border border-[#E3D9CC] bg-[#FFFDFB] p-3 transition hover:border-[#5E1D1D]">
-      <span className="relative block h-[72px] w-[48px] shrink-0 overflow-hidden rounded-lg bg-[#2A2622]">
+      <span className="relative block h-[72px] w-[48px] shrink-0 overflow-hidden rounded-xl bg-[#2A2622]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {reel?.thumb && <img src={reel.thumb} alt="" className="size-full object-cover" />}
       </span>
