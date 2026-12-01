@@ -7,7 +7,7 @@ import { cleanDeep } from "./clean";
 import { SPLIT_LOOK, applyCaptionDefaults, type BrandKit } from "./brand";
 import { ACCOUNTS, NICHES, type Beat, type Carousel, type Materials, type Check, type Draft, type DraftData, type Hook, type ScreenCard } from "./config";
 import { scoreHook, words } from "./hookscore";
-import { MIN_SCORE, filterPassing, strengthenHooks } from "./quality";
+import { MIN_SCORE, filterPassing, polishHebrew, strengthenHooks } from "./quality";
 
 /**
  * מנוע הריל, לפי כללי הסקיל ig-reel. הוא כותב רק לטיוטה עצמה:
@@ -294,7 +294,8 @@ ${carouselKindBlock(draft.data.content_type)}
 1. cover: השער. headline עד שש מילים, חד וספציפי, body שורה אחת של הבטחה.
 2. stake: למה זה חשוב לצופה, במשפט אחד. גם היא צריכה לעבוד כשער שני, אז לא הקדמה.
 3 והלאה. point: רעיון אחד בכל שקופית. headline של 1 עד 5 מילים (מילה אחת חזקה עובדת הכי טוב), body עד 25 מילים.
-body בשקופיות cover, stake ו-point: שלוש שורות קצרות, מופרדות בירידת שורה: משפט קצר ומודגש (עד 5 מילים), שורה אישית וקלילה (עד 8 מילים, יוצאת בכתב יד), ושורה שלישית קצרה של מה זה נותן לה (עד 4 מילים, יוצאת עם חץ).
+body בשקופיות cover, stake ו-point: שלוש שורות קצרות, מופרדות בירידת שורה: משפט קצר ומודגש (בערך 4 עד 7 מילים), שורה אישית וקלילה (משפט טבעי, יוצאת בכתב יד), ושורה שלישית קצרה של מה זה נותן (בערך 3 עד 6 מילים, יוצאת עם חץ).
+כל שורה היא משפט עברי שלם ותקין בפני עצמו, בגוף ראשון נקבה כשהיא מדברת על עצמה ("אני יודעת מראש מה מכינים", לא "ידע מראש מה מכינים"). בלי קיצורים ("מוצאי שבת", לא "מוצש").
 לפני האחרונה. recap: הכל כרשימה קצרה, השקופית שמצלמים ושולחים. body עם שורה לכל נקודה.
 אחרונה. ${goalCta(draft.data.goal)}
 caption: הכיתוב לפוסט. שורה ראשונה שמושכת להמשיך לקרוא, גוף קצר בקול שלה, קריאה אחת לפעולה, ושלושה האשטגים רלוונטיים בסוף.
@@ -314,6 +315,12 @@ alt: תיאור קצר של השער, לקוראי מסך.
   }
   // ברירות המחדל של החשבון: עיצוב, קריאה לפעולה ותגיות
   const { palette: _palette, cta: _cta, hashtags: _tags, ...theme } = kit ?? {}; // eslint-disable-line @typescript-eslint/no-unused-vars
+  // עריכה לשונית: כל הכותרות, השורות והכיתוב עוברים תיקון עברית לפני שהם מגיעים אליה
+  {
+    const flat = [...carousel.slides.flatMap((x) => [x.headline, x.body]), carousel.caption];
+    const fixed = await polishHebrew(flat, voice);
+    carousel = { ...carousel, slides: carousel.slides.map((x, i) => ({ ...x, headline: fixed[i * 2], body: fixed[i * 2 + 1] })), caption: fixed[fixed.length - 1] };
+  }
   // בלי עיצוב מותג ובלי עיצוב קודם: "השער שלי" (תמונה מלאה, כותרת ענקית, כתב יד וחץ)
   const look = Object.keys(theme).length ? theme : SPLIT_LOOK;
   const kept = keepImages(draft.data.carousel, { ...carousel, caption: applyCaptionDefaults(carousel.caption, kit), ...(!draft.data.carousel?.theme ? { theme: look, style: "photo" as const } : {}) });
@@ -489,6 +496,15 @@ const UploadReelSchema = z.object({
  * סרטונים בלי דיבור: נכתבים כרטיסי טקסט קצרים לפי הרעיון, אחד לכל קטע או שניים.
  */
 export async function writeUploadReel(input: { voice: string; idea: string; transcript: string | null; cardCount: number; hook?: string; goal?: string }) {
+  const raw = await writeUploadReelRaw(input);
+  // עריכה לשונית לכרטיסים ולכיתוב (ההוק שהיא בחרה נשאר כמו שהוא)
+  const flat = [...raw.cards.flatMap((c) => [c.headline, c.body]), raw.caption, raw.title];
+  const fixed = await polishHebrew(flat, input.voice);
+  const cards = raw.cards.map((c, i) => ({ ...c, headline: i === 0 && input.hook ? c.headline : fixed[i * 2], body: fixed[i * 2 + 1] }));
+  return { ...raw, cards, caption: fixed[raw.cards.length * 2], title: fixed[raw.cards.length * 2 + 1] };
+}
+
+async function writeUploadReelRaw(input: { voice: string; idea: string; transcript: string | null; cardCount: number; hook?: string; goal?: string }) {
   return cleanDeep(await askBrain({
     prefer: "claude", schema: UploadReelSchema,
     system: "את מנהלת הסושיאל שלה. עברית מדוברת וחמה, בלי אימוג'י, בלי מקפים ארוכים, בלי מספרים מומצאים. את שם האפליקציה כותבים Plania.",
@@ -556,7 +572,9 @@ ${input.format === "carousel" ? "השער של קרוסלה" : "הכרטיס ה�
 כתבי 5 פתיחות חלופיות, כל אחת בזווית אחרת: סקרנות, טעות נפוצה, תוצאה, הזדהות אישית, ומשפט נועז. כולן חייבות להתאים למה שבא אחריהן.
 headline עד 6 מילים. body ${input.format === "carousel" ? "שורה אחת קצרה של הבטחה" : "ריק"}. לא לחזור על הפתיחה הנוכחית.` }],
   }));
-  return raw.hooks.slice(0, 5);
+  const hooks = raw.hooks.slice(0, 5);
+  const fixed = await polishHebrew(hooks.flatMap((h) => [h.headline, h.body]), input.voice);
+  return hooks.map((h, i) => ({ headline: fixed[i * 2], body: fixed[i * 2 + 1] }));
 }
 
 export const REWRITES = { short: "קצר יותר, חצי מהאורך בערך", sharp: "חד ונועז יותר, מילים חזקות", personal: "יותר אישי, מהחוויה שלה", simple: "פשוט וברור יותר, מילים יומיומיות" } as const;
@@ -564,6 +582,12 @@ const RewriteSchema = z.object({ headline: z.string(), body: z.string() });
 
 /** שכתוב מהיר של שקופית או כרטיס, בלי לשנות את המשמעות */
 export async function rewriteText(input: { voice: string; headline: string; body: string; how: keyof typeof REWRITES }) {
+  const r = await rewriteTextRaw(input);
+  const [headline, body] = await polishHebrew([r.headline, r.body], input.voice);
+  return { headline, body };
+}
+
+async function rewriteTextRaw(input: { voice: string; headline: string; body: string; how: keyof typeof REWRITES }) {
   return cleanDeep(await askBrain({
     prefer: "claude", schema: RewriteSchema,
     system: "את עורכת טקסט לסושיאל. עברית מדוברת, בקול שלה, בלי אימוג'י, בלי מקפים ארוכים, בלי מספרים מומצאים. את שם האפליקציה כותבים Plania.",

@@ -294,6 +294,14 @@ export function CarouselView({ draft, onChange }: { draft: Draft; onChange: (d: 
               <span className="mx-1 hidden h-6 w-px bg-[#E3D9CC] sm:block" />
               <Btn variant="line" onClick={() => setEdit(structuredClone(c))}><Pencil className="size-4" />עריכה מלאה וכיתוב</Btn>
               <Btn variant="line" busy={busy === "regen"} onClick={regen}><Sparkles className="size-4" />לכתוב מחדש</Btn>
+              <Btn variant="line" busy={busy === "polish"} onClick={async () => {
+                setBusy("polish");
+                try {
+                  const r = await studioCall<{ draft: Draft; changed: boolean }>("polish", { draftId: draft.id });
+                  onChange(r.draft); setLiveCar(null);
+                  toast(r.changed ? "תיקנתי את העברית. אפשר לחזור לגרסה הקודמת" : "העברית כבר תקינה");
+                } catch (e) { toast((e as Error).message, true); } finally { setBusy(""); }
+              }}>לתקן עברית</Btn>
               {history.length > 0 && <Btn variant="line" busy={busy === "revert"} onClick={revert}><Undo2 className="size-4" />לגרסה הקודמת</Btn>}
             </>
           )}

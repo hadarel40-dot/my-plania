@@ -1,5 +1,6 @@
 import "server-only";
 import { principlesBlock } from "./knowledge";
+import { HEBREW_RULES } from "./quality";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getUser } from "@/lib/supabase/server";
 import { ACCOUNTS, DEFAULT_VOICE, type Account, type VoiceProfile } from "./config";
@@ -47,6 +48,7 @@ export function voiceBlock(v: VoiceProfile, account: Account) {
     v.learnings?.stop.length ? `מה לא עבד: ${v.learnings.stop.join(" | ")}` : "",
     v.learnings?.try_next.length ? `לנסות עכשיו: ${v.learnings.try_next.join(" | ")}` : "",
     principlesBlock(),
+    HEBREW_RULES,
     "תמיד: עברית מדוברת, בלי אימוג'י, בלי מקפים ארוכים, בלי קלישאות ובלי שפה שיווקית מנופחת.",
   ].filter(Boolean).join("\n");
 }

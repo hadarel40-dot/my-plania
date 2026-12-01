@@ -1,5 +1,5 @@
 import "server-only";
-import { MIN_SCORE, filterPassing, strengthenHooks } from "./quality";
+import { MIN_SCORE, filterPassing, polishHebrew, strengthenHooks } from "./quality";
 import { z } from "zod";
 import { askBrain, type BrainPart } from "@/lib/ai/brain";
 import { cleanDeep } from "./clean";
@@ -514,6 +514,11 @@ ${carouselMixBlock(input.carouselsThisMonth ?? [])}
   // שער איכות: ההוק של כל אפשרות נבדק ומשוכתב עד 80, ואפשרות שלא עברה לא מוצגת
   const flat = days.flatMap((d, di) => d.options.map((o, oi) => ({ spoken: o.hook, di, oi })));
   const strong = await strengthenHooks(flat, input.voice);
+  // עריכה לשונית לכותרות ולרעיונות של כל האפשרויות
+  const texts = days.flatMap((d) => d.options.flatMap((o) => [o.title, o.idea]));
+  const fixed = await polishHebrew(texts, input.voice);
+  let k = 0;
+  for (const d of days) for (const o of d.options) { o.title = fixed[k++]; o.idea = fixed[k++]; }
   return days.map((d, di) => ({
     ...d,
     options: d.options.flatMap((o, oi) => {

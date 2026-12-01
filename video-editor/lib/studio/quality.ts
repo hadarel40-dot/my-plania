@@ -29,7 +29,8 @@ const HOW_TO = `איך מגיעים ל-80 ומעלה (כל חמש הבדיקות
 - סיכון: מילה שאומרת מה מפסידים או מה על הכף: בלי, טעות, הכי, רק, במקום, לפני, אל, לא, האמת, סוד, בזבזתי.
 - חזית: המילה החשובה (המספר, הסיכון או השם) בשלוש המילים הראשונות. לא לפתוח ב"אז", "היום", "היי", "בואי".
 - פנייה: פונה לצופה אחת ("את", "לך", "שלך") או פותח בציווי ("תפסיקי", "תנסי").
-בלי הקדמה, בלי ברכה, בלי האשטג, בלי אימוג'י, בלי מספרים מומצאים.`;
+בלי הקדמה, בלי ברכה, בלי האשטג, בלי אימוג'י, בלי מספרים מומצאים.
+והכי חשוב: ההוק חייב להישמע כמו משפט עברי טבעי שאפשר להגיד בקול. לא לדחוס מילים כדי לעבור בדיקה. משפט שבור לא שווה ציון.`;
 
 /**
  * שער האיכות: הוקים מתחת ל-80 חוזרים לשכתוב עם ההסבר המדויק מה נכשל (עד שני סבבים),
@@ -59,7 +60,53 @@ export async function strengthenHooks<T extends HookIn>(items: T[], context: str
       if (next.score > old.score) cur[f.index] = next;
     }
   }
+  // עריכה לשונית בסוף: הניסוח המתוקן נכנס אם הוא עדיין עובר את הרף (או לפחות לא יורד בציון)
+  const polished = await polishHebrew(cur.map((h) => h.spoken), context);
+  cur = cur.map((h, i) => {
+    if (polished[i] === h.spoken) return h;
+    const p = { ...h, spoken: polished[i], ...scoreHook(polished[i], h) } as Scored<T>;
+    return p.score >= MIN_SCORE || p.score >= h.score ? p : h;
+  });
   return cur;
 }
 
 export const filterPassing = <T extends { score: number }>(items: T[]) => items.filter((h) => h.score >= MIN_SCORE);
+
+/** הכללים של עברית תקינה, לכל כתיבה */
+export const HEBREW_RULES = `עברית תקינה וטבעית קודמת לכל מגבלת אורך:
+- משפטים שלמים, עם נושא ופועל בהתאמה. היא מדברת בגוף ראשון נקבה ("אני יודעת", "עוצרת", "מכינה"), וכשפונים לצופה, בנקבה ("את יודעת").
+- בלי קיצורים: "מוצאי שבת" ולא "מוצש", "שבוע הבא" ולא "שבו"ה".
+- בלי משפטים קטועים או מילים שנבלעו, ובלי ניסוח שנשמע מתורגם. לכתוב כמו שישראלית אומרת בדיבור.
+- אם מגבלת מילים פוגעת במשפט, עדיף מילה או שתיים יותר ומשפט תקין.`;
+
+const PolishSchema = z.object({ texts: z.array(z.object({ id: z.number().int(), text: z.string() })) });
+
+/**
+ * עריכה לשונית: עוברת על כל הטקסטים ומתקנת עברית (התאמה, משפטים חסרים, קיצורים, ניסוח מוזר),
+ * בלי לשנות משמעות ובלי להאריך הרבה. ירידות שורה נשמרות. אם העריכה נכשלת, הטקסט המקורי נשאר.
+ */
+export async function polishHebrew(texts: string[], context = ""): Promise<string[]> {
+  const items = texts.map((t, id) => ({ id, t })).filter((x) => x.t.trim());
+  if (!items.length) return texts;
+  try {
+    const out = cleanDeep(await askBrain({
+      prefer: "claude", schema: PolishSchema,
+      system: "את עורכת לשון לעברית מדוברת ברשתות. מתקנת רק מה שלא תקין או לא טבעי, שומרת על הקול, האורך והמשמעות.",
+      parts: [{ text: `${context ? `${context}\n\n` : ""}${HEBREW_RULES}
+
+תקני כל טקסט ברשימה. לשמור על ירידות השורה (\\n) בדיוק כמו במקור, על אותו מספר שורות, ועל {{המספר שלך}} אם מופיע. טקסט שכבר תקין מחזירים כמו שהוא.
+${items.map((x) => `#${x.id}: ${JSON.stringify(x.t)}`).join("\n")}
+
+החזירי לכל אחד id ו-text.` }],
+    }));
+    const next = [...texts];
+    for (const r of out.texts) {
+      const orig = texts[r.id];
+      if (orig == null || !r.text.trim()) continue;
+      // שומרים על מספר השורות (המבנה של העיצוב תלוי בו)
+      if (r.text.split("\n").length !== orig.split("\n").length) continue;
+      next[r.id] = r.text;
+    }
+    return next;
+  } catch { return texts; }
+}

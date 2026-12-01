@@ -13,7 +13,7 @@ import { applyReelChanges, type Segment } from "@/lib/studio/reel-edit";
 import { advise, buildVoice, inspire, planToday, planWeek, preferencesBlock, type Feedback, researchTrends, suggestFromEdit, weekOptions, weeklyStats, writeReview } from "@/lib/studio/insights";
 import { instagramConfigured, loadAccounts } from "@/lib/studio/instagram";
 import { learnFromPosts, matchPublished, saveLearnings } from "@/lib/studio/learn";
-import { MIN_SCORE, filterPassing, strengthenHooks } from "@/lib/studio/quality";
+import { MIN_SCORE, filterPassing, polishHebrew, strengthenHooks } from "@/lib/studio/quality";
 import { StudioError, getVoice, requireStudioAdmin, todayIL, voiceBlock } from "@/lib/studio/server";
 
 /** הגרסה הרגועה כברירת מחדל (כמו בתהליך השבועי): רשימה ממוספרת, הוק קבוע, או קופסה לבנה */
@@ -79,6 +79,19 @@ export async function POST(request: Request, { params }: { params: Promise<{ op:
         const passing = filterPassing(strong).map((h) => ({ headline: h.spoken, body: h.body, score: h.score })).sort((a, b) => b.score - a.score);
         if (!passing.length) throw new StudioError(`לא מצאתי פתיחה מעל ${MIN_SCORE} הפעם. אפשר לנסות שוב`, 422);
         return NextResponse.json({ hooks: passing });
+      }
+      case "polish": {
+        // לתקן רק את העברית בקרוסלה קיימת (התאמה, משפטים חסרים, קיצורים), בלי לכתוב מחדש. אפשר לחזור לגרסה הקודמת
+        const { draftId } = z.object({ draftId: uuid }).parse(body);
+        const draft = await loadDraft(draftId);
+        const car = draft.data.carousel;
+        if (!car) throw new StudioError("אין קרוסלה לתקן", 400);
+        const flat = [...car.slides.flatMap((x) => [x.headline, x.body]), car.caption];
+        const fixed = await polishHebrew(flat, await voiceWithPrefs(draft.account));
+        const carousel = { ...car, slides: car.slides.map((x, i) => ({ ...x, headline: fixed[i * 2], body: fixed[i * 2 + 1] })), caption: fixed[fixed.length - 1] };
+        const changed = JSON.stringify(carousel) !== JSON.stringify(car);
+        const history = changed ? [car, ...(draft.data.carousel_history ?? [])].slice(0, 5) : draft.data.carousel_history;
+        return NextResponse.json({ changed, draft: await saveDraft(draft.id, { ...draft.data, carousel, carousel_history: history }) });
       }
       case "rewrite": {
         // שכתוב מהיר של שקופית או כרטיס: קצר יותר, חד יותר, אישי יותר, פשוט יותר
