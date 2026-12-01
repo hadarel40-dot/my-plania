@@ -25,6 +25,10 @@ export default function HomePage() {
   const today = todayIL();
   const [items, setItems] = useState<Item[] | null>(null);
   const [open, setOpen] = useState<number | null>(null);
+  // איזה חשבון מוצג (נשמר בטלפון, כדי שבפעם הבאה ייפתח אותו חשבון)
+  const [account, setAccountState] = useState<string>("all");
+  useEffect(() => { try { const v = localStorage.getItem("studio-account"); if (v) setAccountState(v); } catch { /* מצב פרטי */ } }, []);
+  const setAccount = (v: string) => { setAccountState(v); try { localStorage.setItem("studio-account", v); } catch { /* מצב פרטי */ } };
   useEffect(() => {
     db().from("studio_items").select("*").neq("stage", "published").order("planned_date", { nullsFirst: false }).limit(300).then(({ data }) => setItems((data as Item[]) ?? []));
     db().from("studio_suggestions").select("id", { count: "exact", head: true }).eq("status", "new").then(({ count }) => setOpen(count ?? 0));
@@ -32,14 +36,30 @@ export default function HomePage() {
 
   return (
     <div className="space-y-5">
-      <WeekBoard today={today} />
+      <AccountSwitch value={account} onChange={setAccount} />
+      <WeekBoard today={today} account={account} />
       <div className="grid gap-5 lg:grid-cols-[1fr_1.1fr]">
-        <TodayPost today={today} />
+        <TodayPost today={today} account={account} />
         <Reset today={today} items={items} />
       </div>
       <p className="text-center text-[12px] text-[#9A8C85]">
         {open ? <> · <Link href="/studio/ideas" className="font-bold text-[#5E1D1D] underline underline-offset-4">{open} רעיונות מחכים</Link></> : null}
       </p>
+    </div>
+  );
+}
+
+/** מעבר בין החשבונות באינסטגרם: שניהם יחד, או אחד מהם */
+function AccountSwitch({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const opts = [{ value: "all", label: "שני החשבונות" }, ...ACCOUNTS.map((a) => ({ value: a.value, label: a.label }))];
+  return (
+    <div className="flex gap-1 overflow-x-auto rounded-full bg-[#EFE6DC] p-1 [scrollbar-width:none] sm:inline-flex" role="radiogroup" aria-label="חשבון">
+      {opts.map((o) => (
+        <button key={o.value} type="button" role="radio" aria-checked={value === o.value} onClick={() => onChange(o.value)}
+          className={cn("min-h-[40px] shrink-0 rounded-full px-4 text-[14px] font-bold transition", value === o.value ? "bg-[#5E1D1D] text-[#FAF6F1] shadow-[0_6px_14px_-8px_rgba(94,29,29,0.9)]" : "text-[#5E1D1D] hover:bg-white/60")}>
+          <span dir={o.value === "all" ? "rtl" : "ltr"}>{o.label}</span>
+        </button>
+      ))}
     </div>
   );
 }

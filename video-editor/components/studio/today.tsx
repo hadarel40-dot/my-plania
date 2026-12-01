@@ -92,8 +92,11 @@ function SendNow({ path, caption, name }: { path: string; caption: string; name:
   return <Btn busy={busy} onClick={go} className="min-h-[46px] w-full text-[15px]">{busy ? "מכינה את הסרטון..." : file ? "לשלוח עכשיו" : "לשלוח לאינסטגרם"}</Btn>;
 }
 
-async function loadRange(from: string, to: string) {
-  const { data } = await db().from("studio_items").select("*").gte("planned_date", from).lte("planned_date", to).order("planned_date");
+/** account: חשבון אחד, או "all" לשניהם */
+async function loadRange(from: string, to: string, account = "all") {
+  let q = db().from("studio_items").select("*").gte("planned_date", from).lte("planned_date", to);
+  if (account !== "all") q = q.eq("account", account);
+  const { data } = await q.order("planned_date");
   const items = (data ?? []) as Item[];
   const ids = items.flatMap((i) => (i.draft_id ? [i.draft_id] : []));
   const { data: ds } = ids.length ? await db().from("studio_drafts").select("*").in("id", ids) : { data: [] };
@@ -104,9 +107,9 @@ async function loadRange(from: string, to: string) {
 }
 
 /** הפוסט של היום (ואם אין, הבא בתור): מה עולה, באיזו גרסה, ומה עושים עכשיו */
-export function TodayPost({ today }: { today: string }) {
+export function TodayPost({ today, account = "all" }: { today: string; account?: string }) {
   const [data, setData] = useState<Awaited<ReturnType<typeof loadRange>> | null>(null);
-  useEffect(() => { loadRange(today, addDays(today, 6)).then(setData); }, [today]);
+  useEffect(() => { setData(null); loadRange(today, addDays(today, 6), account).then(setData); }, [today, account]);
   if (!data) return <Panel label="מה עולה היום"><Loading /></Panel>;
   const todays = data.items.filter((i) => i.planned_date === today && i.stage !== "published");
   const next = todays[0] ?? data.items.find((i) => i.stage !== "published");
@@ -201,11 +204,11 @@ const longDate = (iso: string) => new Intl.DateTimeFormat("he-IL", { day: "numer
  * השבוע, בגדול ובנקי: כותרת, שורה בכתב יד, ושבעה ימים עם התמונות של הפוסטים.
  * בטלפון מחליקים בין הימים. לוחצים על פוסט כדי לפתוח אותו, ועל יום ריק כדי לשבץ בו משהו.
  */
-export function WeekBoard({ today }: { today: string }) {
+export function WeekBoard({ today, account = "all" }: { today: string; account?: string }) {
   const start = sundayOf(today);
   const days = useMemo(() => Array.from({ length: 7 }, (_, i) => addDays(start, i)), [start]);
   const [data, setData] = useState<Awaited<ReturnType<typeof loadRange>> | null>(null);
-  useEffect(() => { loadRange(days[0], days[6]).then(setData); }, [days]);
+  useEffect(() => { setData(null); loadRange(days[0], days[6], account).then(setData); }, [days, account]);
   const items = data?.items ?? [];
   const types = new Set(items.map((x) => x.content_type || (x.draft_id ? data?.drafts[x.draft_id]?.data.content_type : null)).filter(Boolean));
   return (
@@ -219,7 +222,7 @@ export function WeekBoard({ today }: { today: string }) {
         </div>
         <div className="flex gap-2">
 <CalendarConnect className="min-h-[40px] rounded-xl px-3 text-[13px]" />
-                    <Link href="/studio/replan" className="inline-flex min-h-[40px] items-center rounded-xl border border-[#5E1D1D]/40 bg-white px-4 text-[13px] font-bold text-[#5E1D1D] hover:border-[#5E1D1D]">ליצור את השבוע</Link>
+                    <Link href={account !== "all" ? `/studio/replan?account=${account}` : "/studio/replan"} className="inline-flex min-h-[40px] items-center rounded-xl border border-[#5E1D1D]/40 bg-white px-4 text-[13px] font-bold text-[#5E1D1D] hover:border-[#5E1D1D]">ליצור את השבוע</Link>
           <Link href="/studio/own-video" className="inline-flex min-h-[40px] items-center rounded-xl bg-[#5E1D1D] px-4 text-[13px] font-bold text-[#FAF6F1] shadow-[0_6px_16px_-10px_rgba(94,29,29,0.9)]">+ ריל מהסרטונים שלי</Link>
         </div>
       </div>
@@ -254,9 +257,10 @@ export function WeekBoard({ today }: { today: string }) {
                     <div className="p-2.5">
                       <p className="line-clamp-2 text-[13px] font-bold leading-snug text-[#2A2622]">{x.title}</p>
                       {type && <p className="mt-1 text-[11px] font-semibold text-[#B5848E]">{labelOf(CONTENT_TYPES, type)}</p>}
+                      {account === "all" && <p className="mt-0.5 truncate text-[10px] font-bold text-[#9A8C85]" dir="ltr">@{x.account}</p>}
                     </div>
                   </Link>
-                  <div className="px-2.5 pb-2.5"><ItemActions item={x} onChange={() => loadRange(days[0], days[6]).then(setData)} /></div>
+                  <div className="px-2.5 pb-2.5"><ItemActions item={x} onChange={() => loadRange(days[0], days[6], account).then(setData)} /></div>
                   </div>
                 );
               })}

@@ -23,6 +23,8 @@ const KEEP = -1;
  */
 export default function ReplanPage() {
   const [account, setAccount] = useState<Account>("plania.il");
+  // הגיעה מהבית עם חשבון שנבחר
+  useEffect(() => { const a = new URLSearchParams(location.search).get("account"); if (a && ACCOUNTS.some((x) => x.value === a)) setAccount(a as Account); }, []);
   const dates = useMemo(() => Array.from({ length: 7 }, (_, i) => addDays(todayIL(), i + 1)).filter((d) => new Date(`${d}T12:00:00`).getDay() !== 6), []);
   const [current, setCurrent] = useState<Record<string, Item[]>>({});
   const [options, setOptions] = useState<Record<string, Option[]>>({});
