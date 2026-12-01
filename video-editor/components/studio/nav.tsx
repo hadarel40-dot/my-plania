@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { MessageCircle, MoreHorizontal, X } from "lucide-react";
+import { BarChart3, CalendarDays, Camera, ChevronLeft, Clapperboard, Film, GalleryHorizontal, Layers, LayoutTemplate, Library, MessageCircle, MoreHorizontal, PenLine, Quote, Sparkles, TrendingUp, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type NavCounts = Partial<Record<"ideas" | "hooks" | "trends" | "board" | "film" | "scripts" | "carousels" | "pick", number>>;
@@ -18,27 +18,29 @@ const TABS: { href: string; label: string; match: string[] }[] = [
   { href: "/studio/performance", label: "תוצאות", match: ["/studio/performance", "/studio/review"] },
 ];
 
-const MORE: { title: string; links: { href: string; label: string; count?: keyof NavCounts }[] }[] = [
-  { title: "ליצור", links: [
-    { href: "/studio/own-video", label: "+ ריל מהסרטונים שלי" },
-    { href: "/studio/new", label: "+ ריל חדש מתסריט" },
-    { href: "/studio/carousel", label: "קרוסלות", count: "carousels" },
-    { href: "/studio/reel", label: "רילס", count: "scripts" },
-  ] },
-  { title: "לתכנן", links: [
-    { href: "/studio/board", label: "לוח התוכן", count: "board" },
-    { href: "/studio/replan", label: "ליצור את השבוע" },
-    { href: "/studio/pick", label: "כל הגרסאות", count: "pick" },
-    { href: "/studio/film", label: "רשימת צילום", count: "film" },
+type MoreLink = { href: string; label: string; hint: string; icon: LucideIcon; count?: keyof NavCounts };
+/** הכי חשוב למעלה: שתי פעולות יצירה גדולות, ואז קבוצות קצרות של קישורים */
+const CREATE: MoreLink[] = [
+  { href: "/studio/own-video", label: "ריל מהסרטונים שלי", hint: "מעלים, והריל נבנה", icon: Film },
+  { href: "/studio/replan", label: "ליצור את השבוע", hint: "הכול מוכן בלחיצה", icon: Sparkles },
+];
+const MORE: { title: string; links: MoreLink[] }[] = [
+  { title: "התוכן שלי", links: [
+    { href: "/studio/board", label: "לוח התוכן", hint: "כל הפוסטים לפי ימים", icon: CalendarDays, count: "board" },
+    { href: "/studio/carousel", label: "קרוסלות", hint: "כל הקרוסלות", icon: GalleryHorizontal, count: "carousels" },
+    { href: "/studio/reel", label: "רילס", hint: "כל הרילס והתסריטים", icon: Clapperboard, count: "scripts" },
+    { href: "/studio/pick", label: "כל הגרסאות", hint: "לבחור גרסה לכל פוסט", icon: Layers, count: "pick" },
   ] },
   { title: "השראה", links: [
-    { href: "/studio/trends", label: "טרנדים", count: "trends" },
-    { href: "/studio/hooks", label: "משפטי פתיחה" },
-    { href: "/studio/templates", label: "תבניות" },
+    { href: "/studio/trends", label: "טרנדים", hint: "מה עולה עכשיו", icon: TrendingUp, count: "trends" },
+    { href: "/studio/hooks", label: "משפטי פתיחה", hint: "רק מעל ציון 80", icon: Quote },
+    { href: "/studio/templates", label: "תבניות", hint: "מבנים מוכנים", icon: LayoutTemplate },
   ] },
   { title: "עוד", links: [
-    { href: "/studio/library", label: "ספרייה" },
-    { href: "/studio/review", label: "סקירה שבועית" },
+    { href: "/studio/new", label: "ריל חדש מתסריט", hint: "לצלם לפי תסריט", icon: PenLine },
+    { href: "/studio/film", label: "רשימת צילום", hint: "מה לצלם השבוע", icon: Camera, count: "film" },
+    { href: "/studio/library", label: "ספרייה", hint: "כל הטיוטות", icon: Library },
+    { href: "/studio/review", label: "סקירה שבועית", hint: "מה עבד השבוע", icon: BarChart3 },
   ] },
 ];
 
@@ -53,6 +55,15 @@ export function StudioNav({ counts }: { counts: NavCounts }) {
   const on = activeTab(path);
   const [more, setMore] = useState(false);
   useEffect(() => setMore(false), [path]);
+  // כשהתפריט פתוח: הדף מאחור לא נגלל, ו-Esc סוגר
+  useEffect(() => {
+    if (!more) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMore(false); };
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey); };
+  }, [more]);
   return (
     <nav aria-label="ניווט בסטודיו" className="relative flex items-center gap-2">
       <div className="flex flex-1 gap-1 rounded-full bg-[#EFE6DC] p-1 md:flex-none">
@@ -68,27 +79,46 @@ export function StudioNav({ counts }: { counts: NavCounts }) {
         className={cn("grid size-11 shrink-0 place-items-center rounded-full border transition", more ? "border-[#5E1D1D] bg-[#5E1D1D] text-[#FAF6F1]" : "border-[#E3D9CC] bg-white/70 text-[#5E1D1D]")}>
         {more ? <X className="size-5" /> : <MoreHorizontal className="size-5" />}
       </button>
-      {more && <button type="button" aria-label="לסגור" onClick={() => setMore(false)} className="fixed inset-0 z-40 cursor-default bg-[#2A2622]/25 backdrop-blur-[2px]" />}
+      {more && <button type="button" aria-label="לסגור" onClick={() => setMore(false)} className="fixed inset-0 z-40 cursor-default bg-[#2A2622]/30 backdrop-blur-[3px]" />}
       {more && (
-        <div className="absolute inset-x-0 top-[calc(100%+8px)] z-50 grid grid-cols-2 gap-4 rounded-3xl border border-[#E3D9CC] bg-[#FFFDFB] p-5 shadow-[0_24px_50px_-24px_rgba(94,29,29,0.5)] md:right-auto md:left-0 md:w-[560px] md:grid-cols-4">
-          {MORE.map((g) => (
-            <div key={g.title}>
-              <p className="mb-2 text-[11px] font-bold tracking-wide text-[#9A8C85]">{g.title}</p>
-              <ul className="space-y-1">
-                {g.links.map((l) => {
-                  const n = l.count ? counts[l.count] : 0;
-                  return (
-                    <li key={l.href}>
-                      <Link href={l.href} className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-[14px] font-semibold text-[#2A2622] hover:bg-[#F2ECE4]">
-                        {l.label}
-                        {!!n && <span className="rounded-full bg-[#EFD9DD] px-1.5 text-[11px] font-bold text-[#5E1D1D]">{n}</span>}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
+        // בטלפון: גיליון שעולה מלמטה. במחשב: חלון קטן מתחת לכפתור
+        <div className="fixed inset-x-0 bottom-0 z-50 max-h-[86vh] overflow-y-auto rounded-t-[28px] bg-[#FFFDFB] px-4 pb-6 pt-2 shadow-[0_-20px_50px_-20px_rgba(31,27,22,0.45)] md:absolute md:inset-x-auto md:bottom-auto md:left-0 md:top-[calc(100%+10px)] md:max-h-[80vh] md:w-[600px] md:rounded-[24px] md:border md:border-[#E3D9CC] md:p-5"
+          role="dialog" aria-label="עוד דפים">
+          <span className="mx-auto mb-3 block h-1.5 w-12 rounded-full bg-[#E3D9CC] md:hidden" />
+          <div className="grid grid-cols-2 gap-2.5">
+            {CREATE.map((l, i) => (
+              <Link key={l.href} href={l.href} className={cn("flex min-h-[92px] flex-col justify-between rounded-2xl p-3.5 transition active:scale-[0.98]", i === 0 ? "bg-[#5E1D1D] text-[#FAF6F1]" : "bg-[#F7E4E7] text-[#5E1D1D]")}>
+                <l.icon className="size-5" />
+                <span><span className="block text-[15px] font-bold leading-tight">{l.label}</span><span className={cn("block text-[12px]", i === 0 ? "text-[#FAF6F1]/75" : "text-[#5E1D1D]/70")}>{l.hint}</span></span>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-4 grid gap-4 md:grid-cols-2 md:gap-x-6">
+            {MORE.map((g) => (
+              <section key={g.title} className={g.title === "עוד" ? "md:col-span-2" : ""}>
+                <p className="mb-1 px-1 text-[11px] font-black tracking-wide text-[#9A8C85]">{g.title}</p>
+                <ul className={cn("overflow-hidden rounded-2xl border border-[#EFE6DC] bg-white", g.title === "עוד" && "md:grid md:grid-cols-2")}>
+                  {g.links.map((l) => {
+                    const n = l.count ? counts[l.count] : 0;
+                    const here = path === l.href;
+                    return (
+                      <li key={l.href} className="border-b border-[#F2ECE4] last:border-b-0">
+                        <Link href={l.href} className={cn("flex min-h-[54px] items-center gap-3 px-3 py-2 transition hover:bg-[#FAF6F1]", here && "bg-[#FAF6F1]")}>
+                          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#F2ECE4] text-[#5E1D1D]"><l.icon className="size-[18px]" /></span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-[14px] font-bold text-[#2A2622]">{l.label}</span>
+                            <span className="block truncate text-[11px] text-[#9A8C85]">{l.hint}</span>
+                          </span>
+                          {!!n && <span className="rounded-full bg-[#EFD9DD] px-2 py-0.5 text-[11px] font-bold text-[#5E1D1D]">{n}</span>}
+                          <ChevronLeft className="size-4 shrink-0 text-[#D9CFC4]" />
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ))}
+          </div>
         </div>
       )}
     </nav>
