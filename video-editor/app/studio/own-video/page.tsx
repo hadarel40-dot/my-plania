@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Film, Mic, UploadCloud, X } from "lucide-react";
+import { Film, FolderOpen, Mic, UploadCloud, X } from "lucide-react";
 import { ACCOUNTS, CONTENT_TYPES, type Account, type ContentType } from "@/lib/studio/config";
 import { db, formatDate, studioCall, todayIL } from "@/lib/studio/client";
 import { MEDIA_BUCKET } from "@/lib/supabase/env";
@@ -43,6 +43,43 @@ async function meta(file: File): Promise<Picked> {
   }
 }
 
+interface DriveVideo { id: string; name: string; mimeType: string; createdTime?: string }
+
+/** בחירת סרטון מהדרייב (תיקיית "תוכן"): בלי הבורר של הטלפון, שנתקע עם סרטונים כבדים */
+function DriveVideos({ onPick, onClose }: { onPick: (f: DriveVideo) => void; onClose: () => void }) {
+  const [list, setList] = useState<DriveVideo[] | null>(null);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    studioCall<{ configured: boolean; files: DriveVideo[] }>("drive-files", {})
+      .then((r) => { if (!r.configured) throw new Error("הדרייב עוד לא מחובר"); setList(r.files.filter((f) => f.mimeType.startsWith("video/"))); })
+      .catch((e) => setError((e as Error).message));
+  }, []);
+  return (
+    <div className="fixed inset-0 z-[80] flex items-end justify-center bg-[#2A2622]/40 backdrop-blur-[2px] sm:items-center sm:p-6" onClick={onClose}>
+      <div className="flex max-h-[85vh] w-full max-w-2xl flex-col rounded-t-3xl bg-[#FFFDFB] p-4 pb-8 shadow-2xl sm:rounded-3xl" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="סרטון מהדרייב">
+        <div className="mb-3 flex items-center justify-between">
+          <p className="s-serif text-[20px] text-[#5E1D1D]">סרטון מהדרייב</p>
+          <button type="button" aria-label="סגירה" onClick={onClose} className="grid size-9 place-items-center rounded-full hover:bg-[#F2ECE4]"><X className="size-5" /></button>
+        </div>
+        <div className="min-h-[200px] overflow-y-auto overscroll-contain">
+          {error ? <p className="text-[13px] text-[#8A2B2B]">{error}</p> : !list ? <p className="text-[13px] text-[#6A6158]">טוענת את הדרייב...</p> : !list.length ? <p className="text-[13px] text-[#6A6158]">אין סרטונים בתיקייה.</p> : (
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+              {list.slice(0, 90).map((f) => (
+                <button key={f.id} type="button" onClick={() => onPick(f)} className="relative aspect-[9/16] overflow-hidden rounded-xl border border-[#E3D9CC] bg-[#F2ECE4]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/api/studio/drive-thumb?id=${f.id}&size=400`} alt={f.name} loading="lazy" className="size-full object-cover" />
+                  {f.createdTime && <span className="absolute bottom-1 right-1 rounded-full bg-black/60 px-1.5 text-[10px] font-bold text-white">{f.createdTime.slice(8, 10)}.{f.createdTime.slice(5, 7)}</span>}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <p className="mt-2 text-[11px] text-[#9A8C85]">הסרטון יורד ומוכן ל-1080p עם הקול. בסרטון של דקה זה לוקח בערך דקה או שתיים.</p>
+      </div>
+    </div>
+  );
+}
+
 /**
  * ריל מהסרטונים שלי, בלי עורך: מעלים סרטון אחד או כמה.
  * יש דיבור: הכתוביות נכתבות מהדיבור עצמו (Gemini מקשיב), והקול נשאר.
@@ -69,6 +106,25 @@ export default function UploadReelPage() {
   }, [account]);
 
   const [reading, setReading] = useState(false);
+  const [readMsg, setReadMsg] = useState("");
+  const [driveOpen, setDriveOpen] = useState(false);
+  useEffect(() => { logEvent("own_reel_open", {}); }, []);
+  const fromDrive = async (f: DriveVideo) => {
+    setDriveOpen(false); setErr(""); setReading(true); setReadMsg("מורידה את הסרטון מהדרייב...");
+    const t0 = Date.now();
+    logEvent("own_reel_drive", { id: f.id });
+    try {
+      const { driveVideoFile } = await import("@/lib/studio/upload-prep");
+      const file = await driveVideoFile(f.id, f.name, (p) => setReadMsg(`מכינה את הסרטון מהדרייב... ${Math.round(p * 100)}% (להשאיר את המסך פתוח)`));
+      const picked = await meta(file);
+      setFiles((x) => [...x, picked].slice(0, 20));
+      logEvent("own_reel_drive_done", { mb: +(file.size / 1048576).toFixed(1), sec: Math.round((Date.now() - t0) / 1000) });
+    } catch (e) {
+      const msg = (e as Error).message || "הסרטון לא ירד";
+      logEvent("own_reel_drive_failed", { error: msg.slice(0, 300) });
+      setErr(`לא הצלחתי להביא את הסרטון מהדרייב: ${msg}`);
+    } finally { setReading(false); setReadMsg(""); }
+  };
   const pick = async (list: FileList | null) => {
     const all = [...(list ?? [])];
     if (!all.length) return;
@@ -167,10 +223,14 @@ export default function UploadReelPage() {
         <div className="space-y-4">
           <label className={cn("flex min-h-[140px] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed p-5 text-center transition", files.length ? "border-[#E3D9CC]" : "border-[#B5848E] bg-[#FAF6F1] hover:bg-[#F2ECE4]")}>
             <UploadCloud className="size-8 text-[#5E1D1D]" />
-            <span className="text-[15px] font-bold text-[#5E1D1D]">{reading ? "קוראת את הסרטון..." : files.length ? "+ להוסיף עוד סרטונים" : "לבחור סרטונים מהטלפון"}</span>
+            <span className="text-[15px] font-bold text-[#5E1D1D]">{reading ? readMsg || "קוראת את הסרטון..." : files.length ? "+ להוסיף עוד סרטונים" : "לבחור סרטונים מהטלפון"}</span>
             <span className="text-[12px] text-[#6A6158]">אפשר כמה ביחד. הסדר כאן הוא הסדר בריל.</span>
-            <input type="file" accept="video/*" multiple disabled={reading || !!step} className="sr-only" onChange={(e) => { void pick(e.target.files); e.target.value = ""; }} />
+            <input type="file" accept="video/*" multiple disabled={reading || !!step} className="sr-only" onClick={() => logEvent("own_reel_pick_open", {})} onChange={(e) => { void pick(e.target.files); e.target.value = ""; }} />
           </label>
+          <button type="button" disabled={reading || !!step} onClick={() => setDriveOpen(true)} className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-2xl border border-[#E3D9CC] bg-white text-[14px] font-bold text-[#5E1D1D] hover:bg-[#F2ECE4] disabled:opacity-50">
+            <FolderOpen className="size-4" />או לבחור סרטון מהדרייב
+          </button>
+          {driveOpen && <DriveVideos onPick={fromDrive} onClose={() => setDriveOpen(false)} />}
 
           {files.length > 0 && (
             <div>
