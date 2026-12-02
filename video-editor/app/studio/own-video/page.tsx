@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Film, FolderOpen, Mic, UploadCloud, X } from "lucide-react";
 import { ACCOUNTS, CONTENT_TYPES, type Account, type ContentType } from "@/lib/studio/config";
@@ -109,6 +109,24 @@ export default function UploadReelPage() {
   const [readMsg, setReadMsg] = useState("");
   const [driveOpen, setDriveOpen] = useState(false);
   useEffect(() => { logEvent("own_reel_open", {}); }, []);
+  // הבורר של האייפון לפעמים חוזר בלי קובץ (סרטון ששמור רק ב-iCloud ולא ירד לטלפון): אומרים לה מה לעשות
+  const pickOpened = useRef(0);
+  const gotFiles = useRef(false);
+  useEffect(() => {
+    const back = () => {
+      if (!pickOpened.current || document.visibilityState !== "visible") return;
+      const opened = pickOpened.current;
+      setTimeout(() => {
+        if (pickOpened.current !== opened || gotFiles.current) return;
+        pickOpened.current = 0;
+        logEvent("own_reel_pick_empty", {});
+        setErr("הסרטון לא הגיע מהטלפון. זה קורה בדרך כלל כשהסרטון שמור ב-iCloud ולא בטלפון עצמו (עיגול חצי מלא על התמונה הממוזערת). אפשר לפתוח אותו קודם באפליקציית התמונות עד שהוא נטען, או לבחור אותו מהדרייב.");
+      }, 6000);
+    };
+    window.addEventListener("focus", back);
+    document.addEventListener("visibilitychange", back);
+    return () => { window.removeEventListener("focus", back); document.removeEventListener("visibilitychange", back); };
+  }, []);
   const fromDrive = async (f: DriveVideo) => {
     setDriveOpen(false); setErr(""); setReading(true); setReadMsg("מורידה את הסרטון מהדרייב...");
     const t0 = Date.now();
@@ -225,7 +243,7 @@ export default function UploadReelPage() {
             <UploadCloud className="size-8 text-[#5E1D1D]" />
             <span className="text-[15px] font-bold text-[#5E1D1D]">{reading ? readMsg || "קוראת את הסרטון..." : files.length ? "+ להוסיף עוד סרטונים" : "לבחור סרטונים מהטלפון"}</span>
             <span className="text-[12px] text-[#6A6158]">אפשר כמה ביחד. הסדר כאן הוא הסדר בריל.</span>
-            <input type="file" accept="video/*" multiple disabled={reading || !!step} className="sr-only" onClick={() => logEvent("own_reel_pick_open", {})} onChange={(e) => { void pick(e.target.files); e.target.value = ""; }} />
+            <input type="file" accept="video/*" multiple disabled={reading || !!step} className="sr-only" onClick={() => { pickOpened.current = Date.now(); gotFiles.current = false; logEvent("own_reel_pick_open", {}); }} onChange={(e) => { gotFiles.current = true; pickOpened.current = 0; void pick(e.target.files); e.target.value = ""; }} />
           </label>
           <button type="button" disabled={reading || !!step} onClick={() => setDriveOpen(true)} className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-2xl border border-[#E3D9CC] bg-white text-[14px] font-bold text-[#5E1D1D] hover:bg-[#F2ECE4] disabled:opacity-50">
             <FolderOpen className="size-4" />או לבחור סרטון מהדרייב

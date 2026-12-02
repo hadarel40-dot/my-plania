@@ -7,6 +7,7 @@ import { getUser } from "@/lib/supabase/server";
 import { fontsHref } from "@/lib/studio/brand";
 import { DeferredFonts } from "@/components/common/deferred-fonts";
 import { SectionTabs } from "@/components/studio/section-tabs";
+import { AutoUpdate } from "@/components/studio/auto-update";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "סטודיו תוכן", description: "הדשבורד האישי לתוכן ושיווק" };
@@ -60,6 +61,7 @@ export default async function StudioLayout({ children }: { children: React.React
           <main className="mt-6"><SectionTabs />{children}</main>
           <AdvisorButton />
           <BottomBar />
+          <AutoUpdate />
         </div>
       </div>
     </div>

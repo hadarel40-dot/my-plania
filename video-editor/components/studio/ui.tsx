@@ -59,6 +59,7 @@ export function Btn({ variant = "solid", busy, children, className, disabled, ..
     <button
       type="button"
       {...props}
+      aria-busy={busy || undefined}
       disabled={busy || disabled}
       className={cn(
         "inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border px-4 py-2 text-[14px] font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50",
