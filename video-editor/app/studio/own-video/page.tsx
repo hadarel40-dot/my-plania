@@ -155,6 +155,7 @@ export default function UploadReelPage() {
     const add = got.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
     const bad = got.filter((r) => r.status === "rejected") as PromiseRejectedResult[];
     if (add.length) setFiles((x) => [...x, ...add].slice(0, 20));
+    logEvent("own_reel_pick_read", { ok: add.map((f) => ({ sec: +f.seconds.toFixed(1), w: f.w, h: f.h })), bad: got.length - add.length });
     if (bad.length) {
       logEvent("own_reel_pick_failed", { bad: bad.length, error: String(bad[0].reason?.message ?? "").slice(0, 200) });
       setErr(bad.length === vids.length ? "לא הצלחתי לקרוא את הסרטון. אפשר לנסות לבחור אותו שוב, או סרטון אחר." : `${bad.length} מהסרטונים לא נקראו, השאר נוספו.`);
