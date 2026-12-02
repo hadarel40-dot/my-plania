@@ -84,12 +84,15 @@ export default function UploadReelPage() {
       if (!u.user) throw new Error("צריך להתחבר מחדש");
       const uploaded = [];
       for (const [i, f] of files.entries()) {
-        setStep(`מעלה סרטון ${i + 1} מתוך ${files.length}...`);
-        const ext = (f.file.name.split(".").pop() || "mp4").toLowerCase();
-        const path = `${u.user.id}/studio/uploads/${Date.now()}-${i}.${ext}`;
-        const { error } = await db().storage.from(MEDIA_BUCKET).upload(path, f.file, { contentType: f.file.type || "video/mp4" });
-        if (error) throw new Error(error.message);
-        uploaded.push({ path, w: f.w, h: f.h, seconds: +f.seconds.toFixed(2) });
+        const n = files.length > 1 ? ` ${i + 1} מתוך ${files.length}` : "";
+        // סרטון כבד (סרטון אייפון של דקה): מכינים אותו קודם ל-1080p באיכות גבוהה, כדי שייכנס במגבלת ההעלאה
+        const { prepUpload } = await import("@/lib/studio/upload-prep");
+        const prep = await prepUpload(f.file, (p) => setStep(`מכינה את הסרטון${n} להעלאה... ${Math.round(p * 100)}%`));
+        setStep(`מעלה את הסרטון${n}...`);
+        const path = `${u.user.id}/studio/uploads/${Date.now()}-${i}.${prep.ext}`;
+        const { error } = await db().storage.from(MEDIA_BUCKET).upload(path, prep.blob, { contentType: prep.type });
+        if (error) throw new Error(/maximum allowed size|too large|413/i.test(error.message) ? "הסרטון גדול מדי להעלאה. אפשר לחתוך אותו לשני חלקים ולהעלות את שניהם." : error.message);
+        uploaded.push({ path, w: prep.w ?? f.w, h: prep.h ?? f.h, seconds: +f.seconds.toFixed(2) });
       }
       // 3. בונים את הריל (כתוביות, כיתוב), ומשבצים ביום
       setStep(transcript.length ? "כותבת כתוביות מהדיבור וכיתוב לפוסט..." : "בונה את הריל וכותבת טקסט...");

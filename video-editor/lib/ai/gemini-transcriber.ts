@@ -44,10 +44,10 @@ export function createGeminiTranscriber(): Transcriber {
         if (!speech.length) return [];
         const chunks = chunkBySilence(speech, CHUNK_SEC);
         let done = 0;
-        onStatus(`Gemini מקשיב לדיבור… ${chunks.length > 1 ? `0/${chunks.length}` : ""}`);
+        onStatus(`מקשיבה לדיבור… ${chunks.length > 1 ? `0/${chunks.length}` : ""}`);
         const results = await mapLimit(chunks, PARALLEL, async (c) => {
           const segs = await ask(samples, c.start, c.end);
-          onStatus(`Gemini מקשיב לדיבור… ${chunks.length > 1 ? `${++done}/${chunks.length}` : ""}`);
+          onStatus(`מקשיבה לדיבור… ${chunks.length > 1 ? `${++done}/${chunks.length}` : ""}`);
           return segs;
         });
         let segs = results.flat().sort((a, b) => a.start - b.start);
@@ -88,8 +88,10 @@ export function createGeminiTranscriber(): Transcriber {
 async function ask(samples: Float32Array, from: number, to: number): Promise<Segment[]> {
   let error = "התמלול נכשל";
   for (let attempt = 0; attempt < 2; attempt++) {
+    // בלי תשובה תוך 70 שניות (השרת מוגבל ל-60): מנסים שוב, ולא נתקעים על המסך
     const res = await fetch("/api/transcribe", {
       method: "POST",
+      signal: AbortSignal.timeout(70_000),
       headers: brainHeaders(),
       body: JSON.stringify({ audio: wavBase64(samples, from, to), duration: to - from, hints: dictionaryHints() }),
     }).catch(() => null);
