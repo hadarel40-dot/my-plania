@@ -15,14 +15,33 @@ const addDays = (iso: string, n: number) => { const d = new Date(`${iso}T12:00:0
 
 interface Picked { file: File; url: string; w: number; h: number; seconds: number }
 
-const meta = (file: File) => new Promise<Picked>((res, rej) => {
+const isVideo = (f: File) => f.type.startsWith("video/") || /\.(mov|mp4|m4v|hevc|webm)$/i.test(f.name);
+
+/** אורך ומידות של סרטון: קודם דרך נגן הדפדפן (מהיר), ואם הוא לא עונה תוך 12 שניות, דרך קריאה ישירה של הקובץ */
+async function meta(file: File): Promise<Picked> {
   const url = URL.createObjectURL(file);
-  const v = document.createElement("video");
-  v.preload = "metadata"; v.muted = true;
-  v.onloadedmetadata = () => res({ file, url, w: v.videoWidth, h: v.videoHeight, seconds: v.duration });
-  v.onerror = () => rej(new Error(`${file.name}: הסרטון לא נקרא`));
-  v.src = url;
-});
+  const viaPlayer = new Promise<Picked>((res, rej) => {
+    const v = document.createElement("video");
+    v.preload = "metadata"; v.muted = true; v.playsInline = true;
+    v.onloadedmetadata = () => (Number.isFinite(v.duration) && v.duration > 0 ? res({ file, url, w: v.videoWidth, h: v.videoHeight, seconds: v.duration }) : rej(new Error("no duration")));
+    v.onerror = () => rej(new Error("player error"));
+    v.src = url;
+    setTimeout(() => rej(new Error("player timeout")), 12_000);
+  });
+  try {
+    return await viaPlayer;
+  } catch (e) {
+    logEvent("own_reel_meta_fallback", { reason: (e as Error).message, mb: +(file.size / 1048576).toFixed(1), type: file.type });
+    const { ALL_FORMATS, BlobSource, Input } = await import("mediabunny");
+    const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+    try {
+      const track = await input.getPrimaryVideoTrack();
+      const seconds = await input.computeDuration();
+      if (!track || !(seconds > 0)) throw new Error(`${file.name}: הסרטון לא נקרא`);
+      return { file, url, w: track.displayWidth, h: track.displayHeight, seconds };
+    } finally { input.dispose(); }
+  }
+}
 
 /**
  * ריל מהסרטונים שלי, בלי עורך: מעלים סרטון אחד או כמה.
@@ -49,18 +68,33 @@ export default function UploadReelPage() {
     });
   }, [account]);
 
+  const [reading, setReading] = useState(false);
   const pick = async (list: FileList | null) => {
-    if (!list) return;
-    try {
-      const add = await Promise.all([...list].filter((f) => f.type.startsWith("video/")).map(meta));
-      setFiles((x) => [...x, ...add].slice(0, 20));
-    } catch (e) { toast((e as Error).message, true); }
+    const all = [...(list ?? [])];
+    if (!all.length) return;
+    const vids = all.filter(isVideo);
+    logEvent("own_reel_pick", { n: all.length, videos: vids.length, mb: vids.map((f) => +(f.size / 1048576).toFixed(1)), type: all.map((f) => f.type) });
+    if (!vids.length) { setErr("הקובץ שנבחר הוא לא סרטון"); return; }
+    setErr(""); setReading(true);
+    // כל סרטון לחוד: סרטון אחד שלא נקרא לא מפיל את השאר
+    const got = await Promise.allSettled(vids.map(meta));
+    const add = got.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
+    const bad = got.filter((r) => r.status === "rejected") as PromiseRejectedResult[];
+    if (add.length) setFiles((x) => [...x, ...add].slice(0, 20));
+    if (bad.length) {
+      logEvent("own_reel_pick_failed", { bad: bad.length, error: String(bad[0].reason?.message ?? "").slice(0, 200) });
+      setErr(bad.length === vids.length ? "לא הצלחתי לקרוא את הסרטון. אפשר לנסות לבחור אותו שוב, או סרטון אחר." : `${bad.length} מהסרטונים לא נקראו, השאר נוספו.`);
+    }
+    setReading(false);
   };
 
   const build = async () => {
     if (!files.length) return toast("בוחרים לפחות סרטון אחד", true);
     setErr("");
     let stage = "listen";
+    // שהמסך לא ייכבה באמצע (בטלפון נעול הדפדפן עוצר את ההכנה וההעלאה)
+    const lock = await (navigator as Navigator & { wakeLock?: { request: (t: "screen") => Promise<{ release: () => Promise<void> }> } }).wakeLock?.request("screen").catch(() => null);
+    const t0 = Date.now();
     logEvent("own_reel_start", { files: files.length, mb: files.map((f) => +(f.file.size / 1048576).toFixed(1)), sec: files.map((f) => +f.seconds.toFixed(1)), type: files.map((f) => f.file.type) });
     try {
       // 1. מקשיבים לדיבור (אם יש), על כל הסרטונים ברצף
@@ -95,10 +129,14 @@ export default function UploadReelPage() {
         // סרטון כבד (סרטון אייפון של דקה): מכינים אותו קודם ל-1080p באיכות גבוהה, כדי שייכנס במגבלת ההעלאה
         const { prepUpload } = await import("@/lib/studio/upload-prep");
         stage = "prep";
-        const prep = await prepUpload(f.file, (p) => setStep(`מכינה את הסרטון${n} להעלאה... ${Math.round(p * 100)}%`));
+        let logged = 0;
+        const prep = await prepUpload(f.file, (p) => {
+          setStep(`מכינה את הסרטון${n} להעלאה... ${Math.round(p * 100)}% (להשאיר את המסך פתוח)`);
+          if (p >= logged + 0.25) { logged = Math.floor(p * 4) / 4; logEvent("own_reel_prep", { p: logged, sec: Math.round((Date.now() - t0) / 1000) }); }
+        });
         stage = "upload";
         logEvent("own_reel_stage", { stage, mb: +(prep.blob.size / 1048576).toFixed(1) });
-        setStep(`מעלה את הסרטון${n}...`);
+        setStep(`מעלה את הסרטון${n}... (בערך דקה)`);
         const path = `${u.user.id}/studio/uploads/${Date.now()}-${i}.${prep.ext}`;
         const { error } = await db().storage.from(MEDIA_BUCKET).upload(path, prep.blob, { contentType: prep.type });
         if (error) throw new Error(/maximum allowed size|too large|413/i.test(error.message) ? "הסרטון גדול מדי להעלאה. אפשר לחתוך אותו לשני חלקים ולהעלות את שניהם." : error.message);
@@ -109,12 +147,15 @@ export default function UploadReelPage() {
       logEvent("own_reel_stage", { stage });
       setStep(transcript.length ? "כותבת כתוביות מהדיבור וכיתוב לפוסט..." : "בונה את הריל וכותבת טקסט...");
       const { draftId } = await studioCall<{ draftId: string; talking: boolean }>("upload-reel", { account, idea, content_type: type, date: day, clips: uploaded, transcript });
+      logEvent("own_reel_done", { sec: Math.round((Date.now() - t0) / 1000) });
       router.push(`/studio/reel?id=${draftId}`);
     } catch (e) {
       const msg = (e as Error).message || "משהו נכשל";
       logEvent("own_reel_failed", { stage, error: msg.slice(0, 300) });
       // ההודעה נשארת על המסך (ולא רק הודעה קופצת שנעלמת)
       setErr(msg); toast(msg, true); setStep("");
+    } finally {
+      void lock?.release().catch(() => {});
     }
   };
 
@@ -126,9 +167,9 @@ export default function UploadReelPage() {
         <div className="space-y-4">
           <label className={cn("flex min-h-[140px] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed p-5 text-center transition", files.length ? "border-[#E3D9CC]" : "border-[#B5848E] bg-[#FAF6F1] hover:bg-[#F2ECE4]")}>
             <UploadCloud className="size-8 text-[#5E1D1D]" />
-            <span className="text-[15px] font-bold text-[#5E1D1D]">{files.length ? "+ להוסיף עוד סרטונים" : "לבחור סרטונים מהטלפון"}</span>
+            <span className="text-[15px] font-bold text-[#5E1D1D]">{reading ? "קוראת את הסרטון..." : files.length ? "+ להוסיף עוד סרטונים" : "לבחור סרטונים מהטלפון"}</span>
             <span className="text-[12px] text-[#6A6158]">אפשר כמה ביחד. הסדר כאן הוא הסדר בריל.</span>
-            <input type="file" accept="video/*" multiple className="sr-only" onChange={(e) => { void pick(e.target.files); e.target.value = ""; }} />
+            <input type="file" accept="video/*" multiple disabled={reading || !!step} className="sr-only" onChange={(e) => { void pick(e.target.files); e.target.value = ""; }} />
           </label>
 
           {files.length > 0 && (
@@ -160,7 +201,7 @@ export default function UploadReelPage() {
             <p className="flex gap-2"><Film className="mt-0.5 size-4 shrink-0 text-[#5E1D1D]" />בלי דיבור? מכל סרטון נלקח רגע קצר, והטקסט נכתב לפי הרעיון.</p>
           </div>
 
-          <Btn busy={!!step} disabled={!files.length} onClick={build} className="min-h-[50px] w-full text-[15px]">{step || "לבנות את הריל"}</Btn>
+          <Btn busy={!!step} disabled={!files.length || reading} onClick={build} className="min-h-[50px] w-full text-[15px]">{step || "לבנות את הריל"}</Btn>
           {err && <p role="alert" className="rounded-xl bg-[#FBEAEA] px-3 py-2 text-[13px] font-medium text-[#8A2B2B]">לא הצלחתי לבנות את הריל: {err}</p>}
           <p className="text-[11px] text-[#9A8C85]">אחרי הבנייה הריל נפתח בדשבורד: גרסאות, גופנים, גרפיקה, קריינות וצילומי מסך. שום דבר לא מתפרסם.</p>
         </div>
