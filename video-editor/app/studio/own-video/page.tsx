@@ -108,6 +108,7 @@ export default function UploadReelPage() {
   const [reading, setReading] = useState(false);
   const [readMsg, setReadMsg] = useState("");
   const [driveOpen, setDriveOpen] = useState(false);
+  const [offerDrive, setOfferDrive] = useState(false);
   useEffect(() => { logEvent("own_reel_open", {}); }, []);
   // הבורר של האייפון לפעמים חוזר בלי קובץ (סרטון ששמור רק ב-iCloud ולא ירד לטלפון): אומרים לה מה לעשות
   const pickOpened = useRef(0);
@@ -120,7 +121,8 @@ export default function UploadReelPage() {
         if (pickOpened.current !== opened || gotFiles.current) return;
         pickOpened.current = 0;
         logEvent("own_reel_pick_empty", {});
-        setErr("הסרטון לא הגיע מהטלפון. זה קורה בדרך כלל כשהסרטון שמור ב-iCloud ולא בטלפון עצמו (עיגול חצי מלא על התמונה הממוזערת). אפשר לפתוח אותו קודם באפליקציית התמונות עד שהוא נטען, או לבחור אותו מהדרייב.");
+        setErr("הטלפון לא העביר את הסרטון. זה קורה בעיקר עם סרטונים ארוכים ששמורים ב-iCloud (עיגול חצי מלא על התמונה הממוזערת). הדרך הבטוחה: להעלות אותו לתיקיית \"תוכן\" בדרייב ולבחור אותו מכאן.");
+        setOfferDrive(true);
       }, 6000);
     };
     window.addEventListener("focus", back);
@@ -128,7 +130,7 @@ export default function UploadReelPage() {
     return () => { window.removeEventListener("focus", back); document.removeEventListener("visibilitychange", back); };
   }, []);
   const fromDrive = async (f: DriveVideo) => {
-    setDriveOpen(false); setErr(""); setReading(true); setReadMsg("מורידה את הסרטון מהדרייב...");
+    setDriveOpen(false); setErr(""); setOfferDrive(false); setReading(true); setReadMsg("מורידה את הסרטון מהדרייב...");
     const t0 = Date.now();
     logEvent("own_reel_drive", { id: f.id });
     try {
@@ -228,7 +230,7 @@ export default function UploadReelPage() {
       const msg = (e as Error).message || "משהו נכשל";
       logEvent("own_reel_failed", { stage, error: msg.slice(0, 300) });
       // ההודעה נשארת על המסך (ולא רק הודעה קופצת שנעלמת)
-      setErr(msg); toast(msg, true); setStep("");
+      setErr(`לא הצלחתי לבנות את הריל: ${msg}`); toast(msg, true); setStep("");
     } finally {
       void lock?.release().catch(() => {});
     }
@@ -244,11 +246,17 @@ export default function UploadReelPage() {
             <UploadCloud className="size-8 text-[#5E1D1D]" />
             <span className="text-[15px] font-bold text-[#5E1D1D]">{reading ? readMsg || "קוראת את הסרטון..." : files.length ? "+ להוסיף עוד סרטונים" : "לבחור סרטונים מהטלפון"}</span>
             <span className="text-[12px] text-[#6A6158]">אפשר כמה ביחד. הסדר כאן הוא הסדר בריל.</span>
-            <input type="file" accept="video/*" multiple disabled={reading || !!step} className="sr-only" onClick={() => { pickOpened.current = Date.now(); gotFiles.current = false; logEvent("own_reel_pick_open", {}); }} onChange={(e) => { gotFiles.current = true; pickOpened.current = 0; void pick(e.target.files); e.target.value = ""; }} />
+            <input type="file" accept="video/*,.mov,.mp4,.m4v" multiple disabled={reading || !!step} className="sr-only" onClick={() => { pickOpened.current = Date.now(); gotFiles.current = false; logEvent("own_reel_pick_open", {}); }} onChange={(e) => { gotFiles.current = true; pickOpened.current = 0; setOfferDrive(false); void pick(e.target.files); e.target.value = ""; }} />
           </label>
           <button type="button" disabled={reading || !!step} onClick={() => setDriveOpen(true)} className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-2xl border border-[#E3D9CC] bg-white text-[14px] font-bold text-[#5E1D1D] hover:bg-[#F2ECE4] disabled:opacity-50">
             <FolderOpen className="size-4" />או לבחור סרטון מהדרייב
           </button>
+          {offerDrive && err && (
+            <div role="alert" className="space-y-2 rounded-xl bg-[#FBEAEA] px-3 py-3 text-[13px] font-medium text-[#8A2B2B]">
+              <p>{err}</p>
+              <button type="button" onClick={() => setDriveOpen(true)} className="min-h-[40px] w-full rounded-xl bg-[#5E1D1D] text-[14px] font-bold text-[#FAF6F1]">לבחור את הסרטון מהדרייב</button>
+            </div>
+          )}
           {driveOpen && <DriveVideos onPick={fromDrive} onClose={() => setDriveOpen(false)} />}
 
           {files.length > 0 && (
@@ -281,7 +289,7 @@ export default function UploadReelPage() {
           </div>
 
           <Btn busy={!!step} disabled={!files.length || reading} onClick={build} className="min-h-[50px] w-full text-[15px]">{step || "לבנות את הריל"}</Btn>
-          {err && <p role="alert" className="rounded-xl bg-[#FBEAEA] px-3 py-2 text-[13px] font-medium text-[#8A2B2B]">לא הצלחתי לבנות את הריל: {err}</p>}
+          {err && !offerDrive && <p role="alert" className="rounded-xl bg-[#FBEAEA] px-3 py-2 text-[13px] font-medium text-[#8A2B2B]">{err}</p>}
           <p className="text-[11px] text-[#9A8C85]">אחרי הבנייה הריל נפתח בדשבורד: גרסאות, גופנים, גרפיקה, קריינות וצילומי מסך. שום דבר לא מתפרסם.</p>
         </div>
       </Panel>
