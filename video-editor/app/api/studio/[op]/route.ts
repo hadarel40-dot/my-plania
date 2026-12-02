@@ -198,9 +198,14 @@ export async function POST(request: Request, { params }: { params: Promise<{ op:
         });
         const total = segments.reduce((n, s) => n + s.seconds, 0);
         const cardCount = Math.max(1, Math.min(6, Math.round(total / 2.6)));
+        // אם המוח לא זמין (מכסה, עומס): הריל נבנה בכל זאת, עם הכתוביות מהדיבור או הרעיון ככרטיס, ואת הכיתוב אפשר לשכתב אחר כך
         const written = await writeUploadReel({
           voice: await voiceWithPrefs(input.account), idea: input.idea,
           transcript: talking ? input.transcript.map((t) => t.text).join(" ") : null, cardCount, hook: input.hook, goal: input.goal,
+        }).catch((e) => {
+          console.warn("upload-reel: writing failed, building without AI text", e instanceof Error ? e.message : e);
+          const line = (input.hook || input.idea || "").trim();
+          return { title: input.title || input.idea || "", caption: line, cards: [{ headline: line, body: "" }] };
         });
         const title = (input.title || written.title || input.idea || "ריל מהסרטונים שלי").slice(0, 80);
         const cards = talking

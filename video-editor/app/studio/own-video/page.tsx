@@ -9,6 +9,7 @@ import type { MediaAsset, Timeline } from "@/lib/editor/types";
 import { NEUTRAL_LOOK } from "@/lib/editor/types";
 import { Btn, Field, PageHead, Panel, Select, inputCls, toast } from "@/components/studio/ui";
 import { cn } from "@/lib/utils";
+import { logEvent } from "@/lib/telemetry";
 
 const addDays = (iso: string, n: number) => { const d = new Date(`${iso}T12:00:00`); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 
@@ -37,6 +38,7 @@ export default function UploadReelPage() {
   const [type, setType] = useState<ContentType>("story");
   const [day, setDay] = useState(addDays(todayIL(), 1));
   const [step, setStep] = useState("");
+  const [err, setErr] = useState("");
   // היום הפנוי הקרוב כברירת מחדל
   useEffect(() => {
     const days = Array.from({ length: 10 }, (_, i) => addDays(todayIL(), i + 1));
@@ -57,6 +59,9 @@ export default function UploadReelPage() {
 
   const build = async () => {
     if (!files.length) return toast("בוחרים לפחות סרטון אחד", true);
+    setErr("");
+    let stage = "listen";
+    logEvent("own_reel_start", { files: files.length, mb: files.map((f) => +(f.file.size / 1048576).toFixed(1)), sec: files.map((f) => +f.seconds.toFixed(1)), type: files.map((f) => f.file.type) });
     try {
       // 1. מקשיבים לדיבור (אם יש), על כל הסרטונים ברצף
       setStep("מקשיבה אם מדברים בסרטון...");
@@ -80,6 +85,8 @@ export default function UploadReelPage() {
         if (/מכסה/.test(msg)) toast(msg, true);
       }
       // 2. מעלים את הסרטונים
+      stage = "upload";
+      logEvent("own_reel_stage", { stage, transcript: transcript.length });
       const { data: u } = await db().auth.getUser();
       if (!u.user) throw new Error("צריך להתחבר מחדש");
       const uploaded = [];
@@ -87,7 +94,10 @@ export default function UploadReelPage() {
         const n = files.length > 1 ? ` ${i + 1} מתוך ${files.length}` : "";
         // סרטון כבד (סרטון אייפון של דקה): מכינים אותו קודם ל-1080p באיכות גבוהה, כדי שייכנס במגבלת ההעלאה
         const { prepUpload } = await import("@/lib/studio/upload-prep");
+        stage = "prep";
         const prep = await prepUpload(f.file, (p) => setStep(`מכינה את הסרטון${n} להעלאה... ${Math.round(p * 100)}%`));
+        stage = "upload";
+        logEvent("own_reel_stage", { stage, mb: +(prep.blob.size / 1048576).toFixed(1) });
         setStep(`מעלה את הסרטון${n}...`);
         const path = `${u.user.id}/studio/uploads/${Date.now()}-${i}.${prep.ext}`;
         const { error } = await db().storage.from(MEDIA_BUCKET).upload(path, prep.blob, { contentType: prep.type });
@@ -95,10 +105,17 @@ export default function UploadReelPage() {
         uploaded.push({ path, w: prep.w ?? f.w, h: prep.h ?? f.h, seconds: +f.seconds.toFixed(2) });
       }
       // 3. בונים את הריל (כתוביות, כיתוב), ומשבצים ביום
+      stage = "build";
+      logEvent("own_reel_stage", { stage });
       setStep(transcript.length ? "כותבת כתוביות מהדיבור וכיתוב לפוסט..." : "בונה את הריל וכותבת טקסט...");
       const { draftId } = await studioCall<{ draftId: string; talking: boolean }>("upload-reel", { account, idea, content_type: type, date: day, clips: uploaded, transcript });
       router.push(`/studio/reel?id=${draftId}`);
-    } catch (e) { toast((e as Error).message, true); setStep(""); }
+    } catch (e) {
+      const msg = (e as Error).message || "משהו נכשל";
+      logEvent("own_reel_failed", { stage, error: msg.slice(0, 300) });
+      // ההודעה נשארת על המסך (ולא רק הודעה קופצת שנעלמת)
+      setErr(msg); toast(msg, true); setStep("");
+    }
   };
 
   const total = files.reduce((n, f) => n + f.seconds, 0);
@@ -144,6 +161,7 @@ export default function UploadReelPage() {
           </div>
 
           <Btn busy={!!step} disabled={!files.length} onClick={build} className="min-h-[50px] w-full text-[15px]">{step || "לבנות את הריל"}</Btn>
+          {err && <p role="alert" className="rounded-xl bg-[#FBEAEA] px-3 py-2 text-[13px] font-medium text-[#8A2B2B]">לא הצלחתי לבנות את הריל: {err}</p>}
           <p className="text-[11px] text-[#9A8C85]">אחרי הבנייה הריל נפתח בדשבורד: גרסאות, גופנים, גרפיקה, קריינות וצילומי מסך. שום דבר לא מתפרסם.</p>
         </div>
       </Panel>
