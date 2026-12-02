@@ -1,4 +1,5 @@
 import "server-only";
+import { seasonalBlock } from "./seasonal";
 import { MIN_SCORE, filterPassing, polishHebrew, strengthenHooks } from "./quality";
 import { z } from "zod";
 import { askBrain, type BrainPart } from "@/lib/ai/brain";
@@ -509,6 +510,7 @@ ${preferencesBlock(input.feedback)}
 הימים: ${input.dates.join(", ")}
 ${input.goal ? GOAL_MIX[input.goal] ?? "" : ""}
 ${carouselMixBlock(input.carouselsThisMonth ?? [])}
+${seasonalBlock(input.dates)}
 טרנדים מאומתים: ${JSON.stringify(input.trends.slice(0, 10).map((t) => ({ title: t.title, idea: t.reel_idea })))}
 ביצועים של החשבון: ${performance}
 כבר קיים (לא לחזור): ${JSON.stringify(input.existing.slice(0, 50))}

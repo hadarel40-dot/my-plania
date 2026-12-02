@@ -7,6 +7,8 @@ import { ACCOUNTS, NICHES, labelOf, type Account, type Niche } from "@/lib/studi
 import { db, formatDate } from "@/lib/studio/client";
 import { Btn, Label, Loading, Note, PageHead, Panel, Select, Tag, inputCls, toast } from "@/components/studio/ui";
 import { Suggestions } from "@/components/studio/suggestions";
+import { SEASONAL } from "@/lib/studio/seasonal";
+import { todayIL } from "@/lib/studio/client";
 
 interface Item { id: string; title: string; account: Account; niche: Niche | null; notes: string; created_at: string; planned_date: string | null; format: string; auto: boolean }
 
@@ -37,10 +39,36 @@ export default function IdeasPage() {
     <>
       <PageHead label="תכנון" title="מאגר" accent="הרעיונות" sub="הצעות מהסטודיו, השראות שהבאת, ורעיונות ששמרת. מכאן שומרים ומשבצים ביום, או כותבים ריל או קרוסלה." />
       <div className="mb-8"><Suggestions /></div>
+      {(() => {
+        const today = todayIL();
+        const weeks = SEASONAL.filter((w) => w.to >= today);
+        if (!weeks.length) return null;
+        return (
+          <div className="mb-8">
+            <Label className="mb-2">פרומפטים לחודש: רק להשלים את החסר</Label>
+            <p className="mb-3 text-[12px] text-[#6A6158]">הסטודיו משבץ אותם לבד בשבוע שלהם, עם החסר מושלם לכל חשבון. לחיצה על פרומפט מעתיקה אותו לשורה למטה, כדי להשלים ולשמור בעצמך.</p>
+            <div className="grid gap-3 md:grid-cols-2">
+              {weeks.map((w) => (
+                <Panel key={w.from} className={w.from <= today ? "ring-2 ring-[#E7A3CF]" : ""}>
+                  <p className="mb-2 text-[13px] font-bold text-[#5E1D1D]">{w.label}{w.from <= today ? " · השבוע" : ""}</p>
+                  <div className="space-y-1.5">
+                    {w.prompts.map((p) => (
+                      <button key={p.text} type="button" onClick={() => { setTitle(p.text); window.scrollTo({ top: document.getElementById("idea-input")?.offsetTop ?? 0, behavior: "smooth" }); }}
+                        className="block w-full rounded-xl bg-[#FAF6F1] px-3 py-2 text-right text-[13px] leading-relaxed text-[#2A2622] hover:bg-[#F2ECE4]">
+                        {p.text}{p.note && <span className="text-[#9A8C85]"> · {p.note}</span>}
+                      </button>
+                    ))}
+                  </div>
+                </Panel>
+              ))}
+            </div>
+          </div>
+        );
+      })()}
       <Label className="mb-2">רעיונות ששמרת</Label>
       <Panel className="mb-5">
         <div className="flex flex-wrap items-end gap-2">
-          <input className={`${inputCls} min-w-[220px] flex-1`} value={title} onChange={(e) => setTitle(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} placeholder="רעיון חדש, במשפט" />
+          <input id="idea-input" className={`${inputCls} min-w-[220px] flex-1`} value={title} onChange={(e) => setTitle(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} placeholder="רעיון חדש, במשפט" />
           <Select value={account} onChange={setAccount} options={ACCOUNTS} className="w-auto" />
           <Select value={niche} onChange={setNiche} options={NICHES.filter((n) => n.account === account)} className="w-auto" />
           <Btn onClick={add}>להוסיף</Btn>
