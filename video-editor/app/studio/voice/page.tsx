@@ -7,6 +7,7 @@ import { db, formatDate, studioCall } from "@/lib/studio/client";
 import { Btn, Field, Loading, Note, PageHead, Panel, inputCls, toast } from "@/components/studio/ui";
 import { VoiceSuggestions, type Suggestion } from "@/components/studio/voice-suggestions";
 import { Connections } from "@/components/studio/connections";
+import { PLANIA_MAIN, PLANIA_PILLARS } from "@/lib/studio/pillars";
 
 interface Row { account: Account; profile: Partial<VoiceProfile>; pending: Suggestion[]; built_at: string | null }
 
@@ -21,6 +22,21 @@ export default function VoicePage() {
       <PageHead label="למידה" title="הקול" accent="שלי" sub="כל טיוטה בסטודיו נכתבת לפי הפרופיל הזה. אפשר לבנות אותו מהכיתובים באינסטגרם ולתקן ידנית. כשאת מתקנת טיוטה, אציע מה להוסיף כאן.">
         {ACCOUNTS.map((a) => <Btn key={a.value} variant={account === a.value ? "solid" : "line"} onClick={() => setAccount(a.value)}>{a.label}</Btn>)}
       </PageHead>
+      {account === "plania.il" && (
+        <section className="mb-6 rounded-2xl border border-[#E3D9CC] bg-[#FFFDFB] p-4">
+          <h2 className="s-serif mb-1 text-xl">המסרים <span className="s-accent">שחוזרים</span></h2>
+          <p className="mb-1 text-[14px] font-bold text-[#5E1D1D]">{PLANIA_MAIN}</p>
+          <p className="mb-3 text-[12px] text-[#6A6158]">כל פוסט שייך לאחד מהם, והסטודיו מגוון ביניהם (לא אותו מסר פעמיים בשבוע). רוב התוכן לא מוכר את Plania: לכל היותר פוסט אחד מכל שלושה מציג אותה כפתרון.</p>
+          <div className="space-y-2">
+            {PLANIA_PILLARS.map((p) => (
+              <details key={p.id} className="rounded-xl bg-[#FAF6F1] px-3 py-2">
+                <summary className="cursor-pointer text-[14px] font-bold text-[#2A2622]">{p.name}{!p.core && <span className="font-normal text-[#9A8C85]"> · מדי פעם</span>}<span className="block text-[12px] font-normal text-[#6A6158]">{p.idea}</span></summary>
+                <ul className="mt-2 list-disc space-y-1 pr-5 text-[13px] text-[#4E4540]">{p.lines.map((l) => <li key={l}>{l}</li>)}</ul>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
       {!rows ? <Loading /> : <Editor key={account + (row?.built_at ?? "")} account={account} row={row} onSaved={load} />}
       <section className="mt-6 rounded-2xl border border-[#E3D9CC] bg-[#FAF6F1] p-4">
         <h2 className="s-serif mb-1 text-xl">צבעים <span className="s-accent">ופונטים</span></h2>
