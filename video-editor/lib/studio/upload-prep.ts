@@ -33,11 +33,12 @@ export async function prepUpload(file: File, onProgress?: (p: number) => void): 
         process: (sample) => { sample.drawWithFit(ctx, { fit: "cover" }); return canvas; },
         processedWidth: w, processedHeight: h,
       },
-      // הקול נשמר: AAC כשהדפדפן יודע לקודד אותו, אחרת קודק אחר שנתמך ב-MP4
-      audio: { bitrate: 128_000 },
+      // הקול מועתק כמו שהוא (AAC של האייפון), בלי לקודד מחדש: ספארי לא יודע לקודד קול בדפדפן
+      audio: {},
     });
     // סרטון דיבור בלי קול לא שווה כלום: עדיף לעצור עם הודעה
-    if (conversion.discardedTracks.some((t) => t.track.type === "audio")) throw new Error("הדפדפן לא הצליח לשמור את הקול בהכנת הסרטון. אפשר לנסות סרטון קצר יותר, מתחת לחצי דקה.");
+    const lost = conversion.discardedTracks.find((t) => t.track.type === "audio");
+    if (lost) throw new Error(`הדפדפן לא הצליח לשמור את הקול בהכנת הסרטון (${lost.reason})`);
     if (!conversion.isValid) throw new Error(`לא הצלחתי להכין את הסרטון להעלאה (${conversion.discardedTracks.map((t) => t.reason).join(", ")})`);
     if (onProgress) conversion.onProgress = onProgress;
     await conversion.execute();
