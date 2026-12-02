@@ -486,8 +486,16 @@ export function carouselMixBlock(done: string[]) {
 - 1 קרוסלת קרבה (content_type story): קרוסלה אישית, רגע אמיתי מאחורי הקלעים, שקופית אחרי שקופית. גורמת להם להישאר.
 - 1 קרוסלת פנייה (content_type trust): איך זה לעבוד איתה או להשתמש במה שהיא מציעה: תהליך, לפני ואחרי, תוצאה. מביאה הודעות.
 החודש כבר יש: ${done.length ? `${n("value")} שמירה, ${n("story")} קרבה, ${n("trust")} פנייה` : "עוד אין קרוסלות"}.
-מה שחסר החודש: ${need.value} שמירה, ${need.story} קרבה, ${need.trust} פנייה. כל קרוסלה השבוע (format carousel) חייבת להיות מאחד הסוגים החסרים, ולא יותר מהחסר. ריל יכול להיות מכל סוג.`;
+מה שחסר החודש: ${need.value} שמירה, ${need.story} קרבה, ${need.trust} פנייה. כל קרוסלה השבוע (format carousel) חייבת להיות מאחד הסוגים החסרים, ולא יותר מהחסר. ריל יכול להיות מכל סוג.
+${CAROUSEL_FORMATS}`;
 }
+
+/** תשעת הפורמטים של קרוסלות שעובדות, והסוג שכל אחד מהם משרת. לבחור template לפיהם, ולגוון */
+export const CAROUSEL_FORMATS = `פורמטים לקרוסלה (template), לפי הסוג:
+- שמירה: car-teach (משהו שלא ידעת: מידע פשוט ושימושי), car-list (רשימה ממוספרת: "7 דברים"), car-mistakes (מה עושים לא נכון ומה במקום), car-steps (איך עושים: מפרקים לשלבים), car-myths (מיתוס מול עובדה), car-hot-take (דעה לא פופולרית עם טיעון חזק).
+- קרבה: car-story (מתחילים ברגע מפתיע או בבעיה, ומחזיקים עד השקופית האחרונה).
+- פנייה: car-success (הבעיה, התהליך, התוצאה), car-before-after (השינוי ומה גרם לו).
+לא לחזור על אותו פורמט פעמיים באותו חודש באותו חשבון.`;
 
 export async function weekOptions(input: { account: string; dates: string[]; goal?: string; carouselsThisMonth?: string[]; voice: string; trends: TrendItem[]; existing: string[]; feedback: Feedback[]; templates: { id: string; name: string; kind: string }[] }) {
   const performance = await performanceSummary(12, input.account).catch(() => "אין נתוני ביצועים.");
