@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { CONTENT_TYPES, labelOf, type Draft } from "@/lib/studio/config";
+import { ACCOUNTS, CONTENT_TYPES, labelOf, type Draft } from "@/lib/studio/config";
 import { db, formatDate } from "@/lib/studio/client";
 import { MEDIA_BUCKET } from "@/lib/supabase/env";
 import { Btn, Label, Loading, Note, Panel, Tag, toast } from "./ui";
@@ -215,6 +215,7 @@ export function WeekBoard({ today, account = "all", refreshKey = 0 }: { today: s
     <section className="rounded-[28px] border border-[#E3D9CC] bg-[#FFFDFB] p-4 shadow-[0_24px_50px_-40px_rgba(94,29,29,0.6)] md:p-7">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
+          {account !== "all" && <p dir="ltr" className="mb-2 inline-flex rounded-full bg-[#5E1D1D] px-3 py-1 text-[13px] font-bold text-[#FAF6F1]">{ACCOUNTS.find((a) => a.value === account)?.label ?? account}</p>}
           <h1 className="s-accent text-[34px] leading-none md:text-5xl">השבוע של {longDate(start)}</h1>
           <p className="mt-1.5 text-[22px] leading-none text-[#B5848E] md:text-[26px]" style={{ fontFamily: '"Gveret Levin", "Assistant", sans-serif' }}>
             {data ? (items.length ? `${items.length} פוסטים, ${types.size} מתוך 4 סוגי תוכן` : "עוד אין פוסטים השבוע") : "\u00a0"}
@@ -223,7 +224,7 @@ export function WeekBoard({ today, account = "all", refreshKey = 0 }: { today: s
         <div className="flex gap-2">
 <CalendarConnect className="min-h-[40px] rounded-xl px-3 text-[13px]" />
                     <Link href={account !== "all" ? `/studio/replan?account=${account}` : "/studio/replan"} className="inline-flex min-h-[40px] items-center rounded-xl border border-[#5E1D1D]/40 bg-white px-4 text-[13px] font-bold text-[#5E1D1D] hover:border-[#5E1D1D]">ליצור את השבוע</Link>
-          <Link href="/studio/own-video" className="inline-flex min-h-[40px] items-center rounded-xl bg-[#5E1D1D] px-4 text-[13px] font-bold text-[#FAF6F1] shadow-[0_6px_16px_-10px_rgba(94,29,29,0.9)]">+ ריל מהסרטונים שלי</Link>
+          <Link href={account !== "all" ? `/studio/own-video?account=${account}` : "/studio/own-video"} className="inline-flex min-h-[40px] items-center rounded-xl bg-[#5E1D1D] px-4 text-[13px] font-bold text-[#FAF6F1] shadow-[0_6px_16px_-10px_rgba(94,29,29,0.9)]">+ ריל מהסרטונים שלי</Link>
         </div>
       </div>
 

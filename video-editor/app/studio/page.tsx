@@ -41,7 +41,10 @@ export default function HomePage() {
     <div className="space-y-5">
       <AccountSwitch value={account} onChange={setAccount} />
       <AutopilotStatus onStep={() => setTick((t) => t + 1)} />
-      <WeekBoard today={today} account={account} refreshKey={tick} />
+      {/* לכל חשבון לוח שבועי משלו. "שני החשבונות" מציג את שני הלוחות אחד מתחת לשני */}
+      {(account === "all" ? ACCOUNTS.map((a) => a.value as string) : [account]).map((acc) => (
+        <WeekBoard key={acc} today={today} account={acc} refreshKey={tick} />
+      ))}
       <div className="grid gap-5 lg:grid-cols-[1fr_1.1fr]">
         <TodayPost today={today} account={account} refreshKey={tick} />
         <WeekTasks refreshKey={tick} />
