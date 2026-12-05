@@ -10,7 +10,7 @@ import { variantLabel } from "@/lib/studio/reel-timeline";
 import { ItemActions } from "./item-actions";
 import { CalendarConnect } from "./calendar-connect";
 
-interface Item { id: string; title: string; account: string; format: string; stage: string; planned_date: string | null; post_time?: string | null; hook: string; caption: string; notes?: string | null; content_type?: string | null; draft_id: string | null }
+interface Item { id: string; title: string; account: string; format: string; stage: string; planned_date: string | null; post_time?: string | null; hook: string; caption: string; notes?: string | null; content_type?: string | null; draft_id: string | null; cover_drive_id?: string | null }
 
 const DAY = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳"];
 const addDays = (iso: string, n: number) => { const d = new Date(`${iso}T12:00:00`); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
@@ -101,9 +101,16 @@ async function loadRange(from: string, to: string, account = "all") {
   const ids = items.flatMap((i) => (i.draft_id ? [i.draft_id] : []));
   const { data: ds } = ids.length ? await db().from("studio_drafts").select("*").in("id", ids) : { data: [] };
   const drafts: Record<string, Draft> = Object.fromEntries((ds ?? []).map((d) => [d.id, d as Draft]));
-  const paths = [...new Set(Object.values(drafts).map(thumbPath).filter(Boolean) as string[])];
+  const covers = items.flatMap((i) => (i.cover_drive_id ? [`drive:${i.cover_drive_id}`] : []));
+  const paths = [...new Set([...Object.values(drafts).map(thumbPath).filter(Boolean) as string[], ...covers])];
   const thumbs = await signThumbs(paths);
   return { items, drafts, thumbs };
+}
+
+/** התמונה של הפוסט: מהתוכן שנבנה, ואם עוד אין, התמונה שנבחרה לו מהדרייב בתכנון החודשי */
+function itemThumb(x: Item, data: Awaited<ReturnType<typeof loadRange>>) {
+  const dr = x.draft_id ? data.drafts[x.draft_id] : undefined;
+  return data.thumbs[thumbPath(dr) ?? ""] ?? (x.cover_drive_id ? data.thumbs[`drive:${x.cover_drive_id}`] : undefined);
 }
 
 /** הפוסט של היום (ואם אין, הבא בתור): מה עולה, באיזו גרסה, ומה עושים עכשיו */
@@ -179,7 +186,7 @@ export function WeekStrip({ today }: { today: string }) {
               <p className={cn("mb-1 text-center text-[11px] font-bold", d === today ? "text-[#2A2622]" : "text-[#6A6158]")}>{DAY[i]} {Number(d.slice(8))}</p>
               {list.map((x) => {
                 const dr = x.draft_id ? data!.drafts[x.draft_id] : undefined;
-                const t = data!.thumbs[thumbPath(dr) ?? ""];
+                const t = itemThumb(x, data!);
                 return (
                   <Link key={x.id} href={dr ? `/studio/reel?id=${dr.id}` : "/studio/board"} title={x.title} className="mb-1 block overflow-hidden rounded-xl border border-[#E3D9CC] bg-[#F2ECE4]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -241,7 +248,7 @@ export function WeekBoard({ today, account = "all", refreshKey = 0 }: { today: s
               {!data && <div className="aspect-[4/5] animate-pulse rounded-2xl bg-[#F2ECE4]" />}
               {list.map((x) => {
                 const dr = x.draft_id ? data!.drafts[x.draft_id] : undefined;
-                const t = data!.thumbs[thumbPath(dr) ?? ""];
+                const t = itemThumb(x, data!);
                 const type = x.content_type || dr?.data.content_type;
                 return (
                   <div key={x.id} className={cn("mb-2.5 overflow-hidden rounded-2xl border bg-white transition hover:shadow-[0_16px_30px_-20px_rgba(94,29,29,0.7)]", x.stage === "published" ? "border-[#3E6B4F]" : isToday ? "border-[#5E1D1D] ring-2 ring-[#EFD9DD]" : "border-[#E3D9CC]")}>
@@ -274,6 +281,76 @@ export function WeekBoard({ today, account = "all", refreshKey = 0 }: { today: s
           );
         })}
       </div>
+    </section>
+  );
+}
+
+/**
+ * החודש כמו פיד: לוח של ארבעה עד חמישה שבועות, בכל יום התמונה של הפוסט (מהתוכן שנבנה, או שנבחרה לו מהדרייב).
+ * לחיצה על יום פותחת מתחת ללוח את הרעיון, ההוק, ולאן ממשיכים.
+ */
+export function MonthBoard({ today, account = "all", refreshKey = 0, days: span = 30 }: { today: string; account?: string; refreshKey?: number; days?: number }) {
+  const start = sundayOf(today);
+  const weeks = Math.ceil((span + new Date(`${today}T12:00:00`).getDay()) / 7);
+  const days = useMemo(() => Array.from({ length: weeks * 7 }, (_, i) => addDays(start, i)), [start, weeks]);
+  const [data, setData] = useState<Awaited<ReturnType<typeof loadRange>> | null>(null);
+  const [pick, setPick] = useState<string | null>(null);
+  useEffect(() => { loadRange(days[0], days[days.length - 1], account).then(setData); }, [days, account, refreshKey]);
+  const items = data?.items ?? [];
+  const future = items.filter((x) => x.planned_date && x.planned_date >= today);
+  const ready = future.filter((x) => x.draft_id).length;
+  const chosen = pick ? items.filter((x) => x.planned_date === pick) : [];
+  const monthName = (d: string) => new Intl.DateTimeFormat("he-IL", { month: "long" }).format(new Date(`${d}T12:00:00`));
+  return (
+    <section className="rounded-[28px] border border-[#E3D9CC] bg-[#FFFDFB] p-3 shadow-[0_24px_50px_-40px_rgba(94,29,29,0.6)] md:p-7">
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-2 px-1">
+        <div>
+          {account !== "all" && <p dir="ltr" className="mb-2 inline-flex rounded-full bg-[#5E1D1D] px-3 py-1 text-[13px] font-bold text-[#FAF6F1]">{ACCOUNTS.find((a) => a.value === account)?.label ?? account}</p>}
+          <h2 className="s-accent text-[30px] leading-none md:text-5xl">החודש הקרוב</h2>
+          <p className="mt-1.5 text-[13px] text-[#6A6158]">
+            {data ? (future.length ? `${future.length} פוסטים מתוכננים, ${ready} מהם כבר בנויים. השבוע הקרוב נבנה עד הסוף, השאר מחכים כרעיון עם תמונה.` : "עוד לא תוכנן. הטייס האוטומטי ממלא את החודש בכל כניסה ובכל לילה.") : " "}
+          </p>
+        </div>
+      </div>
+      <div className="grid grid-cols-7 gap-1 md:gap-2">
+        {DAY.map((d) => <p key={d} className="pb-1 text-center text-[11px] font-bold text-[#9A8C85]">{d}</p>)}
+        {days.map((d) => {
+          const list = items.filter((x) => x.planned_date === d);
+          const x = list[0];
+          const t = x && data ? itemThumb(x, data) : undefined;
+          const past = d < today;
+          const first = d.slice(8) === "01";
+          return (
+            <button key={d} type="button" onClick={() => setPick(pick === d ? null : d)} disabled={!list.length}
+              className={cn("relative aspect-[4/5] min-w-0 overflow-hidden rounded-lg border text-start transition md:rounded-xl", d === today ? "border-[#5E1D1D] ring-2 ring-[#EFD9DD]" : pick === d ? "border-[#5E1D1D]" : "border-[#E3D9CC]", past && "opacity-40", !list.length && "bg-[#FAF6F1]")}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {t ? <img src={t} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
+                : x ? <span className="absolute inset-0 line-clamp-4 p-1 pt-4 text-[9px] font-bold leading-tight text-[#5E1D1D] md:text-[11px]" style={{ background: "linear-gradient(160deg,#F7E4E7,#EFD9DD)" }}>{x.hook || x.title}</span> : null}
+              <span className={cn("absolute right-0.5 top-0.5 rounded px-1 text-[10px] font-black leading-4", t ? "bg-black/50 text-white" : "text-[#6A6158]")}>{first ? `${Number(d.slice(8))} ${monthName(d).slice(0, 3)}` : Number(d.slice(8))}</span>
+              {x && <span className="absolute bottom-0.5 left-0.5 rounded px-1 text-[9px] font-black leading-4 text-[#2A2622]" style={{ background: ({ reel: "#F6E7A6", carousel: "#E4DCF5" } as Record<string, string>)[x.format] ?? "#ECE7DE" }}>{FORMAT[x.format] ?? x.format}</span>}
+              {list.length > 1 && <span className="absolute bottom-0.5 right-0.5 rounded bg-black/50 px-1 text-[9px] font-black leading-4 text-white">+{list.length - 1}</span>}
+              {x?.draft_id && <span className="absolute left-0.5 top-0.5 size-2 rounded-full bg-[#3E6B4F] ring-1 ring-white" aria-label="בנוי" />}
+            </button>
+          );
+        })}
+      </div>
+      {!data && <Loading />}
+      {chosen.map((x) => {
+        const dr = x.draft_id ? data!.drafts[x.draft_id] : undefined;
+        const type = x.content_type || dr?.data.content_type;
+        return (
+          <div key={x.id} className="mt-3 rounded-2xl border border-[#E3D9CC] bg-white p-3">
+            <p className="text-[12px] font-bold text-[#9A8C85]">{formatDate(x.planned_date!)} · {FORMAT[x.format] ?? x.format}{type ? ` · ${labelOf(CONTENT_TYPES, type)}` : ""}{account === "all" ? ` · @${x.account}` : ""}</p>
+            <p className="mt-1 text-[15px] font-bold leading-snug text-[#2A2622]">{x.title}</p>
+            {x.hook && <p className="mt-1 text-[13px] text-[#5E1D1D]">הוק: {x.hook}</p>}
+            {x.notes && <p className="mt-1 line-clamp-4 whitespace-pre-line text-[12px] text-[#6A6158]">{x.notes.split("\n\nלמה:")[0]}</p>}
+            <div className="mt-2 flex flex-wrap gap-2">
+              <Link href={dr ? `/studio/reel?id=${dr.id}` : "/studio/board"} className="inline-flex min-h-[40px] items-center rounded-xl bg-[#5E1D1D] px-4 text-[13px] font-bold text-[#FAF6F1]">{dr ? "לפתוח את הפוסט" : "ללוח, לבנות עכשיו"}</Link>
+            </div>
+            {!dr && <p className="mt-2 text-[12px] text-[#9A8C85]">התוכן המלא נבנה אוטומטית כשהיום נכנס לשבוע הקרוב.</p>}
+          </div>
+        );
+      })}
     </section>
   );
 }

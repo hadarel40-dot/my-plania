@@ -6,7 +6,7 @@ import { Check } from "lucide-react";
 import { ACCOUNTS, NICHES, labelOf, type Account, type Stage } from "@/lib/studio/config";
 import { db, studioCall, todayIL } from "@/lib/studio/client";
 import { Btn, Loading, Note, Panel, Tag, toast } from "@/components/studio/ui";
-import { TodayPost, WeekBoard } from "@/components/studio/today";
+import { MonthBoard, TodayPost, WeekBoard } from "@/components/studio/today";
 import { AutopilotStatus, WeekTasks } from "@/components/studio/autopilot";
 import { cn } from "@/lib/utils";
 
@@ -30,7 +30,10 @@ export default function HomePage() {
   const [account, setAccountState] = useState<string>("all");
   // מתעדכן אחרי כל צעד של הטייס האוטומטי, כדי שהלוח יראה מיד מה נוסף
   const [tick, setTick] = useState(0);
-  useEffect(() => { try { const v = localStorage.getItem("studio-account"); if (v) setAccountState(v); } catch { /* מצב פרטי */ } }, []);
+  // שבוע (מה עושים עכשיו) או חודש (התוכנית כולה, כמו פיד)
+  const [view, setViewState] = useState<"week" | "month">("week");
+  useEffect(() => { try { const v = localStorage.getItem("studio-account"); if (v) setAccountState(v); if (localStorage.getItem("studio-view") === "month") setViewState("month"); } catch { /* מצב פרטי */ } }, []);
+  const setView = (v: "week" | "month") => { setViewState(v); try { localStorage.setItem("studio-view", v); } catch { /* מצב פרטי */ } };
   const setAccount = (v: string) => { setAccountState(v); try { localStorage.setItem("studio-account", v); } catch { /* מצב פרטי */ } };
   useEffect(() => {
     db().from("studio_items").select("*").neq("stage", "published").order("planned_date", { nullsFirst: false }).limit(300).then(({ data }) => setItems((data as Item[]) ?? []));
@@ -39,11 +42,14 @@ export default function HomePage() {
 
   return (
     <div className="space-y-5">
-      <AccountSwitch value={account} onChange={setAccount} />
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <AccountSwitch value={account} onChange={setAccount} />
+        <ViewSwitch value={view} onChange={setView} />
+      </div>
       <AutopilotStatus onStep={() => setTick((t) => t + 1)} />
-      {/* לכל חשבון לוח שבועי משלו. "שני החשבונות" מציג את שני הלוחות אחד מתחת לשני */}
+      {/* לכל חשבון לוח משלו. "שני החשבונות" מציג את שני הלוחות אחד מתחת לשני */}
       {(account === "all" ? ACCOUNTS.map((a) => a.value as string) : [account]).map((acc) => (
-        <WeekBoard key={acc} today={today} account={acc} refreshKey={tick} />
+        view === "month" ? <MonthBoard key={acc} today={today} account={acc} refreshKey={tick} /> : <WeekBoard key={acc} today={today} account={acc} refreshKey={tick} />
       ))}
       <div className="grid gap-5 lg:grid-cols-[1fr_1.1fr]">
         <TodayPost today={today} account={account} refreshKey={tick} />
@@ -67,6 +73,17 @@ function AccountSwitch({ value, onChange }: { value: string; onChange: (v: strin
           className={cn("min-h-[40px] shrink-0 rounded-full px-4 text-[14px] font-bold transition", value === o.value ? "bg-[#5E1D1D] text-[#FAF6F1] shadow-[0_6px_14px_-8px_rgba(94,29,29,0.9)]" : "text-[#5E1D1D] hover:bg-white/60")}>
           <span dir={o.value === "all" ? "rtl" : "ltr"}>{o.label}</span>
         </button>
+      ))}
+    </div>
+  );
+}
+
+function ViewSwitch({ value, onChange }: { value: "week" | "month"; onChange: (v: "week" | "month") => void }) {
+  return (
+    <div className="inline-flex gap-1 rounded-full bg-[#EFE6DC] p-1" role="radiogroup" aria-label="תצוגה">
+      {([["week", "שבוע"], ["month", "חודש"]] as const).map(([v, label]) => (
+        <button key={v} type="button" role="radio" aria-checked={value === v} onClick={() => onChange(v)}
+          className={cn("min-h-[40px] rounded-full px-4 text-[14px] font-bold transition", value === v ? "bg-[#5E1D1D] text-[#FAF6F1]" : "text-[#5E1D1D] hover:bg-white/60")}>{label}</button>
       ))}
     </div>
   );

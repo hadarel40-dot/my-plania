@@ -17,10 +17,10 @@ export function AutopilotStatus({ onStep }: { onStep: () => void }) {
     if (started.current) return;
     started.current = true;
     (async () => {
-      for (let i = 0; i < 14; i++) {
+      for (let i = 0; i < 30; i++) {
         try {
           const r = await studioCall<{ done: boolean; did: string }>("autopilot", {});
-          if (r.done) { setState(i === 0 ? "done" : "done"); setLine(i === 0 ? "השבוע מוכן" : "השבוע מוכן. הכנתי מה שהיה חסר"); if (i > 0) onStep(); return; }
+          if (r.done) { setState(i === 0 ? "done" : "done"); setLine(i === 0 ? "החודש מתוכנן והשבוע מוכן" : "החודש מתוכנן והשבוע מוכן. הכנתי מה שהיה חסר"); if (i > 0) onStep(); return; }
           setState("working"); setLine(r.did); onStep();
         } catch (e) { setState("error"); setLine((e as Error).message); return; }
       }
@@ -32,7 +32,7 @@ export function AutopilotStatus({ onStep }: { onStep: () => void }) {
     <div className={cn("flex items-center gap-2 rounded-2xl border px-3 py-2 text-[13px]", state === "error" ? "border-[#E8C9C9] bg-[#FBEDED] text-[#8A3B3B]" : "border-[#E3D9CC] bg-[#FFFDFB] text-[#4E4540]")} role="status">
       {state === "working" ? <Loader2 className="size-4 shrink-0 animate-spin text-[#5E1D1D]" /> : state === "done" ? <Check className="size-4 shrink-0 text-[#3E6B4F]" /> : <Sparkles className="size-4 shrink-0" />}
       <span className="font-bold text-[#5E1D1D]">טייס אוטומטי:</span>
-      <span className="min-w-0 flex-1 truncate">{state === "working" ? `מכינה לך את השבוע · ${line}` : line}</span>
+      <span className="min-w-0 flex-1 truncate">{state === "working" ? `מתכננת לך את החודש · ${line}` : line}</span>
     </div>
   );
 }

@@ -598,3 +598,40 @@ headline: ${input.headline}
 body: ${input.body || "(ריק, להשאיר ריק)"}` }],
   }));
 }
+
+// ---------- תמונת שער לתוכנית החודשית
+
+const CoverSchema = z.object({ covers: z.array(z.object({ post: z.number().int(), file_index: z.number().int() })) });
+
+/** לכל פוסט מתוכנן בוחרת תמונה מהדרייב שתראה את הרעיון, כדי שהחודש ייראה כמו פיד. קריאה אחת לכל הקבוצה */
+export async function matchCovers(input: { posts: { title: string; hook: string; format: string }[]; files: DriveFile[]; thumbs: (string | null)[]; avoid: string[] }): Promise<(string | null)[]> {
+  const files = input.files;
+  if (!files.length || !input.posts.length) return input.posts.map(() => null);
+  const list = files.map((f, i) => `#${i} ${f.mimeType.startsWith("video/") ? "וידאו" : "תמונה"} | ${f.name}${f.description ? ` | ${f.description}` : ""}`).join("\n");
+  const posts = input.posts.map((p, i) => `פוסט ${i}: ${p.format === "carousel" ? "קרוסלה" : "ריל"} | ${p.title} | ${p.hook}`).join("\n");
+  const parts: BrainPart[] = [{ text: `הפוסטים המתוכננים:
+${posts}
+
+הקבצים בדרייב שלה:
+${list}
+
+אחרי הטקסט יש תמונות ממוזערות, כל אחת עם המספר שלה.
+לכל פוסט בחרי קובץ אחד שיהיה התמונה שלו בלוח החודשי: מה שרואים בו צריך להתאים לנושא (מטבח לאוכל, מחשב לתכנון, רגע אישי לסיפור).
+להעדיף תמונות ואנכיות. לא לחזור על אותו קובץ אם יש מספיק. post הוא מספר הפוסט, file_index הוא מספר הקובץ.` }];
+  input.thumbs.forEach((t, i) => { if (t) parts.push({ text: `#${i}` }, { image: t }); });
+  const raw = cleanDeep(await askBrain({ prefer: "claude", schema: CoverSchema, system: "את עורכת הפיד שלה ובוחרת לכל פוסט תמונה מהארכיון.", parts }));
+  const out: (string | null)[] = input.posts.map(() => null);
+  const taken = new Set(input.avoid);
+  for (const c of raw.covers) {
+    const f = files[c.file_index];
+    if (f && c.post >= 0 && c.post < out.length && !out[c.post]) { out[c.post] = f.id; taken.add(f.id); }
+  }
+  // רשת ביטחון: מה שנשאר בלי תמונה מקבל תמונה שעוד לא שימשה
+  const pool = [...files.filter((f) => f.mimeType.startsWith("image/")), ...files.filter((f) => !f.mimeType.startsWith("image/"))];
+  for (let i = 0; i < out.length; i++) {
+    if (out[i]) continue;
+    const f = pool.find((x) => !taken.has(x.id)) ?? pool[i % pool.length];
+    out[i] = f?.id ?? null; if (f) taken.add(f.id);
+  }
+  return out;
+}

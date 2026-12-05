@@ -5,7 +5,7 @@ import { ACCOUNTS, type Account, type Draft, type TrendItem } from "./config";
 import type { BrandKit } from "./brand";
 import { cleanDeep } from "./clean";
 import { driveConfigured, driveThumb, listDriveMedia } from "./drive";
-import { matchMaterials, pickDriveClips, writeCarousel, writeUploadReel } from "./engine";
+import { matchCovers, matchMaterials, pickDriveClips, writeCarousel, writeUploadReel } from "./engine";
 import { researchTrends, weekOptions, type Feedback } from "./insights";
 import { principlesBlock } from "./knowledge";
 import { HEBREW_RULES } from "./quality";
@@ -23,11 +23,13 @@ export const POSTING_DAYS: Record<Account, number[]> = {
   "plania.il": [0, 1, 2, 3, 4, 5],
   hadarelifergan: [0, 2, 4],
 };
+/** בונים תוכן מלא (קרוסלה כתובה, ריל ערוך) רק לשבוע הקרוב, ומתכננים רעיונות ותמונה לחודש שלם */
 const WINDOW_DAYS = 7;
+export const PLAN_DAYS = 30;
 
 export interface PilotItem {
   id: string; title: string; account: Account; format: string; stage: string; planned_date: string | null; hook: string; notes: string;
-  draft_id: string | null; auto: boolean; template: string | null; content_type: string | null; niche: string | null; options: PilotOption[] | null;
+  draft_id: string | null; cover_drive_id?: string | null; auto: boolean; template: string | null; content_type: string | null; niche: string | null; options: PilotOption[] | null;
 }
 export interface PilotOption { content_type: string; format: "reel" | "carousel"; title: string; idea: string; hook: string; why: string; template: string; trend?: string; score?: number }
 export interface PilotTask { kind: "shoot" | "promote" | "prep"; title: string; detail: string; day?: string }
@@ -62,8 +64,9 @@ export type StepResult = { done: boolean; did: string };
 
 export async function autopilotStep(store: PilotStore, opts: { skipTrends?: boolean } = {}): Promise<StepResult> {
   const today = todayIL();
-  const to = addDays(today, WINDOW_DAYS - 1);
-  const r = await store.range(today, to);
+  const weekEnd = addDays(today, WINDOW_DAYS - 1);
+  const r = await store.range(today, addDays(today, PLAN_DAYS - 1));
+  const inWeek = (x: PilotItem) => !!x.planned_date && x.planned_date <= weekEnd;
 
   // 1. טרנדים: אם הדוח האחרון ישן משלושה ימים
   if (!opts.skipTrends && (!r.trends || r.trends.date < addDays(today, -3))) {
@@ -73,38 +76,13 @@ export async function autopilotStep(store: PilotStore, opts: { skipTrends?: bool
   }
   const trends = r.trends?.items ?? [];
 
-  // 2. שיבוץ: ימים פנויים בחלון, חשבון אחד בכל צעד
-  for (const a of ACCOUNTS) {
-    // עד שלושה ימים בכל צעד, כדי שהצעד ייכנס במגבלת הזמן של השרת
-    const days = Array.from({ length: WINDOW_DAYS }, (_, i) => addDays(today, i))
-      .filter((d) => POSTING_DAYS[a.value].includes(dow(d)) && !r.items.some((x) => x.account === a.value && x.planned_date === d))
-      .slice(0, 3);
-    if (!days.length) continue;
-    const month = days[0].slice(0, 7);
-    const options = await weekOptions({
-      account: a.value, dates: days, voice: await store.voice(a.value), trends: trends.filter((t) => t.account === a.value),
-      existing: r.items.map((x) => x.title), feedback: await store.feedback(),
-      carouselsThisMonth: r.items.filter((x) => x.account === a.value && x.format === "carousel" && x.planned_date?.startsWith(month)).map((x) => x.content_type ?? "value"),
-      templates: TEMPLATES.map((t) => ({ id: t.id, name: t.name, kind: t.kind })),
-    });
-    let n = 0;
-    for (const day of options) {
-      const opts = (day.options as PilotOption[]).slice(0, 3);
-      const o = opts[0];
-      if (!o || !days.includes(day.date)) continue;
-      await store.insertItem({
-        title: o.title, account: a.value, niche: a.value === "plania.il" ? "meals" : "business", format: o.format, stage: "idea", planned_date: day.date,
-        hook: o.hook, content_type: o.content_type, template: o.template || null, options: opts,
-        notes: `${o.idea}\n\nלמה: ${o.why}${o.trend ? `\n\nטרנד: ${o.trend}` : ""}`,
-      });
-      n++;
-    }
-    return { done: false, did: `שובצו ${n} ימים ב-${a.label}` };
-  }
+  // 2. שיבוץ השבוע הקרוב קודם, כדי שהתוכן שלו ייבנה מיד
+  const planned = await planStep(store, r.items, trends, today, WINDOW_DAYS);
+  if (planned) return planned;
 
   // 3. קרוסלה אחת: נכתבת, מעוצבת, ומקבלת תמונות מהדרייב
   // כל קרוסלה משובצת שעוד אין לה תוכן, גם כזאת שהיא יצרה בעצמה
-  const car = r.items.find((x) => x.format === "carousel" && !x.draft_id && x.stage === "idea" && !!x.planned_date);
+  const car = r.items.filter(inWeek).find((x) => x.format === "carousel" && !x.draft_id && x.stage === "idea" && !!x.planned_date);
   if (car) {
     const idea = (car.notes || car.title).split("\n\nלמה:")[0];
     const trend = car.notes.match(/טרנד: (.+)$/m)?.[1];
@@ -126,7 +104,7 @@ export async function autopilotStep(store: PilotStore, opts: { skipTrends?: bool
   }
 
   // 4. ריל אחד מהדרייב: נבחרים סרטונים מתאימים, ונכתבים כרטיסים. ההכנה של הקטעים קורית כשהיא פותחת את הריל
-  const reel = driveConfigured() ? r.items.find((x) => x.format === "reel" && !x.draft_id && x.stage === "idea" && !!x.planned_date) : undefined;
+  const reel = driveConfigured() ? r.items.filter(inWeek).find((x) => x.format === "reel" && !x.draft_id && x.stage === "idea" && !!x.planned_date) : undefined;
   if (reel) {
     const idea = (reel.notes || reel.title).split("\n\nלמה:")[0];
     const files = (await listDriveMedia(null, 150)).filter((f) => f.mimeType.startsWith("video/")).slice(0, 100);
@@ -160,14 +138,64 @@ export async function autopilotStep(store: PilotStore, opts: { skipTrends?: bool
     return { done: false, did: `נבנה ריל: ${reel.title}` };
   }
 
-  // 5. משימות השבוע: פעם בשבוע (או אחרי שהשבוע השתנה הרבה)
+  // 5. שאר החודש: רעיונות לכל יום פנוי (בלי לבנות תוכן מלא, כדי לחסוך)
+  const month = await planStep(store, r.items, trends, today, PLAN_DAYS);
+  if (month) return month;
+
+  // 6. תמונה מהדרייב לכל פוסט מתוכנן, כדי שהלוח החודשי ייראה כמו פיד
+  const bare = r.items.filter((x) => x.planned_date && !x.cover_drive_id && !x.draft_id && x.auto).slice(0, 12);
+  if (bare.length && driveConfigured()) {
+    const files = await listDriveMedia(null, 80);
+    const thumbs = await Promise.all(files.map((f, i) => (i < 40 ? driveThumb(f) : Promise.resolve(null))));
+    const used = r.items.flatMap((x) => (x.cover_drive_id ? [x.cover_drive_id] : []));
+    const covers = await matchCovers({ posts: bare.map((x) => ({ title: x.title, hook: x.hook, format: x.format })), files, thumbs, avoid: used });
+    let n = 0;
+    for (let k = 0; k < bare.length; k++) if (covers[k]) { await store.updateItem(bare[k].id, { cover_drive_id: covers[k] }); n++; }
+    if (n) return { done: false, did: `נבחרו ${n} תמונות לחודש` };
+  }
+
+  // 7. משימות השבוע: פעם בשבוע (או אחרי שהשבוע השתנה הרבה)
   const weekStart = sundayOf(today);
   const has = r.week.find((w) => w.week_start === weekStart && w.account === "all");
   if (!has) {
-    await store.saveTasks(weekStart, await weekTasks(r.items, trends));
+    await store.saveTasks(weekStart, await weekTasks(r.items.filter(inWeek), trends));
     return { done: false, did: "משימות השבוע" };
   }
-  return { done: true, did: "השבוע מוכן" };
+  return { done: true, did: "החודש מתוכנן והשבוע מוכן" };
+}
+
+
+/** משבץ עד שלושה ימים פנויים בחלון (חשבון אחד בכל צעד). מחזיר null כשאין מה לשבץ */
+async function planStep(store: PilotStore, items: PilotItem[], trends: TrendItem[], today: string, span: number): Promise<StepResult | null> {
+  for (const a of ACCOUNTS) {
+    // עד שלושה ימים בכל צעד, כדי שהצעד ייכנס במגבלת הזמן של השרת
+    const days = Array.from({ length: span }, (_, i) => addDays(today, i))
+      .filter((d) => POSTING_DAYS[a.value].includes(dow(d)) && !items.some((x) => x.account === a.value && x.planned_date === d))
+      .slice(0, 3);
+    if (!days.length) continue;
+    const month = days[0].slice(0, 7);
+    const options = await weekOptions({
+      account: a.value, dates: days, voice: await store.voice(a.value), trends: trends.filter((t) => t.account === a.value),
+      existing: items.map((x) => x.title), feedback: await store.feedback(),
+      carouselsThisMonth: items.filter((x) => x.account === a.value && x.format === "carousel" && x.planned_date?.startsWith(month)).map((x) => x.content_type ?? "value"),
+      templates: TEMPLATES.map((t) => ({ id: t.id, name: t.name, kind: t.kind })),
+    });
+    let n = 0;
+    for (const day of options) {
+      const list = (day.options as PilotOption[]).slice(0, 3);
+      const o = list[0];
+      if (!o || !days.includes(day.date)) continue;
+      await store.insertItem({
+        title: o.title, account: a.value, niche: a.value === "plania.il" ? "meals" : "business", format: o.format, stage: "idea", planned_date: day.date,
+        hook: o.hook, content_type: o.content_type, template: o.template || null, options: list,
+        notes: `${o.idea}\n\nלמה: ${o.why}${o.trend ? `\n\nטרנד: ${o.trend}` : ""}`,
+      });
+      n++;
+    }
+    return { done: false, did: `שובצו ${n} ימים ב-${a.label}` };
+  }
+
+  return null;
 }
 
 const TasksSchema = z.object({ tasks: z.array(z.object({ kind: z.enum(["shoot", "promote", "prep"]), title: z.string(), detail: z.string(), day: z.string() })) });
