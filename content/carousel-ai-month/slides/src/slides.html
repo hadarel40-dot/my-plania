@@ -4,95 +4,92 @@
 <style>
 :root{--wine:#5A1F25;--cream:#EFE3D3;}
 *{margin:0;padding:0;box-sizing:border-box}
-section{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Heebo,sans-serif;color:#fff;background:var(--wine)}
+section{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Heebo,sans-serif;color:#fff;background:var(--wine);text-align:center}
 .photo{position:absolute;inset:0;background-size:cover;background-position:center}
-.fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(90,31,37,0) 30%,rgba(90,31,37,.75) 55%,var(--wine) 78%)}
+.fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(90,31,37,0) 30%,rgba(90,31,37,.75) 52%,var(--wine) 75%)}
 .dark{position:absolute;inset:0;background:rgba(70,22,27,.86)}
 .pill{display:inline-block;background:var(--cream);color:var(--wine);font-weight:900;font-size:40px;padding:8px 30px 10px;border-radius:40px}
-h1{font-weight:900;color:var(--cream);line-height:.98;letter-spacing:-1px}
-.hand{font-family:'Amatic SC',cursive;font-weight:700;color:#fff;line-height:1.05}
-.handle{position:absolute;bottom:40px;right:60px;font-size:28px;color:rgba(239,227,211,.7);direction:ltr;z-index:5}
-/* cover */
-.cov{position:absolute;right:90px;left:90px;bottom:120px}
-.cov h1{font-size:150px;margin-top:26px}
-.cov .hand{font-size:74px;margin-top:22px}
-/* app slides */
+h1{font-weight:900;color:var(--cream);line-height:1;letter-spacing:-1px;white-space:nowrap}
+.hand{font-family:'Amatic SC',cursive;font-weight:700;color:#fff;line-height:1.08;white-space:nowrap}
+.handle{position:absolute;bottom:40px;left:0;right:0;text-align:center;font-size:28px;color:rgba(239,227,211,.7);direction:ltr;z-index:5}
+.cov{position:absolute;right:60px;left:60px;bottom:120px}
+.cov h1{font-size:128px;margin-top:26px}
+.cov .hand{font-size:72px;margin-top:24px}
 .phone{position:absolute;left:66px;top:148px;width:528px;height:1053px;border-radius:62px;background:#1c1012;box-shadow:0 40px 80px rgba(0,0,0,.45)}
-.txt{position:absolute;right:56px;width:420px;top:170px}
+.txt{position:absolute;right:40px;width:440px;top:0;bottom:90px;display:flex;flex-direction:column;justify-content:center}
 .txt .num{font-family:'Amatic SC';font-size:70px;color:var(--cream);opacity:.85}
-.txt h1{font-size:76px;margin:6px 0 26px}
-.txt .hand{font-size:54px;margin-bottom:34px;color:var(--cream)}
+.txt h1{font-size:74px;margin:4px 0 22px}
+.txt .hand{font-size:54px;margin-bottom:30px;color:var(--cream)}
 .pts{list-style:none}
-.pts li{font-size:33px;line-height:1.3;font-weight:500;padding:18px 0;border-top:2px solid rgba(239,227,211,.25)}
+.pts li{font-size:32px;line-height:1.3;font-weight:500;padding:20px 0;border-top:2px solid rgba(239,227,211,.25);white-space:nowrap}
 .pts li b{color:var(--cream);font-weight:900}
-/* recap/cta */
-.mid{position:absolute;right:90px;left:90px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
-.mid h1{font-size:110px}
-.list{list-style:none;margin-top:46px}
-.list li{font-size:48px;font-weight:700;padding:24px 0;border-bottom:2px solid rgba(239,227,211,.3);display:flex;gap:28px;align-items:center}
-.list li span{font-family:'Amatic SC';color:var(--cream);font-size:80px;min-width:48px;line-height:.8}
+.mid{position:absolute;right:90px;left:90px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.mid h1{font-size:104px}
+.list{list-style:none;margin-top:46px;width:100%}
+.list li{font-size:50px;font-weight:700;padding:24px 0;border-bottom:2px solid rgba(239,227,211,.3)}
+.list li span{font-family:'Amatic SC';color:var(--cream);font-size:70px;margin-left:20px}
 </style></head><body>
 
 <section id="s1">
-  <div class="photo" style="background-image:url(cover.jpg);background-position:center 20%"></div><div class="fade"></div>
-  <div class="cov"><span class="pill">החודש שלי</span>
-    <h1>דברים שבניתי לאחרונה עם AI</h1>
-    <div class="hand">בלי רקע טכני. כל אחד מהם<br>התחיל מבעיה שלי ביום יום</div></div>
+  <div class="photo" style="background-image:url(cover.jpg);background-position:center 15%"></div><div class="fade"></div>
+  <div class="cov"><span class="pill">מה בניתי</span>
+    <h1>דברים שבניתי<br>לאחרונה עם AI</h1>
+    <div class="hand">בלי רקע טכני.<br>כל אחד מהם התחיל מבעיה שלי ביום יום</div></div>
   <div class="handle">@hadarelifergan</div>
 </section>
 
 <section id="s2"><div class="photo" style="background-image:url(laptop.jpg);filter:blur(30px);transform:scale(1.1)"></div><div class="dark"></div>
   <div class="phone"></div>
-  <div class="txt"><div class="num">01</div><h1>לוח חזון שבאמת זז</h1>
-    <div class="hand">חלומות גדולים, צעד קטן כל יום</div>
+  <div class="txt"><div class="num">01</div><h1>לוח חזון<br>שבאמת זז</h1>
+    <div class="hand">חלומות גדולים,<br>צעד קטן כל יום</div>
     <ul class="pts">
-      <li>כותבת את <b>המטרות הגדולות</b>: שנה של טיול בעולם, בוקר שקט, הכנסה מהעסק</li>
-      <li>הן מתפרקות ל<b>צעדים קטנים</b> לשבוע הראשון</li>
-      <li>ו<b>גלגל מיקוד</b> שמחליט בשבילי במה להתחיל היום</li>
+      <li>כותבת את <b>המטרות הגדולות</b><br>שלי במקום אחד</li>
+      <li>הן מתפרקות<br>ל<b>צעדים קטנים</b> לכל שבוע</li>
+      <li>ו<b>גלגל מיקוד</b> שמחליט בשבילי<br>במה להתחיל היום</li>
     </ul></div>
   <div class="handle">@hadarelifergan</div>
 </section>
 
 <section id="s3"><div class="photo" style="background-image:url(laptop.jpg);filter:blur(30px);transform:scale(1.1)"></div><div class="dark"></div>
   <div class="phone"></div>
-  <div class="txt"><div class="num">02</div><h1>סטודיו התוכן שלי</h1>
-    <div class="hand">כל האינסטגרם במקום אחד</div>
+  <div class="txt"><div class="num">02</div><h1>סטודיו<br>התוכן שלי</h1>
+    <div class="hand">כל האינסטגרם<br>במקום אחד</div>
     <ul class="pts">
-      <li>כל הפוסטים של השבוע, <b>לשני החשבונות</b></li>
-      <li>רשימה של <b>מה לצלם</b> ומה לקדם לפי טרנדים</li>
-      <li>ככה אני <b>לא ממציאה</b> כל שבוע את התוכן מחדש</li>
+      <li>כל הפוסטים של השבוע,<br><b>לשני החשבונות</b></li>
+      <li>רשימה של <b>מה לצלם</b><br>ומה לקדם לפי טרנדים</li>
+      <li>ככה אני <b>לא ממציאה</b><br>כל שבוע את התוכן מחדש</li>
     </ul></div>
   <div class="handle">@hadarelifergan</div>
 </section>
 
 <section id="s4"><div class="photo" style="background-image:url(laptop.jpg);filter:blur(30px);transform:scale(1.1)"></div><div class="dark"></div>
   <div class="phone"></div>
-  <div class="txt"><div class="num">03</div><h1>החתונה של אחותי</h1>
-    <div class="hand">בניתי לה דשבורד תקציב</div>
+  <div class="txt"><div class="num">03</div><h1>החתונה<br>של אחותי</h1>
+    <div class="hand">בניתי לה<br>דשבורד תקציב</div>
     <ul class="pts">
-      <li>כל <b>ההוצאות</b> של החתונה במקום אחד</li>
-      <li>מה <b>כבר שולם</b> ומה עוד מחכה לתשלום</li>
-      <li>ו<b>רשימת משימות</b> עד היום הגדול</li>
+      <li>כל <b>ההוצאות</b> של החתונה<br>במקום אחד</li>
+      <li>מה <b>כבר שולם</b><br>ומה עוד מחכה לתשלום</li>
+      <li>ו<b>רשימת משימות</b><br>עד היום הגדול</li>
     </ul></div>
   <div class="handle">@hadarelifergan</div>
 </section>
 
 <section id="s5"><div class="photo" style="background-image:url(laptop.jpg);filter:blur(30px);transform:scale(1.1)"></div><div class="dark"></div>
   <div class="phone"></div>
-  <div class="txt"><div class="num">04</div><h1>הדרך שלנו לפלוס</h1>
-    <div class="hand">התכנון הפיננסי של הבית</div>
+  <div class="txt"><div class="num">04</div><h1>הבית שלנו</h1>
+    <div class="hand">התכנון הפיננסי<br>של הבית</div>
     <ul class="pts">
-      <li>רואים <b>מה נכנס, מה יצא</b> ומה נשאר החודש</li>
-      <li><b>תחזית</b> ל-12 חודשים קדימה</li>
-      <li>ויועץ שמחזק אותי בדרך: <b>"אני אנרגיה של כסף"</b></li>
+      <li>רואים <b>מה נכנס, מה יצא</b><br>ומה נשאר</li>
+      <li><b>תקציב שבועי</b>, ורישום הוצאות<br>ישר מהוואטסאפ</li>
+      <li>ויועץ שמחזק בדרך:<br><b>"הזדמנויות בלתי נגמרות<br>מגיעות אליי"</b></li>
     </ul></div>
   <div class="handle">@hadarelifergan</div>
 </section>
 
 <section id="s6">
-  <div class="photo" style="background-image:url(desk.jpg)"></div><div class="dark"></div>
-  <div class="mid"><span class="pill" style="align-self:flex-start">בקיצור</span>
-    <h1 style="margin-top:26px">4 דברים, חודש אחד</h1>
+  <div class="photo" style="background-image:url(recap.jpg)"></div><div class="dark"></div>
+  <div class="mid"><span class="pill">בקיצור</span>
+    <h1 style="margin-top:26px">מה בניתי<br>לאחרונה</h1>
     <ul class="list">
       <li><span>1</span>לוח חזון שמתפרק לצעדים</li>
       <li><span>2</span>סטודיו תוכן לאינסטגרם</li>
@@ -105,8 +102,8 @@ h1{font-weight:900;color:var(--cream);line-height:.98;letter-spacing:-1px}
 <section id="s7">
   <div class="photo" style="background-image:url(coffee.jpg);background-position:center top"></div><div class="fade"></div>
   <div class="cov"><span class="pill">גם את יכולה</span>
-    <h1 style="font-size:124px">רוצה לבנות משהו כזה לבד?</h1>
-    <div class="hand">עקבי אחריי. אני מראה פה איך,<br>צעד אחרי צעד</div></div>
+    <h1 style="font-size:118px">רוצה לבנות<br>משהו כזה לבד?</h1>
+    <div class="hand">עקבי אחריי.<br>אני מראה פה איך, צעד אחרי צעד</div></div>
   <div class="handle">@hadarelifergan</div>
 </section>
 </body></html>
