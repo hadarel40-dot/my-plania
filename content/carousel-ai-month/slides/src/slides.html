@@ -1,87 +1,112 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#5E1A20;--pink:#F6C9D0;--cream:#FBF5EF;}
+:root{--wine:#5A1F25;--cream:#EFE3D3;}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:transparent}
-section{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Rubik,sans-serif;color:#fff}
-section.solid{background:var(--bg)}
-.top{position:absolute;top:110px;right:120px;left:120px;text-align:center;z-index:3}
-h1{font-weight:800;color:var(--pink);font-size:76px;line-height:1.1}
-.hand{font-family:'Amatic SC',cursive;font-size:64px;line-height:1.05;margin-top:14px;color:#fff}
-.foot{position:absolute;bottom:44px;left:60px;right:60px;display:flex;justify-content:space-between;font-size:30px;color:rgba(255,255,255,.75);z-index:3}
-.hole{position:absolute;left:254px;top:400px;width:572px;height:820px;border-radius:40px;box-shadow:0 0 0 3000px var(--bg);outline:6px solid var(--pink);outline-offset:0}
-.card{position:absolute;border-radius:30px;overflow:hidden;outline:5px solid var(--pink);box-shadow:0 30px 60px rgba(0,0,0,.35)}
-.card img{width:100%;height:100%;object-fit:cover;display:block}
+section{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Heebo,sans-serif;color:#fff;background:var(--wine)}
+.photo{position:absolute;inset:0;background-size:cover;background-position:center}
+.fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(90,31,37,0) 30%,rgba(90,31,37,.75) 55%,var(--wine) 78%)}
+.dark{position:absolute;inset:0;background:rgba(70,22,27,.86)}
+.pill{display:inline-block;background:var(--cream);color:var(--wine);font-weight:900;font-size:40px;padding:8px 30px 10px;border-radius:40px}
+h1{font-weight:900;color:var(--cream);line-height:.98;letter-spacing:-1px}
+.hand{font-family:'Amatic SC',cursive;font-weight:700;color:#fff;line-height:1.05}
+.handle{position:absolute;bottom:40px;right:60px;font-size:28px;color:rgba(239,227,211,.7);direction:ltr;z-index:5}
 /* cover */
-.cover h1{font-size:118px}
-.cover .hand{font-size:78px}
-.list{list-style:none;margin-top:60px;text-align:right}
-.list li{font-size:46px;font-weight:500;padding:26px 0;border-bottom:2px solid rgba(246,201,208,.3);display:flex;gap:28px;align-items:center}
-.list li b{color:var(--pink);font-weight:800;font-size:58px;min-width:50px}
-.big{font-size:96px}
+.cov{position:absolute;right:90px;left:90px;bottom:120px}
+.cov h1{font-size:150px;margin-top:26px}
+.cov .hand{font-size:74px;margin-top:22px}
+/* app slides */
+.phone{position:absolute;left:66px;top:148px;width:528px;height:1053px;border-radius:62px;background:#1c1012;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+.txt{position:absolute;right:56px;width:420px;top:170px}
+.txt .num{font-family:'Amatic SC';font-size:70px;color:var(--cream);opacity:.85}
+.txt h1{font-size:76px;margin:6px 0 26px}
+.txt .hand{font-size:54px;margin-bottom:34px;color:var(--cream)}
+.pts{list-style:none}
+.pts li{font-size:33px;line-height:1.3;font-weight:500;padding:18px 0;border-top:2px solid rgba(239,227,211,.25)}
+.pts li b{color:var(--cream);font-weight:900}
+/* recap/cta */
+.mid{position:absolute;right:90px;left:90px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.mid h1{font-size:110px}
+.list{list-style:none;margin-top:46px}
+.list li{font-size:48px;font-weight:700;padding:24px 0;border-bottom:2px solid rgba(239,227,211,.3);display:flex;gap:28px;align-items:center}
+.list li span{font-family:'Amatic SC';color:var(--cream);font-size:80px;min-width:48px;line-height:.8}
 </style></head><body>
 
-<!-- 1 cover -->
-<section class="solid cover" id="s1">
-  <div class="top" style="top:120px"><h1>4 דברים שבניתי עם AI החודש</h1><div class="hand">בלי רקע טכני. פשוט התחלתי</div></div>
-  <div class="card" style="width:300px;height:430px;left:70px;top:780px;transform:rotate(-8deg)"><img src="s3.jpg"></div>
-  <div class="card" style="width:300px;height:430px;left:290px;top:740px;transform:rotate(-3deg)"><img src="s2.jpg"></div>
-  <div class="card" style="width:300px;height:430px;left:500px;top:740px;transform:rotate(3deg)"><img src="wheel.jpg"></div>
-  <div class="card" style="width:300px;height:430px;left:710px;top:780px;transform:rotate(8deg)"><img src="s1.jpg"></div>
-  <div class="foot"><span dir="ltr">@hadarelifergan</span><span>1/8</span></div>
+<section id="s1">
+  <div class="photo" style="background-image:url(cover.jpg);background-position:center 20%"></div><div class="fade"></div>
+  <div class="cov"><span class="pill">החודש שלי</span>
+    <h1>דברים שבניתי לאחרונה עם AI</h1>
+    <div class="hand">בלי רקע טכני. כל אחד מהם<br>התחיל מבעיה שלי ביום יום</div></div>
+  <div class="handle">@hadarelifergan</div>
 </section>
 
-<!-- 2 stake -->
-<section class="solid" id="s2">
-  <div class="top" style="top:400px"><h1 class="big">כל אחד מהם התחיל מבעיה שלי</h1><div class="hand" style="font-size:72px;margin-top:40px">משהו שהסתבך לי ביום יום,<br>ואז הבנתי שאני יכולה לבנות לזה פתרון</div></div>
-  <div class="foot"><span dir="ltr">@hadarelifergan</span><span>2/8</span></div>
+<section id="s2"><div class="photo" style="background-image:url(laptop.jpg);filter:blur(30px);transform:scale(1.1)"></div><div class="dark"></div>
+  <div class="phone"></div>
+  <div class="txt"><div class="num">01</div><h1>לוח חזון שבאמת זז</h1>
+    <div class="hand">חלומות גדולים, צעד קטן כל יום</div>
+    <ul class="pts">
+      <li>כותבת את <b>המטרות הגדולות</b>: שנה של טיול בעולם, בוקר שקט, הכנסה מהעסק</li>
+      <li>הן מתפרקות ל<b>צעדים קטנים</b> לשבוע הראשון</li>
+      <li>ו<b>גלגל מיקוד</b> שמחליט בשבילי במה להתחיל היום</li>
+    </ul></div>
+  <div class="handle">@hadarelifergan</div>
 </section>
 
-<!-- 3 vision board (static) -->
-<section class="solid" id="s3">
-  <div class="top"><h1>לוח חזון שמתפרק לצעדים</h1><div class="hand">כל יום צעד קטן לכיוון החלומות שלי</div></div>
-  <div class="card" style="width:430px;height:617px;left:90px;top:520px;transform:rotate(-3deg)"><img src="goals.jpg"></div>
-  <div class="card" style="width:430px;height:617px;left:560px;top:500px;transform:rotate(3deg)"><img src="wheel.jpg"></div>
-  <div class="foot"><span dir="ltr">@hadarelifergan</span><span>3/8</span></div>
+<section id="s3"><div class="photo" style="background-image:url(laptop.jpg);filter:blur(30px);transform:scale(1.1)"></div><div class="dark"></div>
+  <div class="phone"></div>
+  <div class="txt"><div class="num">02</div><h1>סטודיו התוכן שלי</h1>
+    <div class="hand">כל האינסטגרם במקום אחד</div>
+    <ul class="pts">
+      <li>כל הפוסטים של השבוע, <b>לשני החשבונות</b></li>
+      <li>רשימה של <b>מה לצלם</b> ומה לקדם לפי טרנדים</li>
+      <li>ככה אני <b>לא ממציאה</b> כל שבוע את התוכן מחדש</li>
+    </ul></div>
+  <div class="handle">@hadarelifergan</div>
 </section>
 
-<!-- 4 studio (video) -->
-<section id="s4"><div class="hole"></div>
-  <div class="top"><h1>סטודיו התוכן של Plania</h1><div class="hand">מסדר לי את כל התוכן לאינסטגרם</div></div>
-  <div class="foot"><span dir="ltr">@hadarelifergan</span><span>4/8</span></div>
+<section id="s4"><div class="photo" style="background-image:url(laptop.jpg);filter:blur(30px);transform:scale(1.1)"></div><div class="dark"></div>
+  <div class="phone"></div>
+  <div class="txt"><div class="num">03</div><h1>החתונה של אחותי</h1>
+    <div class="hand">בניתי לה דשבורד תקציב</div>
+    <ul class="pts">
+      <li>כל <b>ההוצאות</b> של החתונה במקום אחד</li>
+      <li>מה <b>כבר שולם</b> ומה עוד מחכה לתשלום</li>
+      <li>ו<b>רשימת משימות</b> עד היום הגדול</li>
+    </ul></div>
+  <div class="handle">@hadarelifergan</div>
 </section>
 
-<!-- 5 wedding (video) -->
-<section id="s5"><div class="hole"></div>
-  <div class="top"><h1>תקציב החתונה של אחותי</h1><div class="hand">הוצאות, תשלומים ומשימות במקום אחד</div></div>
-  <div class="foot"><span dir="ltr">@hadarelifergan</span><span>5/8</span></div>
+<section id="s5"><div class="photo" style="background-image:url(laptop.jpg);filter:blur(30px);transform:scale(1.1)"></div><div class="dark"></div>
+  <div class="phone"></div>
+  <div class="txt"><div class="num">04</div><h1>הדרך שלנו לפלוס</h1>
+    <div class="hand">התכנון הפיננסי של הבית</div>
+    <ul class="pts">
+      <li>רואים <b>מה נכנס, מה יצא</b> ומה נשאר החודש</li>
+      <li><b>תחזית</b> ל-12 חודשים קדימה</li>
+      <li>ויועץ שמחזק אותי בדרך: <b>"אני אנרגיה של כסף"</b></li>
+    </ul></div>
+  <div class="handle">@hadarelifergan</div>
 </section>
 
-<!-- 6 finance (video) -->
-<section id="s6"><div class="hole"></div>
-  <div class="top"><h1>התכנון הפיננסי של הבית</h1><div class="hand">תקציב, תחזית קדימה, וגם חיזוקים בדרך</div></div>
-  <div class="foot"><span dir="ltr">@hadarelifergan</span><span>6/8</span></div>
-</section>
-
-<!-- 7 recap -->
-<section class="solid" id="s7">
-  <div class="top"><h1>חודש אחד, 4 מערכות</h1>
+<section id="s6">
+  <div class="photo" style="background-image:url(desk.jpg)"></div><div class="dark"></div>
+  <div class="mid"><span class="pill" style="align-self:flex-start">בקיצור</span>
+    <h1 style="margin-top:26px">4 דברים, חודש אחד</h1>
     <ul class="list">
-      <li><b>1</b>לוח חזון שמתפרק לצעדים קטנים</li>
-      <li><b>2</b>סטודיו תוכן לאינסטגרם</li>
-      <li><b>3</b>תקציב חתונה לאחותי</li>
-      <li><b>4</b>תכנון פיננסי לבית</li>
-    </ul>
-    <div class="hand" style="margin-top:50px">כולם התחילו מבעיה אחת קטנה</div>
-  </div>
-  <div class="foot"><span dir="ltr">@hadarelifergan</span><span>7/8</span></div>
+      <li><span>1</span>לוח חזון שמתפרק לצעדים</li>
+      <li><span>2</span>סטודיו תוכן לאינסטגרם</li>
+      <li><span>3</span>תקציב חתונה לאחותי</li>
+      <li><span>4</span>תכנון פיננסי לבית</li>
+    </ul></div>
+  <div class="handle">@hadarelifergan</div>
 </section>
 
-<!-- 8 CTA -->
-<section class="solid" id="s8">
-  <div class="top" style="top:420px"><h1 class="big">רוצה לבנות משהו כזה לבד?</h1><div class="hand" style="font-size:80px;margin-top:40px">עקבי אחריי. אני מראה פה איך,<br>צעד אחרי צעד</div></div>
-  <div class="foot"><span dir="ltr">@hadarelifergan</span><span>8/8</span></div>
+<section id="s7">
+  <div class="photo" style="background-image:url(coffee.jpg);background-position:center top"></div><div class="fade"></div>
+  <div class="cov"><span class="pill">גם את יכולה</span>
+    <h1 style="font-size:124px">רוצה לבנות משהו כזה לבד?</h1>
+    <div class="hand">עקבי אחריי. אני מראה פה איך,<br>צעד אחרי צעד</div></div>
+  <div class="handle">@hadarelifergan</div>
 </section>
 </body></html>
