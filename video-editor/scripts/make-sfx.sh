@@ -16,4 +16,5 @@ gen success -f lavfi -i "aevalsrc='0.45*(sin(2*PI*880*t)*exp(-t*6)*lt(t,0.18)+si
 gen typing  -f lavfi -i "anoisesrc=d=1.2:c=white:a=0.7" -af "highpass=f=1500,volume='if(lt(mod(t,0.13),0.018),1,0)':eval=frame,afade=t=out:st=1:d=0.2"
 gen swipe   -f lavfi -i "aevalsrc='0.6*sin(2*PI*(1800*t-1500*t*t))*exp(-t*6)':d=0.4"
 gen notify  -f lavfi -i "aevalsrc='0.5*sin(2*PI*700*t)*(lt(mod(t,0.12),0.06))*exp(-t*2)':d=0.7"
+gen clap    -f lavfi -i "anoisesrc=d=0.3:c=white:a=0.9" -af "highpass=f=700,lowpass=f=4500,afade=t=out:st=0.006:d=0.22:curve=exp,alimiter=limit=0.85"
 for f in *.mp3; do printf "%-12s %6s bytes  %ss\n" "$f" "$(stat -c%s "$f")" "$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")"; done

@@ -6,7 +6,7 @@ export const clipSpeed = (c: Clip) => c.speed ?? 1;
 export const clipLength = (c: Clip) => c.freeze ?? (c.out - c.in) / clipSpeed(c);
 
 /** מעברים שבהם שני הקליפים חופפים (הבא נכנס מעל הקודם), כמו ב-CapCut */
-export const OVERLAP_TRANSITIONS = ["fade", "slide", "zoom", "blur"] as const;
+export const OVERLAP_TRANSITIONS = ["fade", "slide", "zoom", "blur", "portal", "vanish"] as const;
 
 /** כמה שניות הקליפ חופף לקודם בגלל מעבר (עד חצי מכל אחד מהם) */
 export function transitionOverlap(clip: Clip, prevLength: number) {

@@ -125,7 +125,12 @@ export interface VideoLayer {
   auto?: boolean;
 }
 
-export type TransitionType = "fade" | "slide" | "zoom" | "blur" | "flash" | "punch" | "glitch" | "whip";
+/**
+ * portal: הקטע הבא נפתח בעיגול שגדל מנקודה (כמו פורטל בין האצבעות).
+ * clap: חיתוך חד על מחיאת כף, עם הבזק ורעידה, למקום חדש.
+ * vanish: היעלמות: הקטע הבא (אותו מקום, בלי האדם) מתמזג פנימה עם נצנוץ.
+ */
+export type TransitionType = "fade" | "slide" | "zoom" | "blur" | "flash" | "punch" | "glitch" | "whip" | "portal" | "clap" | "vanish";
 export interface Transition { type: TransitionType; /** שניות */ duration: number }
 
 export type ClipEffect = "none" | "zoom-in" | "zoom-out" | "pan-left" | "pan-right" | "shake" | "pulse";
@@ -174,6 +179,8 @@ export interface Overlay {
   /** צל לטקסט, ב-CSS (למשל מהסטודיו, כדי שייראה בדיוק כמו בדשבורד) */
   shadow?: string;
   weight: 400 | 700 | 900;
+  /** כתובית חלולה: תיבה בצבע color, והאותיות חתוכות ממנה כך שהסרטון נראה דרכן */
+  knockout?: boolean;
   /** גופן (מזהה מ-lib/editor/fonts). בלי: הגופן הרגיל */
   font?: string;
   rotate: number;

@@ -99,6 +99,9 @@ export function OverlayView({ overlay: o, durationInFrames }: { overlay: Overlay
   if (o.kind === "shape") {
     return <ShapeView o={o} frame={frame} fps={fps} width={width} height={height} unit={unit} opacity={opacity} />;
   }
+  if (o.knockout && o.kind === "text") {
+    return <KnockoutView o={o} text={text} fontSize={fontSize} width={width} height={height} dx={dx} dy={dy} rotate={rotate} scale={scale} opacity={opacity} />;
+  }
   if (o.kind === "image" && o.src) {
     // צילום מסך שקופץ מעל הסרטון: פינות עגולות, מסגרת לבנה וצל
     return (
@@ -193,6 +196,40 @@ function ShapeView({ o, frame, fps, width, height, unit, opacity }: { o: Overlay
     <svg viewBox={`-10 -10 420 ${vbH + 20}`} preserveAspectRatio="none"
       style={{ position: "absolute", left: o.x * width - w / 2, top: o.y * height - h / 2, width: w, height: h, opacity, overflow: "visible", transform: `rotate(${o.rotate}deg)`, filter: "drop-shadow(0 3px 6px rgba(0,0,0,.35))" }}>
       {svg}
+    </svg>
+  );
+}
+
+/**
+ * כתובית חלולה: תיבה בצבע אחד, והאותיות חתוכות ממנה כך שהסרטון נראה דרכן.
+ * SVG עם מסכה (ולא mix-blend-mode), כי רק כך זה נראה אותו דבר גם בקובץ המיוצא.
+ * הרוחב משוער לפי מספר התווים, ולכן כל שורה היא שורה (בלי שבירה אוטומטית).
+ */
+function KnockoutView({ o, text, fontSize, width, height, dx, dy, rotate, scale, opacity }: {
+  o: Overlay; text: string; fontSize: number; width: number; height: number; dx: number; dy: number; rotate: number; scale: number; opacity: number;
+}) {
+  const lines = text.split("\n").filter(Boolean);
+  if (!lines.length) return null;
+  const longest = Math.max(...lines.map((l) => [...l].length));
+  const padX = fontSize * 0.42, padY = fontSize * 0.2, lh = fontSize * 1.12;
+  const w = Math.min(width * 0.94, longest * fontSize * 0.56 + padX * 2);
+  const h = lines.length * lh + padY * 2;
+  const id = `ko-${o.id}`;
+  const family = fontFamily(o.font);
+  return (
+    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`}
+      style={{ position: "absolute", left: o.x * width - w / 2, top: o.y * height - h / 2, width: w, height: h, opacity, overflow: "visible",
+        transform: `translate(${dx}px, ${dy}px) rotate(${rotate}deg) scale(${Math.max(0, scale)})` }}>
+      <defs>
+        <mask id={id} maskUnits="userSpaceOnUse" x={0} y={0} width={w} height={h}>
+          <rect x={0} y={0} width={w} height={h} rx={fontSize * 0.16} fill="#fff" />
+          {lines.map((l, i) => (
+            <text key={i} x={w / 2} y={padY + lh * i + lh / 2} textAnchor="middle" dominantBaseline="central" direction="rtl"
+              fill="#000" style={{ fontFamily: family, fontSize, fontWeight: o.weight }}>{l}</text>
+          ))}
+        </mask>
+      </defs>
+      <rect x={0} y={0} width={w} height={h} rx={fontSize * 0.16} fill={o.color} mask={`url(#${id})`} />
     </svg>
   );
 }

@@ -17,6 +17,9 @@ export const TRANSITIONS: { id: TransitionType | "none"; label: string }[] = [
   { id: "punch", label: "פאנץ'" },
   { id: "whip", label: "ווש" },
   { id: "glitch", label: "גליץ'" },
+  { id: "portal", label: "פורטל" },
+  { id: "clap", label: "מחיאת כף" },
+  { id: "vanish", label: "היעלמות" },
 ];
 
 const EFFECTS: { id: ClipEffect; label: string }[] = [
@@ -110,7 +113,7 @@ export function ClipControls({ clip, isFirst }: { clip: Clip; isFirst: boolean }
   );
 }
 
-const defaultDuration = (t: TransitionType | "none") => (t === "flash" || t === "punch" || t === "glitch" ? 0.3 : t === "whip" ? 0.25 : 0.4);
+const defaultDuration = (t: TransitionType | "none") => (t === "flash" || t === "punch" || t === "glitch" || t === "clap" ? 0.3 : t === "whip" ? 0.25 : t === "portal" ? 0.6 : t === "vanish" ? 0.7 : 0.4);
 
 function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (

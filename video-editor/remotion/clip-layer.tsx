@@ -54,7 +54,7 @@ export function ClipLayer({ clip, asset, look, duration, intro, Video, mode, fps
   };
 
   return (
-    <AbsoluteFill style={{ overflow: "hidden", ...outerStyle(intro, frame) }}>
+    <AbsoluteFill style={{ overflow: "hidden", ...outerStyle(intro, frame, W, H) }}>
       {alpha && backdrop && (
         <Video src={backdrop.url} volume={0} muted loop style={coverBoxFor(backdrop, W, H, 0.5, 0.5, "cover")}
           {...(mode === "html5" ? { pauseWhenBuffering: true } : { objectFit: "fill" as const })} />
@@ -87,6 +87,7 @@ export function ClipLayer({ clip, asset, look, duration, intro, Video, mode, fps
       </AbsoluteFill>
       {useVoice && Audio && <Audio src={voice!.url} trimBefore={Math.round(clip.in * fps)} playbackRate={speed} volume={clip.volume ?? 1} />}
       {flash > 0 && <AbsoluteFill style={{ backgroundColor: "white", opacity: flash }} />}
+      {intro && frame < intro.frames && <TransitionDecor type={intro.type} p={frame / intro.frames} frame={frame} W={W} H={H} />}
     </AbsoluteFill>
   );
 }
@@ -95,11 +96,23 @@ export function ClipLayer({ clip, asset, look, duration, intro, Video, mode, fps
  * מעבר חופף: כל הקליפ (כולל הרקע המטושטש) נכנס מעל הקודם. החלקה מימין, זום מתוך
  * המרכז, טשטוש שמתבהר, או המסה רגילה.
  */
-function outerStyle(intro: ClipLayerProps["intro"], frame: number): React.CSSProperties {
+function outerStyle(intro: ClipLayerProps["intro"], frame: number, W: number, H: number): React.CSSProperties {
   if (!intro || frame >= intro.frames) return {};
   const p = frame / intro.frames;
   const ease = 1 - Math.pow(1 - p, 2);
   switch (intro.type) {
+    // פורטל: עיגול שנפתח מנקודה (קצת מעל המרכז, איפה שהידיים בדרך כלל) עד שהוא מכסה את כל המסך
+    case "portal": {
+      const { x, y } = PORTAL_AT;
+      const far = Math.hypot(Math.max(x, 1 - x) * W, Math.max(y, 1 - y) * H);
+      const grow = p < 0.3 ? (p / 0.3) * 0.12 : 0.12 + Math.pow((p - 0.3) / 0.7, 2.2) * 0.88;
+      return { clipPath: `circle(${Math.round(far * grow + 2)}px at ${Math.round(x * W)}px ${Math.round(y * H)}px)` };
+    }
+    // היעלמות: המקום הריק מתמזג פנימה מעל האדם, מהר באמצע וחלק בקצוות
+    case "vanish": {
+      const s = p * p * (3 - 2 * p);
+      return { opacity: s, filter: `brightness(${(1 + 0.35 * Math.sin(Math.PI * p)).toFixed(3)}) contrast(${(1 - 0.08 * Math.sin(Math.PI * p)).toFixed(3)})` };
+    }
     case "fade": return { opacity: ease };
     case "slide": return { transform: `translateX(${(1 - ease) * 100}%)` };
     case "zoom": return { transform: `scale(${0.6 + 0.4 * ease})`, opacity: ease };
@@ -113,6 +126,11 @@ function enterStyle(type: TransitionType, p: number, frame: number): { style: Re
   const out = 1 - p;
   switch (type) {
     case "flash": return { style: {}, flash: out * out };
+    // מחיאת כף: הבזק חזק בפריימים הראשונים, ואז המקום החדש נכנס ברעידה שדועכת
+    case "clap": {
+      const shake = out * out;
+      return { style: { transform: `scale(${1 + 0.1 * shake}) translate(${Math.sin(frame * 2.7) * 2.2 * shake}%, ${Math.cos(frame * 3.1) * 1.6 * shake}%)` }, flash: Math.pow(out, 3) * 0.95 };
+    }
     case "punch": return { style: { transform: `scale(${1 + 0.25 * out * out})` }, flash: 0 };
     case "whip": return { style: { transform: `translateX(${out * out * 40}%)`, filter: `blur(${out * 18}px)` }, flash: 0 };
     case "glitch": {
@@ -270,4 +288,43 @@ export function VideoLayerView({ layer, asset, Video, mode, fps }: {
       </div>
     </div>
   );
+}
+
+/** מאיפה הפורטל נפתח (יחסי למסך). קצת מעל המרכז: שם האצבעות בצילום חצי גוף */
+export const PORTAL_AT = { x: 0.5, y: 0.42 };
+
+/**
+ * מה שמצויר מעל הקטע בזמן המעבר: טבעת אור סביב הפורטל, או נצנוצים בהיעלמות.
+ * בנוי מ-div ו-SVG בלבד, כך שזהה בנגן ובייצוא.
+ */
+function TransitionDecor({ type, p, frame, W, H }: { type: TransitionType; p: number; frame: number; W: number; H: number }) {
+  if (type === "portal") {
+    const { x, y } = PORTAL_AT;
+    const far = Math.hypot(Math.max(x, 1 - x) * W, Math.max(y, 1 - y) * H);
+    const grow = p < 0.3 ? (p / 0.3) * 0.12 : 0.12 + Math.pow((p - 0.3) / 0.7, 2.2) * 0.88;
+    const r = far * grow;
+    const bw = Math.max(4, W * 0.008);
+    const fade = 1 - Math.max(0, (p - 0.75) / 0.25);
+    return (
+      <div style={{ position: "absolute", left: x * W - r, top: y * H - r, width: r * 2, height: r * 2, borderRadius: "50%", boxSizing: "border-box",
+        border: `${bw}px solid rgba(255,236,200,${(0.95 * fade).toFixed(3)})`,
+        boxShadow: `0 0 ${W * 0.03}px ${W * 0.008}px rgba(255,190,120,${(0.85 * fade).toFixed(3)}), inset 0 0 ${W * 0.04}px rgba(255,210,150,${(0.7 * fade).toFixed(3)})` }} />
+    );
+  }
+  if (type === "vanish") {
+    // נצנוצים שעולים ונעלמים איפה שהאדם עמד
+    const glow = Math.sin(Math.PI * p);
+    const dots = Array.from({ length: 22 }, (_, i) => {
+      const sx = 0.5 + Math.sin(i * 12.9898) * 0.22;
+      const sy = 0.35 + ((i * 0.6180339) % 1) * 0.5 - p * 0.18 * (1 + (i % 3) * 0.4);
+      const r = (0.004 + (i % 4) * 0.002) * W * (0.6 + 0.4 * Math.sin(frame * 0.9 + i));
+      return <circle key={i} cx={sx * W} cy={sy * H} r={Math.max(0.5, r)} fill="#FFF6E5" opacity={(glow * (0.55 + 0.45 * ((i * 7) % 5) / 4)).toFixed(3)} />;
+    });
+    return (
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, overflow: "visible" }}>
+        {dots}
+      </svg>
+    );
+  }
+  return null;
 }

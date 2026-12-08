@@ -193,11 +193,11 @@ function ReelPlayerInner({ draft, onChange }: { draft: Draft; onChange: (d: Draf
     db().storage.from(MEDIA_BUCKET).createSignedUrl(vo.path, 6 * 60 * 60).then(({ data }) => setVoUrl(data?.signedUrl ?? null));
   }, [vo?.path]); // eslint-disable-line react-hooks/exhaustive-deps
   const full = useMemo(() => {
-    // הקלטות המסך באות מהעיצוב, והקטעים מהטעינה המלאה
-    const shotAssets = Object.fromEntries(Object.entries(built.assets).filter(([id]) => id.startsWith("shot-")));
+    // הקלטות המסך ואפקטי הסאונד (מחיאת כף במעבר) באים מהעיצוב, והקטעים מהטעינה המלאה
+    const shotAssets = Object.fromEntries(Object.entries(built.assets).filter(([id]) => id.startsWith("shot-") || id.startsWith("sfx_")));
     if (!vo || !voUrl || !assets) return { timeline, assets: assets ? { ...assets, ...shotAssets } : null };
     return {
-      timeline: { ...timeline, audio: [{ id: "voiceover", assetId: "voiceover", start: 0, in: 0, out: vo.seconds, volume: vo.volume ?? 1, fadeIn: 0, fadeOut: 0.2 }] },
+      timeline: { ...timeline, audio: [...timeline.audio, { id: "voiceover", assetId: "voiceover", start: 0, in: 0, out: vo.seconds, volume: vo.volume ?? 1, fadeIn: 0, fadeOut: 0.2 }] },
       assets: { ...assets, ...shotAssets, voiceover: { id: "voiceover", name: "קריינות", url: voUrl, thumbnailUrl: null, duration: vo.seconds, width: 0, height: 0, origin: "upload" as const, kind: "audio" as const } },
     };
   }, [timeline, built, assets, vo, voUrl]);

@@ -12,6 +12,7 @@ export const SFX_LIBRARY = [
   { id: "riser", label: "מתח עולה", emoji: "📈", duration: 1.15 },
   { id: "boom", label: "בום", emoji: "💥", duration: 1.04 },
   { id: "typing", label: "הקלדה", emoji: "⌨️", duration: 1.23 },
+  { id: "clap", label: "מחיאת כף", emoji: "👏", duration: 0.34 },
 ] as const;
 
 export type SfxId = (typeof SFX_LIBRARY)[number]["id"];

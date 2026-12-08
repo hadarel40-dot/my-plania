@@ -1,5 +1,6 @@
 import { uid } from "@/lib/editor/timeline-utils";
-import { NEUTRAL_LOOK, type Clip, type MediaAsset, type Overlay, type Timeline, type TransitionType, type VideoLayer } from "@/lib/editor/types";
+import { sfxAsset } from "@/lib/editor/sfx";
+import { NEUTRAL_LOOK, type AudioClip, type Clip, type MediaAsset, type Overlay, type Timeline, type TransitionType, type VideoLayer } from "@/lib/editor/types";
 import { layoutClips } from "@/lib/editor/timeline-utils";
 import type { ReelEditKit } from "./config";
 
@@ -8,7 +9,7 @@ import type { ReelEditKit } from "./config";
  * כך מה שרואים בדשבורד ומה שנפתח בעורך זהים: אותם פונטים, אותו קצב, אותן אנימציות.
  * הגרסאות הן סגנונות כתוביות שונים על אותם קטעים.
  */
-export type CaptionStyleId = "pop" | "chips" | "lines" | "editorial" | "marker" | "neon" | "outline" | "stairs" | "hook" | "box" | "list";
+export type CaptionStyleId = "pop" | "chips" | "lines" | "editorial" | "marker" | "neon" | "outline" | "stairs" | "hook" | "box" | "list" | "knockout" | "playlist";
 export const REEL_STYLES: { id: CaptionStyleId; variant: string; label: string }[] = [
   { id: "pop", variant: "C", label: "מילה אחת גדולה בכל פעם" },
   { id: "chips", variant: "A", label: "כותרת בתיבה ורודה" },
@@ -21,6 +22,8 @@ export const REEL_STYLES: { id: CaptionStyleId; variant: string; label: string }
   { id: "hook", variant: "I", label: "כותרת קבועה, כמו מגזין" },
   { id: "box", variant: "J", label: "תיבה לבנה, טבעי לאינסטגרם" },
   { id: "list", variant: "K", label: "רשימה ממוספרת שנדלקת" },
+  { id: "knockout", variant: "L", label: "אותיות חלולות בתיבה לבנה" },
+  { id: "playlist", variant: "M", label: "פלייליסט שגולל" },
 ];
 /** השם של גרסה, זהה בכל מקום (דשבורד, "מה עולה היום") */
 export const variantLabel = (v?: string | null) => { const s = REEL_STYLES.find((x) => x.variant === (v ?? "C")) ?? REEL_STYLES[0]; return `${s.variant} · ${s.label}`; };
@@ -91,7 +94,10 @@ export const REEL_FONTS: { id: string; label: string; family: string }[] = [
 export const TRANSITIONS: { id: TransitionType | "cut"; label: string }[] = [
   { id: "fade", label: "רך" }, { id: "zoom", label: "זום" }, { id: "slide", label: "החלקה" }, { id: "blur", label: "טשטוש" },
   { id: "whip", label: "סיבוב מהיר" }, { id: "flash", label: "הבזק" }, { id: "cut", label: "חיתוך" },
+  { id: "portal", label: "פורטל בין האצבעות" }, { id: "clap", label: "מחיאת כף" }, { id: "vanish", label: "היעלמות" },
 ];
+/** כמה זמן כל מעבר (שניות) */
+export const transitionSeconds = (t: TransitionType) => (t === "flash" || t === "whip" ? 0.25 : t === "clap" ? 0.3 : t === "portal" ? 0.6 : t === "vanish" ? 0.7 : 0.35);
 export const STICKERS = ["✨", "💡", "🗓️", "🍲", "🛒", "⏰", "❤️", "✅", "💰", "😮‍💨", "👀", "🔥", "📌", "🎉"];
 
 /** אנימציה קופצת שמתאימה לטקסט, לפי מילים */
@@ -263,6 +269,65 @@ function captions(cards: ReelEditKit["cards"], style: CaptionStyleId, design: Re
       });
       return;
     }
+    if (style === "playlist") {
+      // פלייליסט כמו בספוטיפיי: כותרת קבועה למעלה, ורשימה שגוללת למעלה בכל כרטיס.
+      // הפריט שמתנגן עכשיו מודגש בתיבה בצבע ההדגשה עם סימן ניגון, השאר עמומים מעליו ומתחתיו
+      const items = cards.length > 2 ? cards.slice(1) : cards;
+      const last = cards[cards.length - 1]?.end ?? c.end;
+      if (ci === 0) {
+        const title = clean(headline);
+        const ts = Math.round((title.length > 26 ? 56 : 68) * k);
+        out.push({ ...base, id: uid("ov"), hook: true, text: title, start: 0, end: last, y: 0.1, size: ts, font: design.headFont ?? "heebo", weight: 900, color: HEAD, stroke: false, shadow: "0 2px 12px rgba(0,0,0,.5)", animIn: "fade", animOut: "none" });
+        out.push({ ...base, id: uid("ov"), text: `${items.length} שירים · רשימת השמעה`, start: 0.2, end: last, y: +(0.1 + (ts * 1.05) / 1920).toFixed(4), size: Math.round(28 * k), font: "heebo", weight: 700, color: "rgba(255,255,255,0.75)", stroke: false, shadow: "0 1px 6px rgba(0,0,0,.6)", animIn: "fade", animOut: "none" });
+      }
+      const j = items.indexOf(c);
+      const fs = Math.round(46 * k);
+      const rowH = (fs * 1.9) / 1920;
+      const cy = 0.6 + dy * 0.5;
+      const from = j < 0 ? 0 : Math.max(0, j - 2);
+      for (let ii = from; ii < Math.min(items.length, from + 6); ii++) {
+        const on = ii === j;
+        const y = +(cy + (ii - Math.max(j, 0)) * rowH).toFixed(4);
+        if (y < 0.24 || y > 0.9) continue;
+        const name = clean(items[ii].headline ?? items[ii].text).slice(0, 26);
+        // סימן כיוון בהתחלה: בלי זה הייצוא מציב את סימן הניגון בצד הלא נכון
+        const label = `\u200F${on ? "▶" : String(ii + 1).padStart(2, "0")}   ${name}`;
+        const size = on ? Math.round(fs * 1.12) : fs;
+        // מיושר לימין (הטקסט ממורכז סביב x), כמו רשימה אמיתית
+        const x = +(0.9 - Math.min(0.4, ([...label].length * size * 0.5) / 1080 / 2)).toFixed(4);
+        const near = Math.abs(ii - Math.max(j, 0));
+        out.push({
+          ...base, id: uid("ov"), text: label, start: +(c.start + (on ? 0.05 : 0.02 * near)).toFixed(2), end: c.end, x, y, size, font: design.bodyFont ?? "heebo", weight: on ? 900 : 700,
+          color: on ? (dark(ACC) ? "#FFFFFF" : "#2A2622") : `rgba(255,255,255,${Math.max(0.35, 0.8 - near * 0.15).toFixed(2)})`,
+          background: on ? ACC : null, stroke: false, shadow: on ? undefined : "0 1px 6px rgba(0,0,0,.6)",
+          animIn: "slide-up", animOut: "fade", loop: "none",
+        });
+      }
+      // בכרטיס שאינו ברשימה (הפתיחה): הגוף מתחת לכותרת, אם יש
+      if (j < 0 && body) out.push({ ...base, id: uid("ov"), text: clean(body), start: +(c.start + 0.3).toFixed(2), end: c.end, y: 0.3, size: Math.round(46 * k), font: bodyFont, weight: 700, color: BODY, stroke: false, shadow: SHADOW, animIn: "fade", animOut: "fade" });
+      return;
+    }
+    if (style === "knockout") {
+      // אותיות חלולות: כל שורה של הכותרת היא תיבה לבנה, והאותיות חתוכות ממנה כך שהסרטון נראה דרכן.
+      // הגוף מתחת, בטקסט רגיל קטן
+      const lines = toLines(headline, design.breaks === "many" ? 2 : 3, "");
+      const hs = Math.round((lines.length > 2 ? 84 : 100) * k);
+      const step = (hs * 1.5) / 1920;
+      const bodyLines = body ? toLines(body, 4, "") : [];
+      const total = lines.length * step + (bodyLines.length ? 0.02 + bodyLines.length * ((48 * k * 1.3) / 1920) : 0);
+      let y = Math.min(0.84 - total, Math.max(0.14, 0.5 + dy - total / 2)) + step / 2;
+      lines.forEach((l, li) => {
+        out.push({ ...base, id: uid("ov"), hook: ci === 0 && li === 0, knockout: true, text: l.t, start: +(c.start + 0.08 + li * 0.18).toFixed(2), end: c.end, y: +y.toFixed(4), size: hs, font: headFont === "assistant" ? "heebo" : headFont, weight: 900, color: HEAD === "#FFFFFF" || HEAD === "#FAF6F1" ? HEAD : "#FFFFFF", stroke: false, rotate: 0, animIn: playIn("pop"), animOut: "fade" });
+        y += step;
+      });
+      y += 0.02 - step / 2;
+      bodyLines.forEach((l, li) => {
+        const bh = (48 * k * 1.3) / 1920;
+        out.push({ ...base, id: uid("ov"), text: l.t, start: +(c.start + 0.3 + li * 0.15).toFixed(2), end: c.end, y: +(y + bh / 2).toFixed(4), size: Math.round(48 * k), font: bodyFont, weight: 700, color: BODY, stroke: false, shadow: SHADOW, animIn: "fade", animOut: "fade" });
+        y += bh;
+      });
+      return;
+    }
     if (style === "hook") {
       // כותרת אחת שנשארת כל הסרטון, למעלה: שורה בסריף ושורה שנייה עדינה יותר. בלי קפיצות
       if (ci !== 0) return;
@@ -408,7 +473,7 @@ export function buildReelTimeline(kit: ReelEditKit, style: CaptionStyleId = "pop
   });
   // מעבר בין הקטעים: בלי בחירה, מעבר רך קצר, כדי שהחיתוכים לא ייראו קטועים
   const tr = design.transition ?? "fade";
-  if (tr !== "cut") clips.forEach((c, i) => { if (i > 0) c.transitionIn = { type: tr, duration: tr === "flash" || tr === "whip" ? 0.25 : 0.35 }; });
+  if (tr !== "cut") clips.forEach((c, i) => { if (i > 0) c.transitionIn = { type: tr, duration: transitionSeconds(tr) }; });
   // במעבר חופף הקטע הבא מתחיל מוקדם יותר; הכתוביות זזות איתו כדי להישאר על אותו קטע
   const laid = layoutClips(clips);
   const origStarts = kit.segments.reduce<number[]>((acc, s, i) => [...acc, i ? acc[i - 1] + kit.segments[i - 1].seconds : 0], []);
@@ -431,8 +496,15 @@ export function buildReelTimeline(kit: ReelEditKit, style: CaptionStyleId = "pop
     const { x, y } = shotXY(s);
     layers.push({ id: uid("layer"), assetId: id, start, in: 0, out: +len.toFixed(2), layout: s.split === "bottom" ? "split-bottom" : s.split === "top" ? "split-top" : "pip", x, y, scale: shotWidth(s) / 1080, shape: "rounded", border: true, opacity: 1, volume: 0 });
   });
+  // מחיאת כף: הצליל בדיוק ברגע החיתוך (אם היא מחאה כף בצילום, החיתוך נופל עליה)
+  const audio: AudioClip[] = [];
+  if (tr === "clap") {
+    const a = sfxAsset("clap");
+    assets[a.id] = a;
+    laid.slice(1).forEach((l) => audio.push({ id: uid("aud"), assetId: a.id, start: Math.max(0, +(l.start - 0.02).toFixed(2)), in: 0, out: a.duration, volume: 0.8, fadeIn: 0, fadeOut: 0 }));
+  }
   return {
-    timeline: { fps: 30, aspect: "9:16", clips, captions: [], overlays, audio: [], layers },
+    timeline: { fps: 30, aspect: "9:16", clips, captions: [], overlays, audio, layers },
     assets,
   };
 }
@@ -449,6 +521,8 @@ export const DESIGN_PRESETS: { id: string; label: string; variant: string; desig
   { id: "soft", label: "כתב יד רך", variant: "B", design: { headFont: "playpen", bodyFont: "assistant", emFont: "gveret", main: "#FAF6F1", body: "#F7C9D6", accent: "#B5848E", play: "blur", transition: "blur", motion: "sparkles", emphasis: true } },
   { id: "night", label: "ניאון לילה", variant: "F", design: { headFont: "secular", bodyFont: "heebo", main: "#FFFFFF", body: "#F7C9D6", accent: "#F7C9D6", play: "blur", transition: "flash", motion: "sparkles", emphasis: true } },
   { id: "drama", label: "מדרגות דרמטי", variant: "H", design: { headFont: "karantina", bodyFont: "heebo", main: "#FFFFFF", body: "#F6E7A6", accent: "#F6E7A6", play: "drop", transition: "zoom", motion: "burst" } },
+  { id: "portal", label: "פורטל: אותיות חלולות", variant: "L", design: { headFont: "heebo", bodyFont: "heebo", main: "#FFFFFF", body: "#FFFFFF", accent: "#F7C9D6", play: "zoom", transition: "portal", motion: "off" } },
+  { id: "playlist", label: "פלייליסט שגולל", variant: "M", design: { headFont: "heebo", bodyFont: "heebo", main: "#FFFFFF", accent: "#F7C9D6", transition: "clap", motion: "off" } },
   { id: "hollow", label: "מינימלי חלול", variant: "G", design: { headFont: "heebo", bodyFont: "heebo", main: "#FFFFFF", body: "#FAF6F1", accent: "#F7C9D6", play: "spin", transition: "blur", motion: "circle", emphasis: true } },
 ];
 
@@ -463,7 +537,7 @@ export function surpriseDesign(): { variant: string; design: ReelDesign } {
     design: {
       headFont: pick(heads), bodyFont: pick(bodies), emFont: pick(["gveret", "playpen", "amatic", "frank"]),
       main: pal[0], body: pal[1], accent: pal[1], emphasis: Math.random() > 0.3,
-      play: pick(PLAYS).id, transition: pick(TRANSITIONS.filter((t) => t.id !== "cut")).id, motion: pick([...MOTIONS.map((m) => m.id), "auto" as const]),
+      play: pick(PLAYS).id, transition: pick(TRANSITIONS.filter((t) => t.id !== "cut" && t.id !== "vanish")).id, motion: pick([...MOTIONS.map((m) => m.id), "auto" as const]),
       breaks: pick([undefined, "few", "many"] as const),
     },
   };
