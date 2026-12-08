@@ -75,6 +75,9 @@ dialog::backdrop{background:rgba(10,14,18,.55)}
 
 .toast{position:fixed;bottom:18px;inset-inline:0;margin:0 auto;width:max-content;max-width:92vw;background:var(--sea);color:#eef0ec;padding:12px 16px;border-radius:14px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:30;font-size:15px;transition:opacity .4s,transform .4s}
 .toast[hidden]{display:flex;opacity:0;transform:translateY(20px);pointer-events:none}
+.bar #mark{color:var(--red);font-weight:700}
+.marked{position:relative}
+.marked::before{content:"";position:absolute;inset-inline-start:-14px;top:.2em;width:6px;height:1.5em;background:var(--red);border-radius:0 0 3px 3px;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
 .toast button{border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:10px;min-height:40px;padding:0 12px}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}html{scroll-behavior:auto}}
 @media(max-width:600px){.tn{width:5.6em}.bar .where{font-size:13px}}
@@ -110,12 +113,13 @@ dialog::backdrop{background:rgba(10,14,18,.55)}
   <div class="ribbon" aria-hidden="true"></div>
   <div class="txt">
     <h1>אל תזמיני אותו פנימה</h1>
-    <p>מנדוסינו, קליפורניה. גשר אחד, שני גברים שהיו פעם כמו אחים, ואמת אחת שאף אחד מהם לא מוכן לומר בקול.</p>
+    <p>קיץ אחד בעיירה על חוף הים. גשר אחד. שני גברים שהיו פעם אחים לכל דבר, ואמת אחת שמישהו בעיירה מוכן לעשות הכול כדי שתישאר קבורה.</p>
   </div>
 </header>
 
 <div class="start">
   <button class="go" id="resume" hidden>להמשיך מאיפה שעצרתי</button>
+  <button class="go" id="toMark" hidden>🔖 לסימנייה שלי</button>
   <button id="begin">להתחיל מההתחלה</button>
   <button id="openToc2">תוכן העניינים</button>
 </div>
@@ -124,6 +128,7 @@ dialog::backdrop{background:rgba(10,14,18,.55)}
 <nav class="bar" aria-label="ניווט בספר">
   <button id="openToc" aria-label="תוכן העניינים">☰ פרקים</button>
   <span class="where" id="where">כריכה</span>
+  <button id="mark" aria-label="לסמן את המקום שלי">🔖 סימון</button>
   <button id="smaller" aria-label="אותיות קטנות יותר">א-</button>
   <button id="bigger" aria-label="אותיות גדולות יותר">א+</button>
   <div class="prog"><i id="prog"></i></div>
@@ -135,11 +140,11 @@ dialog::backdrop{background:rgba(10,14,18,.55)}
 </main>
 
 <dialog id="tocd" aria-label="תוכן העניינים">
-  <div class="dh"><h3>תוכן העניינים</h3><button id="closeToc" aria-label="סגירה">×</button></div>
+  <div class="dh"><h3>תוכן העניינים</h3><button id="tocMark" hidden style="width:auto;font-size:15px;padding:0 12px;color:var(--red)">🔖 לסימנייה</button><button id="closeToc" aria-label="סגירה">×</button></div>
   <ul class="toc" id="toc">{{TOC}}</ul>
 </dialog>
 
-<div class="toast" id="toast" hidden role="status"><span id="toastTxt"></span><button id="toastBtn">לתחילת הספר</button></div>
+<div class="toast" id="toast" hidden role="status"><span id="toastTxt"></span><button id="toastMark" hidden>🔖 לסימנייה</button><button id="toastBtn">לתחילת הספר</button></div>
 
 <script>
 {
@@ -211,6 +216,23 @@ if(target()){$('resume').hidden=false;$('resume').onclick=()=>{const t=target();
 /* toast */
 let tt;function toast(txt){$('toastTxt').textContent=txt;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
 $('toastBtn').onclick=()=>{$('toast').hidden=true;jump(chaps[0],true)};
+
+/* bookmark */
+const markEl=()=>{const m=load().m;return m&&document.querySelector('[data-k="'+m+'"]')};
+function showMark(){
+  document.querySelectorAll('.marked').forEach(e=>e.classList.remove('marked'));
+  const m=markEl();const has=!!m;
+  if(m)m.classList.add('marked');
+  ['toMark','toastMark','tocMark'].forEach(id=>$(id).hidden=!has);
+}
+const goMark=()=>{const m=markEl();if(m){try{dlg.close()}catch(e){}jump(m,true)}};
+['toMark','toastMark','tocMark'].forEach(id=>$(id).onclick=goMark);
+$('mark').onclick=()=>{
+  const u=current();if(!u||book.getBoundingClientRect().top>bar.offsetHeight+40){toast('גללי לעמוד שאת קוראת בו ואז לחצי על סימון');return}
+  save({m:u.dataset.k});showMark();
+  toast('סימנת את המקום: '+u.closest('.chap').dataset.title);
+};
+showMark();
 
 /* open: a #chapter link wins, else the saved spot */
 function openAt(){
