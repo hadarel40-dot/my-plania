@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אל תזמיני אותו פנימה</title>
+<meta name="claude:search" content="ספר קריאה אונליין בעברית: רומן רומנטי שמתרחש בחוף קליפורניה. הקוראת גוללת פרק אחרי פרק, והדף זוכר לבד איפה היא עצרה וממשיך משם בביקור הבא. עיצוב של ספר כיס בלילה, עם כריכה של חוף בערפל, תוכן עניינים, סימון פרקים חדשים והגדלת אותיות. דומה לקורא ספרים דיגיטלי או לספר שמתפרסם בהמשכים.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&family=Suez+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet and tender, a paperback read late at night
+   IDEA: a pocket novel published in instalments, with a red ribbon that keeps your page
+   PICTURE: the cover, a fogged coast at night: headland, cypresses, low bridge, lighthouse beam
+   COLOUR and TYPE: fog-white paper, deep Pacific slate cover, the red of Nora's scarf for the ribbon; Frank Ruhl Libre text, Suez One titles
+   LAYOUT: full-width cover band, then one calm reading column; a thin bar with contents, size and progress */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f7f7f4,#12171c);--ink:light-dark(#1f2326,#e3e1db);--soft:light-dark(#5d6468,#9aa3a8);
+  --line:light-dark(#dcdcd6,#2a3238);--sea:#23313b;--sea2:#2f4250;--red:#c4473a;--bar:light-dark(rgba(247,247,244,.94),rgba(18,23,28,.94));
+  --fs:19px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Frank Ruhl Libre",serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;padding:8px max(4vw,12px);background:var(--bar);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .where{flex:1;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{min-width:44px;height:44px;border:1px solid var(--line);background:none;border-radius:10px;padding:0 12px;font-size:15px}
+.prog{position:absolute;inset-inline:0;bottom:-1px;height:2px;background:transparent}
+.prog i{display:block;height:100%;width:0;background:var(--red);margin-inline-start:0}
+
+.cover{position:relative;background:var(--sea);color:#eef0ec;overflow:hidden}
+.cover svg{display:block;width:100%;height:clamp(240px,42vw,420px)}
+.cover .txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 6vw}
+.cover h1{font:400 clamp(34px,6vw,52px)/1.1 "Suez One",serif;margin:0;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.cover p{margin:10px 0 0;max-width:34em;font-size:clamp(15px,2vw,17px);color:#d6dbd8;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.ribbon{position:absolute;top:0;inset-inline-start:7vw;width:26px;height:clamp(90px,14vw,130px);background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.start{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:22px max(5vw,16px) 6px}
+.start button{min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:none;font-size:17px}
+.start .go{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.meta{text-align:center;color:var(--soft);font-size:14px;margin:6px 16px 0}
+
+main{max-width:680px;margin:0 auto;padding:10px max(5vw,18px) 120px}
+.chap{padding-top:56px}
+.chap .num{text-align:center;font-size:14px;color:var(--red);margin-bottom:4px}
+.chap h2{font:400 clamp(28px,5vw,36px)/1.15 "Suez One",serif;text-align:center;margin:0 0 6px;text-wrap:balance}
+.chap .when{text-align:center;font-style:italic;color:var(--soft);font-size:15px;margin-bottom:34px}
+.chap p{font-size:var(--fs);line-height:1.85;margin:0 0 .15em;text-indent:1.3em;text-align:justify}
+.chap p.first{text-indent:0}
+.chap p.first::first-letter{font-family:"Suez One",serif;font-size:2.6em;float:right;line-height:.95;margin-inline-end:8px;color:var(--red)}
+.chap .brk{text-align:center;color:var(--soft);letter-spacing:.5em;margin:26px 0}
+.chap.next{margin-top:60px;padding:28px 24px;border:1px solid var(--line);border-radius:16px}
+.chap.next p{text-indent:0;text-align:start;margin-bottom:12px}
+.chap.next b{color:var(--red)}
+.note{font-style:italic;text-align:center!important}
+.end{text-align:center;color:var(--soft);margin-top:40px;font-size:15px}
+
+dialog{border:0;padding:0;border-radius:18px;width:min(560px,94vw);max-height:84vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,14,18,.55)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h3{margin:0;font:400 22px "Suez One",serif}
+.dh button{width:44px;height:44px;border:0;background:none;font-size:22px}
+.toc{list-style:none;margin:0;padding:6px 8px 14px;overflow:auto;max-height:70vh}
+.toc a{display:flex;align-items:baseline;gap:10px;padding:12px;border-radius:10px;text-decoration:none;min-height:44px}
+.toc a:hover{background:light-dark(#ecece6,#1c242b)}
+.tn{flex:none;width:7.2em;color:var(--soft);font-size:14px}
+.tt{flex:1;font-size:17px}
+.badge{flex:none;font-size:12px;padding:2px 8px;border-radius:99px;font-family:sans-serif}
+.badge.new{background:var(--red);color:#fff}
+.badge.here{border:1px solid var(--red);color:var(--red)}
+
+.toast{position:fixed;bottom:18px;inset-inline:0;margin:0 auto;width:max-content;max-width:92vw;background:var(--sea);color:#eef0ec;padding:12px 16px;border-radius:14px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:30;font-size:15px;transition:opacity .4s,transform .4s}
+.toast[hidden]{display:flex;opacity:0;transform:translateY(20px);pointer-events:none}
+.toast button{border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:10px;min-height:40px;padding:0 12px}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}html{scroll-behavior:auto}}
+@media(max-width:600px){.tn{width:5.6em}.bar .where{font-size:13px}}
+</style>
+</head>
+<body>
+
+<header class="cover" aria-label="כריכה">
+  <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2731"/><stop offset=".7" stop-color="#3a4d5a"/><stop offset="1" stop-color="#55697a"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3d49"/><stop offset="1" stop-color="#141d24"/></linearGradient>
+      <linearGradient id="beam" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient>
+      <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d2d8" stop-opacity="0"/><stop offset=".5" stop-color="#c9d2d8" stop-opacity=".35"/><stop offset="1" stop-color="#c9d2d8" stop-opacity="0"/></linearGradient>
+      <g id="cy"><path d="M0 0c-6 10-18 14-26 26 10-2 14 2 8 10 10-4 16 0 10 8 8-2 10 4 8 10H4c-2-6 0-12 8-10-6-8 0-12 10-8-6-8-2-12 8-10-8-12-20-16-26-26z" fill="#0d1419"/><rect x="-2" y="52" width="5" height="22" fill="#0d1419"/></g>
+    </defs>
+    <rect width="1200" height="420" fill="url(#sky)"/>
+    <circle cx="980" cy="90" r="2" fill="#dfe6ea"/><circle cx="860" cy="60" r="1.5" fill="#dfe6ea"/><circle cx="1080" cy="140" r="1.5" fill="#dfe6ea"/><circle cx="300" cy="70" r="1.5" fill="#dfe6ea"/>
+    <path d="M0 300h1200v120H0z" fill="url(#sea)"/>
+    <path d="M1200 250c-40 0-70 10-110 22s-80 20-120 28H1200z" fill="#16212a"/>
+    <rect x="1118" y="196" width="12" height="46" fill="#e8e6dc"/><path d="M1114 196h20l-10-12z" fill="#b73d33"/>
+    <circle cx="1124" cy="200" r="5" fill="#fff6d8"/>
+    <path d="M1124 200L560 150v100z" fill="url(#beam)"/>
+    <path d="M0 230c60-10 110 0 170 20s120 40 180 50H0z" fill="#0f171d"/>
+    <use href="#cy" x="70" y="160"/><use href="#cy" x="130" y="176" transform="scale(1)"/><use href="#cy" x="200" y="198"/>
+    <path d="M330 300h560" stroke="#0f171d" stroke-width="10"/>
+    <g stroke="#0f171d" stroke-width="7"><path d="M380 300v40M470 300v40M560 300v40M650 300v40M740 300v40M830 300v40"/></g>
+    <path d="M330 293h560" stroke="#1b262e" stroke-width="3"/>
+    <rect y="250" width="1200" height="90" fill="url(#fog)"/>
+    <rect y="320" width="1200" height="70" fill="url(#fog)" opacity=".7"/>
+    <path d="M330 345h560" stroke="#3b4f5d" stroke-width="2" opacity=".6"/>
+  </svg>
+  <div class="ribbon" aria-hidden="true"></div>
+  <div class="txt">
+    <h1>אל תזמיני אותו פנימה</h1>
+    <p>מנדוסינו, קליפורניה. גשר אחד, שני גברים שהיו פעם כמו אחים, ואמת אחת שאף אחד מהם לא מוכן לומר בקול.</p>
+  </div>
+</header>
+
+<div class="start">
+  <button class="go" id="resume" hidden>להמשיך מאיפה שעצרתי</button>
+  <button id="begin">להתחיל מההתחלה</button>
+  <button id="openToc2">תוכן העניינים</button>
+</div>
+<p class="meta">פרולוג ו־{{COUNT}} פרקים · הפרק האחרון: {{LAST}}</p>
+
+<nav class="bar" aria-label="ניווט בספר">
+  <button id="openToc" aria-label="תוכן העניינים">☰ פרקים</button>
+  <span class="where" id="where">כריכה</span>
+  <button id="smaller" aria-label="אותיות קטנות יותר">א-</button>
+  <button id="bigger" aria-label="אותיות גדולות יותר">א+</button>
+  <div class="prog"><i id="prog"></i></div>
+</nav>
+
+<main id="book">
+{{CHAPTERS}}
+<p class="end">כאן נגמר בינתיים. הדף ישמור את המקום שלך, וכשיתווסף פרק חדש הוא יסומן בתוכן העניינים.</p>
+</main>
+
+<dialog id="tocd" aria-label="תוכן העניינים">
+  <div class="dh"><h3>תוכן העניינים</h3><button id="closeToc" aria-label="סגירה">×</button></div>
+  <ul class="toc" id="toc">{{TOC}}</ul>
+</dialog>
+
+<div class="toast" id="toast" hidden role="status"><span id="toastTxt"></span><button id="toastBtn">לתחילת הספר</button></div>
+
+<script>
+{
+const K='dnihi-reader-v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}};
+const save=o=>{try{localStorage.setItem(K,JSON.stringify(Object.assign(load(),o)))}catch(e){}};
+const st=load();
+const chaps=[...document.querySelectorAll('.chap')];
+const ids=chaps.map(c=>c.id);
+const units=[];
+chaps.forEach(c=>{[...c.querySelectorAll('p,.brk,h2')].forEach((el,i)=>{el.dataset.k=c.id+':'+i;units.push(el)})});
+const bar=document.querySelector('.bar');
+const $=id=>document.getElementById(id);
+
+/* font size */
+let fs=+st.fs||19;
+const setFs=v=>{fs=Math.max(15,Math.min(26,v));document.documentElement.style.setProperty('--fs',fs+'px');save({fs})};
+setFs(fs);
+$('smaller').onclick=()=>{const u=current();setFs(fs-1);u&&jump(u,false)};
+$('bigger').onclick=()=>{const u=current();setFs(fs+1);u&&jump(u,false)};
+
+/* new chapters since last visit */
+const known=st.known||null;
+document.querySelectorAll('#toc a').forEach(a=>{
+  if(known&&!known.includes(a.dataset.c)&&a.dataset.c!=='coming')a.querySelector('.new').hidden=false;
+});
+save({known:ids});
+
+/* where am I */
+function current(){
+  const top=bar.getBoundingClientRect().bottom+8;
+  let lo=0,hi=units.length-1,ans=null;
+  while(lo<=hi){const m=(lo+hi)>>1,r=units[m].getBoundingClientRect();if(r.bottom>top){ans=units[m];hi=m-1}else lo=m+1}
+  return ans;
+}
+function jump(el,smooth){
+  const y=el.getBoundingClientRect().top+scrollY-bar.offsetHeight-16;
+  scrollTo({top:Math.max(0,y),behavior:smooth?'smooth':'auto'});
+}
+const book=$('book');
+function tick(){
+  const h=document.documentElement.scrollHeight-innerHeight;
+  $('prog').style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%';
+  if(book.getBoundingClientRect().top>bar.offsetHeight+40){$('where').textContent='כריכה';return}
+  const u=current();if(!u)return;
+  const c=u.closest('.chap');
+  $('where').textContent=c.dataset.title;
+  if(c.id!=='coming'||true)save({k:u.dataset.k,c:c.id,t:Date.now()});
+}
+let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});
+
+/* contents */
+const dlg=$('tocd');
+function openToc(){
+  const s=load();
+  document.querySelectorAll('#toc .here').forEach(b=>b.hidden=b.closest('a').dataset.c!==s.c);
+  try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}
+}
+$('openToc').onclick=openToc;$('openToc2').onclick=openToc;
+$('closeToc').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.querySelectorAll('#toc a').forEach(a=>a.onclick=e=>{e.preventDefault();dlg.close();const el=$(a.dataset.c);el&&jump(el,true);try{history.replaceState(null,'','#'+a.dataset.c)}catch(_){}});
+
+/* start buttons */
+$('begin').onclick=()=>jump(chaps[0],true);
+const target=()=>{const k=load().k;return k&&document.querySelector('[data-k="'+k+'"]')};
+if(target()){$('resume').hidden=false;$('resume').onclick=()=>{const t=target();t&&jump(t,true)}}
+
+/* toast */
+let tt;function toast(txt){$('toastTxt').textContent=txt;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
+$('toastBtn').onclick=()=>{$('toast').hidden=true;jump(chaps[0],true)};
+
+/* open: a #chapter link wins, else the saved spot */
+function openAt(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const byHash=h&&document.getElementById(h);
+  if(byHash&&byHash.classList.contains('chap')){jump(byHash,false);tick();return}
+  const t=target();
+  if(t){jump(t,false);const c=t.closest('.chap');toast('חזרת לאיפה שעצרת: '+c.dataset.title);}
+  tick();
+}
+addEventListener('hashchange',()=>{const el=document.getElementById(location.hash.slice(1));el&&el.classList.contains('chap')&&jump(el,true)});
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(openAt)}else addEventListener('load',openAt);
+}
+</script>
+</body>
+</html>
