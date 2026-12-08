@@ -129,18 +129,25 @@ export interface VideoLayer {
  * portal: הקטע הבא נפתח בעיגול שגדל מנקודה (כמו פורטל בין האצבעות).
  * clap: חיתוך חד על מחיאת כף, עם הבזק ורעידה, למקום חדש.
  * vanish: היעלמות: הקטע הבא (אותו מקום, בלי האדם) מתמזג פנימה עם נצנוץ.
+ * zoom-through: המצלמה "עפה" פנימה לתוך הקטע הנוכחי ויוצאת מתוך הקטע הבא.
  */
-export type TransitionType = "fade" | "slide" | "zoom" | "blur" | "flash" | "punch" | "glitch" | "whip" | "portal" | "clap" | "vanish";
+export type TransitionType = "fade" | "slide" | "zoom" | "blur" | "flash" | "punch" | "glitch" | "whip" | "portal" | "clap" | "vanish" | "zoom-through";
 export interface Transition { type: TransitionType; /** שניות */ duration: number }
 
-export type ClipEffect = "none" | "zoom-in" | "zoom-out" | "pan-left" | "pan-right" | "shake" | "pulse";
+/**
+ * digital-zoom: קפיצות זום חדות (כמו חיתוך לקלוז-אפ באותו שוט). pull-back: מתחיל צמוד ונמשך אחורה.
+ * vertigo: זום ורטיגו (הרקע מתקרב והאדם נשאר; מלא כשהאדם בלי רקע). phone: הקטע בתוך מסגרת טלפון.
+ * frame-break: הקטע בתוך מסגרת מוטה; כשהאדם בלי רקע הוא יוצא מהמסגרת.
+ */
+export type ClipEffect = "none" | "zoom-in" | "zoom-out" | "pan-left" | "pan-right" | "shake" | "pulse" | "digital-zoom" | "pull-back" | "vertigo" | "phone" | "frame-break";
 
 export interface Adjust { brightness: number; contrast: number; saturation: number; warmth: number }
 
 /** אנימציית כניסה של טקסט או אימוג'י */
 export type OverlayAnimIn = "pop" | "bounce" | "slide-up" | "slide-side" | "zoom" | "typewriter" | "fade" | "blur" | "wipe" | "drop" | "spin" | "none";
 /** תנועה חוזרת כל עוד הפריט על המסך */
-export type OverlayLoop = "none" | "pulse" | "wiggle" | "float" | "shake";
+/** orbit: מסתובב באליפסה (סביב הראש), boil: רעידה של אנימציה בעבודת יד (מתחלף כל 4 פריימים) */
+export type OverlayLoop = "none" | "pulse" | "wiggle" | "float" | "shake" | "orbit" | "boil";
 export type OverlayAnimOut = "fade" | "pop" | "slide-down" | "none";
 
 /** טקסט או אימוג'י שמונח מעל הווידאו, עם אנימציה */
@@ -181,6 +188,10 @@ export interface Overlay {
   weight: 400 | 700 | 900;
   /** כתובית חלולה: תיבה בצבע color, והאותיות חתוכות ממנה כך שהסרטון נראה דרכן */
   knockout?: boolean;
+  /** טקסט זכוכית: פאנל שקוף-למחצה עם מסגרת אור */
+  glass?: boolean;
+  /** במסלול orbit: איפה על האליפסה מתחילים (0..1), ומרכז האליפסה הוא x,y */
+  phase?: number;
   /** גופן (מזהה מ-lib/editor/fonts). בלי: הגופן הרגיל */
   font?: string;
   rotate: number;

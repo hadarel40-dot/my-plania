@@ -82,6 +82,17 @@ export function OverlayView({ overlay: o, durationInFrames }: { overlay: Overlay
     case "wiggle": rotate += 9 * Math.sin(t * Math.PI * 4); break;
     case "float": dy += 18 * unit * Math.sin(t * Math.PI * 1.6); break;
     case "shake": dx += 9 * unit * Math.sin(t * Math.PI * 24); break;
+    case "boil": { const b = boil(frame); dx += b.x * 5 * unit; dy += b.y * 5 * unit; rotate += b.r * 1.6; break; }
+    case "orbit": {
+      // מסלול סביב הראש: x,y הם מרכז האליפסה. בחצי הקדמי (למטה) גדול ובהיר, באחורי קטן ועמום
+      const a = 2 * Math.PI * ((o.phase ?? 0) + t * 0.16);
+      dx += Math.cos(a) * width * 0.36;
+      dy += Math.sin(a) * height * 0.045;
+      const depth = (Math.sin(a) + 1) / 2;
+      scale *= 0.62 + 0.45 * depth;
+      opacity *= 0.3 + 0.7 * depth;
+      break;
+    }
   }
 
   // יציאה ב-0.3 השניות האחרונות
@@ -98,6 +109,20 @@ export function OverlayView({ overlay: o, durationInFrames }: { overlay: Overlay
   const fontSize = o.size * unit;
   if (o.kind === "shape") {
     return <ShapeView o={o} frame={frame} fps={fps} width={width} height={height} unit={unit} opacity={opacity} />;
+  }
+  if (o.kind === "text" && o.glass) {
+    // טקסט זכוכית: פאנל שקוף עם הדגשת אור באלכסון ומסגרת דקה בהירה, טקסט לבן רך
+    return (
+      <div style={{ position: "absolute", left: o.x * width, top: o.y * height, transform: `translate(-50%, -50%) translate(${dx}px, ${dy}px) rotate(${rotate}deg) scale(${Math.max(0, scale)})`,
+        opacity, ...(blur ? { filter: `blur(${blur}px)` } : {}), maxWidth: width * 0.9, width: "max-content", direction: "rtl", textAlign: "center", whiteSpace: "pre-wrap", lineHeight: 1.15,
+        fontFamily: fontFamily(o.font), fontSize, fontWeight: o.weight, color: o.color,
+        background: "linear-gradient(135deg, rgba(255,255,255,0.38) 0%, rgba(255,255,255,0.12) 45%, rgba(255,255,255,0.22) 100%)",
+        border: `${Math.max(2, fontSize * 0.03)}px solid rgba(255,255,255,0.65)`, borderRadius: fontSize * 0.38,
+        padding: `${fontSize * 0.28}px ${fontSize * 0.55}px`, boxShadow: `0 ${fontSize * 0.2}px ${fontSize * 0.6}px rgba(0,0,0,0.25)`,
+        textShadow: `0 1px 0 rgba(255,255,255,0.4), 0 ${fontSize * 0.04}px ${fontSize * 0.16}px rgba(0,0,0,0.35)` }}>
+        {text}
+      </div>
+    );
   }
   if (o.knockout && o.kind === "text") {
     return <KnockoutView o={o} text={text} fontSize={fontSize} width={width} height={height} dx={dx} dy={dy} rotate={rotate} scale={scale} opacity={opacity} />;
@@ -154,6 +179,17 @@ function ShapeView({ o, frame, fps, width, height, unit, opacity }: { o: Overlay
   let svg: React.ReactNode = null;
   let h = w * 0.3;
   switch (o.text) {
+    case "bar": {
+      // עמודה בגרף שגדלה מלמטה. aspect: הגובה ביחס לרוחב. הטקסטים (ערך ושם) הם שכבות נפרדות
+      h = w * (o.aspect ?? 1);
+      const grow = interpolate(frame, [0, 0.7 * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      const g = 1 - Math.pow(1 - grow, 3);
+      return (
+        <div style={{ position: "absolute", left: o.x * width - w / 2, top: o.y * height - h / 2, width: w, height: h, opacity }}>
+          <div style={{ position: "absolute", left: 0, bottom: 0, width: w, height: Math.max(1, h * g), backgroundColor: o.color, borderRadius: `${w * 0.12}px ${w * 0.12}px 0 0`, boxShadow: "0 6px 18px rgba(0,0,0,.35)" }} />
+        </div>
+      );
+    }
     case "underline":
       h = w * 0.16;
       svg = <path d="M4 60 C 120 30, 260 26, 396 44 M 60 76 C 170 58, 290 58, 360 68" {...common} />;
@@ -191,10 +227,12 @@ function ShapeView({ o, frame, fps, width, height, unit, opacity }: { o: Overlay
       break;
     }
   }
+  // ציור חי: הקו "רועד" כל 4 פריימים, כמו אנימציה מצוירת ביד
+  const jit = o.loop === "boil" ? boil(frame) : { x: 0, y: 0, r: 0 };
   const vbH = o.text === "underline" ? 80 : o.text === "circle" ? 200 : o.text === "arrow" ? 240 : 240;
   return (
     <svg viewBox={`-10 -10 420 ${vbH + 20}`} preserveAspectRatio="none"
-      style={{ position: "absolute", left: o.x * width - w / 2, top: o.y * height - h / 2, width: w, height: h, opacity, overflow: "visible", transform: `rotate(${o.rotate}deg)`, filter: "drop-shadow(0 3px 6px rgba(0,0,0,.35))" }}>
+      style={{ position: "absolute", left: o.x * width - w / 2 + jit.x * w * 0.012, top: o.y * height - h / 2 + jit.y * w * 0.012, width: w, height: h, opacity, overflow: "visible", transform: `rotate(${o.rotate + jit.r * 2}deg) scale(${1 + jit.x * 0.015})`, filter: "drop-shadow(0 3px 6px rgba(0,0,0,.35))" }}>
       {svg}
     </svg>
   );
@@ -232,4 +270,11 @@ function KnockoutView({ o, text, fontSize, width, height, dx, dy, rotate, scale,
       <rect x={0} y={0} width={w} height={h} rx={fontSize * 0.16} fill={o.color} mask={`url(#${id})`} />
     </svg>
   );
+}
+
+/** רעידה של ציור ביד: ערך חדש כל 4 פריימים (בערך 8 בשנייה), קבוע בין לבין. בין -1 ל-1 */
+function boil(frame: number) {
+  const step = Math.floor(frame / 4);
+  const h = (n: number) => { const v = Math.sin(step * 12.9898 + n * 78.233) * 43758.5453; return (v - Math.floor(v)) * 2 - 1; };
+  return { x: h(1), y: h(2), r: h(3) };
 }

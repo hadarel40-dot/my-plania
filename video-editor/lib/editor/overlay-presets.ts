@@ -49,7 +49,7 @@ export const ANIM_IN_LABELS: Record<Overlay["animIn"], string> = {
   zoom: "זום", typewriter: "הקלדה", fade: "דהייה", blur: "פוקוס", wipe: "חשיפה", drop: "נפילה", spin: "סיבוב", none: "בלי",
 };
 export const LOOP_LABELS: Record<Overlay["loop"], string> = {
-  none: "בלי", pulse: "פעימה", wiggle: "נדנוד", float: "ריחוף", shake: "רעידה",
+  none: "בלי", pulse: "פעימה", wiggle: "נדנוד", float: "ריחוף", shake: "רעידה", orbit: "מסלול סביב", boil: "ציור חי",
 };
 export const ANIM_OUT_LABELS: Record<Overlay["animOut"], string> = {
   fade: "דהייה", pop: "התכווצות", "slide-down": "למטה", none: "בלי",

@@ -20,6 +20,7 @@ export const TRANSITIONS: { id: TransitionType | "none"; label: string }[] = [
   { id: "portal", label: "פורטל" },
   { id: "clap", label: "מחיאת כף" },
   { id: "vanish", label: "היעלמות" },
+  { id: "zoom-through", label: "זום דרך" },
 ];
 
 const EFFECTS: { id: ClipEffect; label: string }[] = [
@@ -30,6 +31,11 @@ const EFFECTS: { id: ClipEffect; label: string }[] = [
   { id: "pan-right", label: "תנועה ימינה" },
   { id: "shake", label: "רעידה" },
   { id: "pulse", label: "פעימה" },
+  { id: "digital-zoom", label: "זום דיגיטלי" },
+  { id: "pull-back", label: "נמשך אחורה" },
+  { id: "vertigo", label: "ורטיגו" },
+  { id: "phone", label: "בתוך טלפון" },
+  { id: "frame-break", label: "יוצא מהמסגרת" },
 ];
 
 const ADJUSTS: { key: keyof Adjust; label: string }[] = [
@@ -113,7 +119,7 @@ export function ClipControls({ clip, isFirst }: { clip: Clip; isFirst: boolean }
   );
 }
 
-const defaultDuration = (t: TransitionType | "none") => (t === "flash" || t === "punch" || t === "glitch" || t === "clap" ? 0.3 : t === "whip" ? 0.25 : t === "portal" ? 0.6 : t === "vanish" ? 0.7 : 0.4);
+const defaultDuration = (t: TransitionType | "none") => (t === "flash" || t === "punch" || t === "glitch" || t === "clap" ? 0.3 : t === "whip" ? 0.25 : t === "portal" ? 0.6 : t === "vanish" ? 0.7 : t === "zoom-through" ? 0.5 : 0.4);
 
 function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (

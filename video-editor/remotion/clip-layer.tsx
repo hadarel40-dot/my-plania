@@ -10,6 +10,8 @@ export interface ClipLayerProps {
   duration: number;
   /** המעבר בתחילת הקליפ. במעברים חופפים הקליפ נכנס מעל הקודם, שעדיין מתנגן מתחתיו */
   intro: { type: TransitionType; frames: number } | null;
+  /** המעבר בסוף הקליפ, כשהקליפ הבא נכנס בזום דרך */
+  outro?: { type: TransitionType; frames: number } | null;
   Video: React.ComponentType<Record<string, unknown>>;
   mode: "html5" | "media";
   fps: number;
@@ -24,7 +26,7 @@ export interface ClipLayerProps {
  * קליפ אחד בקומפוזיציה, עם כל מה שמשפיע עליו: מהירות, תנועת מצלמה, התאמות צבע,
  * רקע מטושטש, ומעברים. הכל מחושב מהפריים, ולכן זהה בנגן ובייצוא.
  */
-export function ClipLayer({ clip, asset, look, duration, intro, Video, mode, fps, backdrop, voice, Audio }: ClipLayerProps) {
+export function ClipLayer({ clip, asset, look, duration, intro, outro, Video, mode, fps, backdrop, voice, Audio }: ClipLayerProps) {
   const frame = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const speed = clip.speed ?? 1;
@@ -40,12 +42,15 @@ export function ClipLayer({ clip, asset, look, duration, intro, Video, mode, fps
   const motion = effectTransform(clip.effect ?? "none", frame, duration, fps);
   const filter = [look.filter !== "none" ? look.filter : "", adjustFilter(clip.adjust), inStyle.filter ?? ""].filter(Boolean).join(" ") || undefined;
   const alpha = !!asset.alphaPacked;
+  const effect = clip.effect ?? "none";
+  // מסגרת (טלפון / מסגרת מוטה): הקטע קטן במרכז, ומאחוריו אותו קטע מטושטש
+  const framed = effect === "phone" || effect === "frame-break" ? frameBox(effect, frame, fps, W, H) : null;
   const useVoice = !!(voice && Audio && !clip.freeze);
   // אדם בלי רקע: הוא ממוקם ומוגדל בתוך המסך, ומאחוריו הרקע שנבחר
   const cut = clip.cutout ?? { x: 0.5, y: 0.5, scale: 1 };
   const pw = W * cut.scale, ph = H * cut.scale;
   const box = alpha ? coverBoxFor(asset, pw, ph, clip.focusX ?? 0.5, clip.focusY ?? 0.5, "cover") : coverBox(asset, clip, W, H);
-  const blurFill = !alpha && clip.fill === "blur" && !!asset.width && Math.abs(asset.width / asset.height - W / H) > 0.05;
+  const blurFill = !alpha && (!!framed || (clip.fill === "blur" && !!asset.width && Math.abs(asset.width / asset.height - W / H) > 0.05));
   const common = {
     src: asset.url,
     trimBefore: Math.round(clip.in * fps),
@@ -54,10 +59,21 @@ export function ClipLayer({ clip, asset, look, duration, intro, Video, mode, fps
   };
 
   return (
-    <AbsoluteFill style={{ overflow: "hidden", ...outerStyle(intro, frame, W, H) }}>
-      {alpha && backdrop && (
-        <Video src={backdrop.url} volume={0} muted loop style={coverBoxFor(backdrop, W, H, 0.5, 0.5, "cover")}
-          {...(mode === "html5" ? { pauseWhenBuffering: true } : { objectFit: "fill" as const })} />
+    <AbsoluteFill style={{ overflow: "hidden", ...outerStyle(intro, frame, W, H), ...outroStyle(outro, frame, duration) }}>
+      {alpha && backdrop && !framed && (
+        // ורטיגו: הרקע מתקרב לאט והאדם נשאר באותו גודל
+        <AbsoluteFill style={{ transform: effect === "vertigo" ? `scale(${(1 + 0.45 * ease3(frame / Math.max(1, duration))).toFixed(4)})` : undefined }}>
+          <Video src={backdrop.url} volume={0} muted loop style={coverBoxFor(backdrop, W, H, 0.5, 0.5, "cover")}
+            {...(mode === "html5" ? { pauseWhenBuffering: true } : { objectFit: "fill" as const })} />
+        </AbsoluteFill>
+      )}
+      {alpha && framed && (
+        // יוצא מהמסגרת: הרקע בתוך מסגרת מוטה, והאדם (בלי רקע) מצויר מעליה, אז הוא "בורח" ממנה
+        <div style={{ position: "absolute", left: framed.x, top: framed.y, width: framed.w, height: framed.h, transform: `rotate(${framed.rot}deg)`, overflow: "hidden",
+          borderRadius: framed.radius, border: `${framed.border}px solid ${framed.color}`, boxSizing: "border-box", boxShadow: `0 ${W / 60}px ${W / 18}px rgba(0,0,0,.45)`, backgroundColor: "#ccc" }}>
+          {backdrop && <Video src={backdrop.url} volume={0} muted loop style={coverBoxFor(backdrop, framed.w, framed.h, 0.5, 0.5, "cover")}
+            {...(mode === "html5" ? { pauseWhenBuffering: true } : { objectFit: "fill" as const })} />}
+        </div>
       )}
       {blurFill && (
         // הרקע המטושטש מצויר ברבע גודל ואז מוגדל: נראה אותו דבר, אבל חישוב הטשטוש
@@ -67,7 +83,22 @@ export function ClipLayer({ clip, asset, look, duration, intro, Video, mode, fps
         </div>
       )}
       <AbsoluteFill style={{ transform: `${motion} scale(${look.zoom}) scaleX(${look.flip ? -1 : 1}) ${inStyle.transform ?? ""}`, opacity: inStyle.opacity }}>
-        {alpha ? (
+        {framed && !alpha ? (
+          <div style={{ position: "absolute", left: framed.x, top: framed.y, width: framed.w, height: framed.h, transform: `rotate(${framed.rot}deg)`,
+            borderRadius: framed.radius, overflow: "hidden", border: `${framed.border}px solid ${framed.color}`, boxSizing: "border-box",
+            boxShadow: `0 ${W / 50}px ${W / 14}px rgba(0,0,0,.5)`, backgroundColor: "#111" }}>
+            {clip.freeze ? (
+              <Freeze frame={0}><Video {...common} volume={0} muted style={{ ...coverBoxFor(asset, framed.w - framed.border * 2, framed.h - framed.border * 2, clip.focusX ?? 0.5, clip.focusY ?? 0.5, "cover"), filter }} /></Freeze>
+            ) : (
+              <Video {...common} volume={useVoice ? 0 : clip.volume ?? 1} muted={useVoice}
+                style={{ ...coverBoxFor(asset, framed.w - framed.border * 2, framed.h - framed.border * 2, clip.focusX ?? 0.5, clip.focusY ?? 0.5, "cover"), filter }} />
+            )}
+            {effect === "phone" && (
+              // הנוטש של הטלפון
+              <div style={{ position: "absolute", left: (framed.w - framed.border * 2) / 2 - framed.w * 0.13, top: framed.w * 0.025, width: framed.w * 0.26, height: framed.w * 0.06, borderRadius: framed.w * 0.04, backgroundColor: "#151515" }} />
+            )}
+          </div>
+        ) : alpha ? (
           <div style={{ position: "absolute", left: cut.x * W - pw / 2, top: cut.y * H - ph / 2, width: pw, height: ph, filter }}>
             {clip.freeze ? (
               <Freeze frame={0}><AlphaVideo Video={Video} mode={mode} common={{ ...common, volume: 0, muted: true }} style={box} /></Freeze>
@@ -109,6 +140,11 @@ function outerStyle(intro: ClipLayerProps["intro"], frame: number, W: number, H:
       return { clipPath: `circle(${Math.round(far * grow + 2)}px at ${Math.round(x * W)}px ${Math.round(y * H)}px)` };
     }
     // היעלמות: המקום הריק מתמזג פנימה מעל האדם, מהר באמצע וחלק בקצוות
+    // זום דרך: הקטע החדש מתחיל מוגדל ומטושטש (כאילו עפנו לתוכו) ומתייצב
+    case "zoom-through": {
+      const e = 1 - Math.pow(1 - p, 3);
+      return { opacity: Math.min(1, p / 0.35), transform: `scale(${(2.4 - 1.4 * e).toFixed(4)})`, filter: `blur(${((1 - e) * 18).toFixed(1)}px)` };
+    }
     case "vanish": {
       const s = p * p * (3 - 2 * p);
       return { opacity: s, filter: `brightness(${(1 + 0.35 * Math.sin(Math.PI * p)).toFixed(3)}) contrast(${(1 - 0.08 * Math.sin(Math.PI * p)).toFixed(3)})` };
@@ -154,6 +190,18 @@ function effectTransform(effect: ClipEffect, frame: number, duration: number, fp
       const t = frame / fps;
       return `scale(1.06) translate(${Math.sin(t * 31) * 0.9 + Math.sin(t * 17) * 0.6}%, ${Math.cos(t * 27) * 0.8}%)`;
     }
+    // זום דיגיטלי: שתי קפיצות חדות פנימה (בשליש ובשני שליש), כמו חיתוך לקלוז-אפ
+    case "digital-zoom": {
+      const snap = (at: number) => Math.min(1, Math.max(0, (frame - duration * at) / 3));
+      return `scale(${(1 + 0.2 * snap(0.33) + 0.22 * snap(0.66)).toFixed(4)})`;
+    }
+    // נמשך אחורה: מתחיל צמוד (פרט קטן) ונפתח לתמונה המלאה בשנייה הראשונה
+    case "pull-back": {
+      const e = ease3(Math.min(1, frame / (1.2 * fps)));
+      return `scale(${(2.3 - 1.3 * e).toFixed(4)}) rotate(${(-(1 - e) * 4).toFixed(2)}deg)`;
+    }
+    // ורטיגו בלי הפרדת רקע: התקרבות עם מתיחה לרוחב, שנותנת תחושת עומק משתנה
+    case "vertigo": return `scale(${(1 + 0.12 * ease3(p)).toFixed(4)}) scaleX(${(1 + 0.1 * ease3(p)).toFixed(4)})`;
     case "pulse": {
       // דופק כל חצי שנייה (בערך הקצב של רוב השירים)
       const beat = (frame / fps) % 0.5;
@@ -327,4 +375,28 @@ function TransitionDecor({ type, p, frame, W, H }: { type: TransitionType; p: nu
     );
   }
   return null;
+}
+
+const ease3 = (p: number) => { const q = Math.min(1, Math.max(0, p)); return 1 - Math.pow(1 - q, 3); };
+
+/** סוף הקליפ כשהבא נכנס בזום דרך: התמונה "נבלעת" פנימה (מוגדלת ומטושטשת) */
+function outroStyle(outro: ClipLayerProps["outro"], frame: number, duration: number): React.CSSProperties {
+  if (!outro || frame < duration - outro.frames) return {};
+  const q = (frame - (duration - outro.frames)) / outro.frames;
+  return { transform: `scale(${(1 + 2.2 * q * q).toFixed(4)})`, filter: `blur(${(q * 16).toFixed(1)}px)` };
+}
+
+/**
+ * מסגרת סביב הקטע. phone: טלפון במרכז עם פינות עגולות, מסגרת שחורה ונוטש.
+ * frame-break: תמונה ממוסגרת (מסגרת לבנה) מוטה קלות, שנכנסת בקפיצה קטנה.
+ */
+function frameBox(effect: ClipEffect, frame: number, fps: number, W: number, H: number) {
+  const enter = ease3(frame / (0.35 * fps));
+  if (effect === "phone") {
+    const w = W * 0.58, h = w * 2.05, border = W * 0.018;
+    const lift = (1 - enter) * H * 0.08;
+    return { x: (W - w) / 2, y: (H - h) / 2 + H * 0.05 + lift, w, h, border, radius: w * 0.12, rot: 0, color: "#151515" };
+  }
+  const w = W * 0.74, h = H * 0.6, border = W * 0.028;
+  return { x: (W - w) / 2, y: H * 0.3, w, h, border, radius: W * 0.008, rot: -3 * enter, color: "#FAF6F1" };
 }

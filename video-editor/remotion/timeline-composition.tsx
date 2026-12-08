@@ -69,9 +69,14 @@ export function TimelineComposition({ timeline, assets, override }: CompositionP
         const intro = own
           ? { type: own.type, frames: Math.max(1, Math.round((overlap || Math.min(own.duration, (end - start) / 2)) * fps)) }
           : null;
+        // זום דרך: גם הקליפ הקודם משתתף, הוא "נבלע" פנימה בזמן שהבא נכנס
+        const nextT = all[i + 1]?.clip.transitionIn;
+        const outro = nextT?.type === "zoom-through"
+          ? { type: nextT.type, frames: Math.max(1, Math.round(transitionOverlap(all[i + 1].clip, end - start) * fps)) }
+          : null;
         return (
           <Sequence key={clip.id} from={from} durationInFrames={duration} premountFor={Math.round(fps * 1.5)}>
-            <ClipLayer clip={clip} asset={asset} look={look} duration={duration} fps={fps} mode={mediaMode} Video={VideoTag} intro={intro}
+            <ClipLayer clip={clip} asset={asset} look={look} duration={duration} fps={fps} mode={mediaMode} Video={VideoTag} intro={intro} outro={outro}
               backdrop={clip.backdrop ? assets[clip.backdrop] ?? null : null}
               voice={timeline.voice === "clean" && assets[clip.sourceAssetId]?.cleanAudio ? assets[assets[clip.sourceAssetId].cleanAudio!] ?? null : null}
               Audio={AudioTag} />

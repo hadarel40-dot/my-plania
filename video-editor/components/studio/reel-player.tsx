@@ -18,7 +18,7 @@ import { timelineDuration } from "@/lib/editor/timeline-utils";
 import type { MediaAsset } from "@/lib/editor/types";
 import { CONTENT_TYPES, labelOf, type Draft } from "@/lib/studio/config";
 import { db } from "@/lib/studio/client";
-import { DESIGN_PRESETS, MOTIONS, PLAYS, REEL_COLORS, REEL_FONTS, REEL_STYLES, TRANSITIONS, buildReelTimeline, styleForVariant, surpriseDesign, type CaptionStyleId, type MotionId, type ReelDesign, type Shot } from "@/lib/studio/reel-timeline";
+import { CAMERAS, DESIGN_PRESETS, MOTIONS, PLAYS, REEL_COLORS, REEL_FONTS, REEL_STYLES, TRANSITIONS, buildReelTimeline, styleForVariant, surpriseDesign, type CaptionStyleId, type MotionId, type ReelDesign, type Shot } from "@/lib/studio/reel-timeline";
 import { Mic, Sparkles } from "lucide-react";
 import { ensureExtraFonts } from "@/lib/editor/fonts";
 import { canShareFiles, shareToInstagram } from "@/lib/studio/share";
@@ -365,12 +365,22 @@ function ReelPlayerInner({ draft, onChange }: { draft: Draft; onChange: (d: Draf
                   <Row label="סוג המעבר">
                     {TRANSITIONS.map((t) => <Chip key={t.id} on={(design.transition ?? "fade") === t.id} onClick={() => setD({ transition: t.id })}>{t.label}</Chip>)}
                   </Row>
+                  <Row label="תנועת מצלמה בכל קטע" scroll>
+                    <Chip on={!design.camera} onClick={() => setD({ camera: undefined })}>בלי</Chip>
+                    <Chip on={design.camera === "auto"} onClick={() => setD({ camera: "auto" })}>מתחלף</Chip>
+                    {CAMERAS.map((c) => <Chip key={c.id} on={design.camera === c.id} onClick={() => setD({ camera: c.id })}>{c.label}</Chip>)}
+                  </Row>
+                  <p className="text-[11px] text-[#9A8C85]">ורטיגו ו"יוצא מהמסגרת" מלאים רק בקטע שהורד לו הרקע (בעורך, בלשונית הטריקים). בלי זה הם עובדים בגרסה פשוטה יותר.</p>
                 </Group>
                 <Group title="גרפיקה מונפשת">
                   <Row label="נכתבת על המסך ליד המילה החשובה" scroll>
                     <Chip on={!design.motion || design.motion === "off"} onClick={() => setD({ motion: "off" })}>בלי</Chip>
                     <Chip on={design.motion === "auto"} onClick={() => setD({ motion: "auto" })}>אוטומטי</Chip>
                     {MOTIONS.map((m) => <Chip key={m.id} on={design.motion === m.id} onClick={() => setD({ motion: m.id })}>{m.label}</Chip>)}
+                  </Row>
+                  <Row label="ציור חי (הקווים רועדים כמו אנימציה ביד)">
+                    <Chip on={!design.boil} onClick={() => setD({ boil: undefined })}>כבוי</Chip>
+                    <Chip on={!!design.boil} onClick={() => setD({ boil: true })}>דולק</Chip>
                   </Row>
                   <p className="text-[11px] text-[#9A8C85]">"אוטומטי" בוחר לכל כרטיס: חץ לשאלה, עיגול למספר, ומתחלף בין השאר כדי שלא יחזור על עצמו. אפשר לבחור אחרת לכל כרטיס ב"כל כרטיס בנפרד".</p>
                 </Group>
