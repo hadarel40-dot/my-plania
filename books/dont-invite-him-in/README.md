@@ -8,3 +8,4 @@
   publish_files after each new chapter, so the reader keeps one link and her saved place.
 - The reader stores the reading spot in localStorage under `dnihi-reader-v1`; keep that key and
   the `ch-N` chapter ids stable.
+- The artifact is shared publicly: republish with shared_live "public" and artifact_title "אל תזמיני אותו פנימה".
