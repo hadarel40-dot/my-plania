@@ -116,3 +116,64 @@ Save this for your next late-night read 🌼
 
 #historicalromance #booktok #1960s
 ```
+
+---
+
+# סדרה 2: סצנות בסגנון הכריכות + ציטוטים חזקים
+
+הרקעים נוצרו ב־Canva בסגנון הציור של הכריכות. בכל ריל יש ציטוטים מהספר על סצנות, ואחריהם הכריכה ו־"Coming soon to Emberbookd".
+
+## ריל 5: Don't Invite Him In, "Everyone you love" (15.2 שניות)
+"Everyone who gets close to you dies." (גשר בערפל) → "Everyone you love." (מרפסת) → "She won't be next." (דיינר) → כריכה → Coming soon
+
+```
+"Everyone who gets close to you dies. Everyone you love."
+
+Six years ago he drove onto a bridge in the fog. Now he's back, and she's the one person in town who won't stay away.
+
+Don't Invite Him In. Coming soon to Emberbookd. Chapter one free.
+Follow so you don't miss it 🕯️
+
+#thrillerbooks #darkromance #booktok
+```
+
+## ריל 6: Don't Invite Him In, "Too much" (16.2 שניות)
+"He said it happened because I'm too much." → "A man who tells a woman she's too much means he's too little." → "And he knows it. And he's afraid she'll find out." → כריכה → Coming soon
+
+```
+If someone ever told you you're "too much," this one's for you.
+
+Don't Invite Him In. A small town, a long fog, and a man who sees her exactly right.
+Coming soon to Emberbookd. Chapter one free.
+
+Save this for the next time someone says it 🖤
+
+#booktok #romancebooks #bookstagram
+```
+
+## ריל 7: Flowers in the Barrel, "A song about you" (15.8 שניות)
+"I'll never be able to sing it." → "Not on television. Not anywhere." → "It's a song against the war." → "It's a song about you." → כריכה → Coming soon
+
+```
+He wrote her a song she could never sing. Not on television. Not anywhere.
+
+Flowers in the Barrel. Hollywood, the 1960s. A TV star with a morals clause, and the boy she was never allowed to love.
+Coming soon to Emberbookd. Chapter one free.
+
+Follow so you don't miss it 🌼
+
+#historicalromance #booktok #1960s
+```
+
+## ריל 8: Flowers in the Barrel, "Who" (15.8 שניות)
+"I can't do it anymore, Eli." → "Who," he said quietly. → "Nobody." → "Vivi. Who." → "Me." → כריכה → Coming soon
+
+```
+She lied to save him. He knew halfway through the sentence.
+
+Flowers in the Barrel. Coming soon to Emberbookd. Chapter one free.
+
+Comment 🌼 if you'd forgive her
+
+#historicalromance #romancebooks #bookstagram
+```
