@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>השורה האחרונה</title>
+<meta name="claude:search" content="ספר קריאה אונליין בעברית: רומן היסטורי רומנטי בצרפת של מלחמת העולם הראשונה. הדף זוכר איפה הקוראת עצרה, עם סימנייה, תוכן עניינים, סימון פרקים חדשים והגדלת אותיות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&family=Suez+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, hypnotic, a paperback from 1967 read by a record player
+   IDEA: a novel published in instalments, with a flower-orange ribbon that keeps your page
+   PICTURE: the cover, sunset over the Hollywood hills: striped sky, palms, a single flower
+   COLOUR and TYPE: cream paper, dusk-violet cover, sunset orange ribbon; Frank Ruhl Libre text, Suez One titles
+   LAYOUT: full-width cover band, then one calm reading column; a thin bar with contents, size and progress */
+:root{color-scheme:light dark;
+  --bg:light-dark(#faf5ea,#1a1420);--ink:light-dark(#1f2326,#e3e1db);--soft:light-dark(#5d6468,#9aa3a8);
+  --line:light-dark(#e3d9c6,#342a3a);--sea:#2b1d33;--sea2:#4a2c45;--red:#d9622b;--bar:light-dark(rgba(250,245,234,.94),rgba(26,20,32,.94));
+  --fs:19px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Frank Ruhl Libre",serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;padding:8px max(4vw,12px);background:var(--bar);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .where{flex:1;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{min-width:44px;height:44px;border:1px solid var(--line);background:none;border-radius:10px;padding:0 12px;font-size:15px}
+.prog{position:absolute;inset-inline:0;bottom:-1px;height:2px;background:transparent}
+.prog i{display:block;height:100%;width:0;background:var(--red);margin-inline-start:0}
+
+.cover{position:relative;background:var(--sea);color:#eef0ec;overflow:hidden}
+.cover svg{display:block;width:100%;height:clamp(240px,42vw,420px)}
+.cover .txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 6vw}
+.cover h1{font:400 clamp(34px,6vw,52px)/1.1 "Suez One",serif;margin:0;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.cover p{margin:10px 0 0;max-width:34em;font-size:clamp(15px,2vw,17px);color:#d6dbd8;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.ribbon{position:absolute;top:0;inset-inline-start:7vw;width:26px;height:clamp(90px,14vw,130px);background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.start{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:22px max(5vw,16px) 6px}
+.start button{min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:none;font-size:17px}
+.start .go{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.meta{text-align:center;color:var(--soft);font-size:14px;margin:6px 16px 0}
+
+main{max-width:680px;margin:0 auto;padding:10px max(5vw,18px) 120px}
+.chap{padding-top:56px}
+.chap .num{text-align:center;font-size:14px;color:var(--red);margin-bottom:4px}
+.chap h2{font:400 clamp(28px,5vw,36px)/1.15 "Suez One",serif;text-align:center;margin:0 0 6px;text-wrap:balance}
+.chap .when{text-align:center;font-style:italic;color:var(--soft);font-size:15px;margin-bottom:34px}
+.chap p{font-size:var(--fs);line-height:1.85;margin:0 0 .15em;text-indent:1.3em;text-align:justify}
+.chap p.first{text-indent:0}
+.chap p.first::first-letter{font-family:"Suez One",serif;font-size:2.6em;float:right;line-height:.95;margin-inline-end:8px;color:var(--red)}
+.chap .brk{text-align:center;color:var(--soft);letter-spacing:.5em;margin:26px 0}
+.fin{text-align:center;font-family:"Suez One",serif;font-size:1.3em;letter-spacing:.3em;margin:2.5em 0 1em}
+.chap.next{margin-top:60px;padding:28px 24px;border:1px solid var(--line);border-radius:16px}
+.chap.next p{text-indent:0;text-align:start;margin-bottom:12px}
+.chap.next b{color:var(--red)}
+.note{font-style:italic;text-align:center!important}
+.end{text-align:center;color:var(--soft);margin-top:40px;font-size:15px}
+
+dialog{border:0;padding:0;border-radius:18px;width:min(560px,94vw);max-height:84vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,14,18,.55)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h3{margin:0;font:400 22px "Suez One",serif}
+.dh button{width:44px;height:44px;border:0;background:none;font-size:22px}
+.toc{list-style:none;margin:0;padding:6px 8px 14px;overflow:auto;max-height:70vh}
+.toc a{display:flex;align-items:baseline;gap:10px;padding:12px;border-radius:10px;text-decoration:none;min-height:44px}
+.toc a:hover{background:light-dark(#ecece6,#1c242b)}
+.tn{flex:none;width:7.2em;color:var(--soft);font-size:14px}
+.tt{flex:1;font-size:17px}
+.badge{flex:none;font-size:12px;padding:2px 8px;border-radius:99px;font-family:sans-serif}
+.badge.new{background:var(--red);color:#fff}
+.badge.here{border:1px solid var(--red);color:var(--red)}
+
+.toast{position:fixed;bottom:18px;inset-inline:0;margin:0 auto;width:max-content;max-width:92vw;background:var(--sea);color:#eef0ec;padding:12px 16px;border-radius:14px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:30;font-size:15px;transition:opacity .4s,transform .4s}
+.toast[hidden]{display:flex;opacity:0;transform:translateY(20px);pointer-events:none}
+.bar #mark{color:var(--red);font-weight:700}
+.marked{position:relative}
+.marked::before{content:"";position:absolute;inset-inline-start:-14px;top:.2em;width:6px;height:1.5em;background:var(--red);border-radius:0 0 3px 3px;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.toast button{border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:10px;min-height:40px;padding:0 12px}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}html{scroll-behavior:auto}}
+@media(max-width:600px){.tn{width:5.6em}.bar .where{font-size:13px}}
+</style>
+</head>
+<body>
+
+<header class="cover" aria-label="כריכה">
+  <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1d33"/><stop offset=".45" stop-color="#7a2f4a"/><stop offset=".7" stop-color="#d9622b"/><stop offset=".86" stop-color="#f2b049"/></linearGradient></defs>
+    <rect width="1200" height="420" fill="url(#sky)"/>
+    <circle cx="600" cy="318" r="92" fill="#f6c25a" opacity=".95"/>
+    <g fill="#2b1d33" opacity=".35"><rect y="262" width="1200" height="6"/><rect y="284" width="1200" height="8"/><rect y="306" width="1200" height="10"/></g>
+    <path d="M0 330c120-40 220-60 330-40s170 40 260 20 200-70 320-60 190 50 290 40v130H0z" fill="#3a2135"/>
+    <path d="M0 360c160-30 300-20 450 0s300 20 450 0 200-20 300-10v70H0z" fill="#21141f"/>
+    <g fill="#140c14">
+      <rect x="180" y="150" width="7" height="230"/><path d="M183 152c-30-10-60 0-80 20 25-8 55-10 80-15zM183 152c30-12 62-6 84 12-26-6-56-6-84-7zM183 150c-10-26-30-42-50-48 18 14 34 30 50 48zM183 150c8-26 26-44 48-52-16 16-34 34-48 52z"/>
+      <rect x="1010" y="170" width="7" height="210"/><path d="M1013 172c-30-10-60 0-80 20 25-8 55-10 80-15zM1013 172c30-12 62-6 84 12-26-6-56-6-84-7zM1013 170c-10-26-30-42-50-48 18 14 34 30 50 48zM1013 170c8-26 26-44 48-52-16 16-34 34-48 52z"/>
+      <rect x="1080" y="210" width="6" height="170"/><path d="M1083 212c-24-8-48 0-64 16 20-6 44-8 64-12zM1083 212c24-10 50-5 67 10-21-5-45-5-67-6zM1083 210c-8-21-24-34-40-38 14 11 27 24 40 38z"/>
+    </g>
+  </svg>
+  <div class="ribbon" aria-hidden="true"></div>
+  <div class="txt">
+    <h1>השורה האחרונה</h1>
+    <p>צרפת, 1918. נגן קורנט מהארלם שנשלח להילחם בצבא של מישהו אחר, ואחות צרפתייה שלא סומכת על אף מדים. אהבה שנולדה במקום היחיד שבו הוא נחשב קודם כול לבן אדם.</p>
+  </div>
+</header>
+
+<div class="start">
+  <button class="go" id="resume" hidden>להמשיך מאיפה שעצרתי</button>
+  <button class="go" id="toMark" hidden>🔖 לסימנייה שלי</button>
+  <button id="begin">להתחיל מההתחלה</button>
+  <button id="openToc2">תוכן העניינים</button>
+</div>
+<p class="meta">עד עכשיו · פרק ראשון: כיסא בכל מקום</p>
+
+<nav class="bar" aria-label="ניווט בספר">
+  <button id="openToc" aria-label="תוכן העניינים">☰ פרקים</button>
+  <span class="where" id="where">כריכה</span>
+  <button id="mark" aria-label="לסמן את המקום שלי">🔖 סימון</button>
+  <button id="smaller" aria-label="אותיות קטנות יותר">א-</button>
+  <button id="bigger" aria-label="אותיות גדולות יותר">א+</button>
+  <div class="prog"><i id="prog"></i></div>
+</nav>
+
+<main id="book">
+<section class="chap" id="ch-0" data-title="פרולוג · שלוש מילים">
+  <div class="num">פרולוג</div>
+  <h2>שלוש מילים</h2>
+  <div class="when">סן נזר, צרפת. יוני 1916.</div>
+
+  <p class="first">המעטפה הגיעה ביום שלישי, עם מזכיר העירייה, ומרגו ידעה מה יש בה עוד לפני שהוא הוריד את הכובע.</p>
+  <p>הוא לא נכנס. הוא עמד על המדרגה, בין עציץ הגרניום של אמא שלה לבין השמש, ואחז את הכובע בשתי ידיים מול הבטן, ולא הסתכל לה בעיניים. מזכיר העירייה, מסייה בודן, שבשנה שעברה רקד עם אמא שלה בחתונה של בנות פרייה ודרך לה על הרגל פעמיים. עכשיו הוא הסתכל על הנעליים שלו.</p>
+  <p>"מדמואזל דלקרואה," אמר. "אמא שלך בבית?"</p>
+  <p>"היא בכביסה."</p>
+  <p>"אז..." הוא הושיט לה את המעטפה. נייר חום, עבה, עם חותמת של הגדוד. היד שלו רעדה קצת, או שהיד שלה רעדה, היא לא ידעה. "אני מצטער. אני באמת מצטער."</p>
+  <p>הוא הלך מהר יותר משבאו אנשים כאלה בדרך כלל. בשנתיים האחרונות היא ראתה מספיק מזכירים, כמרים ושכנות עם מעטפות כדי לדעת איך זה הולך: נשארים. שותים משהו. אומרים <em>הוא היה בחור טוב</em>, ו<em>לפחות זה היה מהר</em>. מסייה בודן לא נשאר. הוא כמעט רץ במורד הרחוב, לכיוון הנמל, והכובע עדיין בידיים.</p>
+  <p>היא פתחה את המעטפה במטבח, ליד החלון, בגב לחצר שבה אמא שלה תלתה סדינים.</p>
+  <p>השם של לוסיין. הדרגה. הגדוד. תאריך: 9 ביוני. מקום: סקטור ורדן. והמילים <em>נפטר</em>, והחתימה של מישהו שהיא לא הכירה.</p>
+  <p>היא קראה שוב. ועוד פעם. בבית החולים הצבאי של העיר, שבו עבדה מאז החורף, היא כתבה בעצמה עשרות מכתבים כאלה, בשם חיילים שלא יכלו לכתוב, ופעמיים בשם חיילים שכבר לא היו. היא הכירה את הנוסח בעל פה. היא ידעה מה צריך להופיע בשורה השלישית, מתחת לתאריך, בכל מכתב כזה, על כל בחור שנהרג בשדה, מצרפתי מנורמנדי ועד ערבי מאלג'יר.</p>
+  <p>שלוש מילים. <em>Mort pour la France.</em> מת למען צרפת.</p>
+  <p>הן לא היו שם.</p>
+  <p>השורה השלישית הייתה ריקה. לבנה, נקייה, כאילו מישהו השאיר אותה פנויה בכוונה ואחר כך החליט שלא.</p>
+  <p>מרגו הניחה את הדף על השולחן. היא יישרה אותו בכף היד, כמו שמיישרים סדין על מיטה של חולה. בחוץ אמא שלה צחקה על משהו שהשכנה אמרה מעבר לגדר, ואחר כך הכניסה עוד אטב לפה.</p>
+  <p>לוסיין היה בן עשרים. הוא היה הכי גרוע בכל המשפחה בלשקר, כי הוא תמיד צחק באמצע. בגיל שמונה הוא גנב תפוחים מהעגלה של מסייה פרייה וחזר אחרי שעה להחזיר אותם, כי לא יכול היה לאכול אותם. הוא שרק כל הזמן. מנגינה אחת, תמיד אותה מנגינה, מהבית עד הנמל ובחזרה, שהוא טען שהוא המציא ושאף אחד לא האמין לו. במכתב האחרון שלו, ממרץ, הוא כתב שהוא עייף. רק את זה. <em>אני עייף, מרגו. אני כל כך עייף שאני לא זוכר איך הולכת המנגינה.</em></p>
+  <p>היא ישבה ככה עד שאמא שלה נכנסה, עם הסל הריק על המותן, והריח של סבון וקור על הידיים.</p>
+  <p>אמא שלה ראתה את המעטפה. ראתה את הפנים של מרגו. הסל ירד על הרצפה.</p>
+  <p>היא לא צעקה. היא לקחה את הדף, וקראה אותו עומדת, והשפתיים שלה זזו. מרגו ראתה אותה מגיעה לשורה השלישית. ראתה אותה עוצרת שם. ראתה אותה מבינה, לאט, מהעיניים ולמטה, עד שהסנטר שלה רעד.</p>
+  <p>אחר כך אמא שלה קיפלה את הדף לשניים, ועוד פעם לשניים, ופתחה את דלת התנור, והכניסה אותו פנימה, אל הגחלים של הבוקר.</p>
+  <p>"Maman."</p>
+  <p>"הוא נפל בוורדן." אמא שלה סגרה את דלת התנור. הקול שלה היה רגיל. "תשמעי אותי, מרגו. לוסיין נפל בוורדן, כמו כל הבנים. זה מה שאת אומרת לשכנות. זה מה שאת אומרת לכומר. זה מה שאת אומרת לסבתא שלך, אם היא שואלת, והיא תשאל."</p>
+  <p>"אבל אנחנו לא יודעות מה..."</p>
+  <p>"אנחנו יודעות." אמא שלה הסתובבה אליה. העיניים שלה היו יבשות לגמרי, וזה הפחיד את מרגו יותר מכל דבר אחר באותו יום. "את אחות. את יודעת מה חסר שם. אז את יודעת."</p>
+  <p>מרגו ידעה. בבית החולים, בלילות, כשהפצועים לא ישנו, שמעה אותם מדברים בשקט על דברים כאלה. על חיילים שנרדמו בשמירה. על גדודים שסירבו לצאת מהתעלה. על בוקר אחד, בשדה אחד, ותריסר רובים, ובחור שבחרו בו כמעט באקראי, כדי שהאחרים יראו.</p>
+  <p>היא לא שאלה יותר כלום.</p>
+  <p>בערב באה השכנה, מדאם פרייה, עם מרק ועם עיניים אדומות, וחיבקה את אמא שלה בפתח. מרגו שמעה את אמא שלה אומרת את זה בפעם הראשונה, בקול שקט ויציב, כמו מי שקוראת מתוך ספר תפילות.</p>
+  <p><em>הוא נפל בוורדן.</em></p>
+  <p>מדאם פרייה בכתה. אמא שלה ליטפה לה את הגב.</p>
+  <p>אחרי שכולם הלכו, מרגו עלתה לחדר של לוסיין, שעוד היה בו ריח של טבק זול ושל ים, ופתחה את החלון. מהנמל עלו צפירות של ספינות. מישהו ברחוב שרק.</p>
+  <p>לא אותה מנגינה. היא הקשיבה עד שהשורק התרחק לגמרי, כדי להיות בטוחה.</p>
+  <p>אחר כך היא הורידה מהקיר את התמונה שלו, במדים, עם הכובע החדש והחיוך שלא הצליח להסתיר, והפכה אותה עם הפנים לקיר. לא בגלל לוסיין. בגלל המדים.</p>
+</section>
+<section class="chap" id="ch-1" data-title="פרק ראשון · כיסא בכל מקום">
+  <div class="num">פרק ראשון</div>
+  <h2>כיסא בכל מקום</h2>
+  <div class="when">הארלם, ניו יורק. יום שישי, 6 באפריל 1917.</div>
+
+  <p class="first">אליאס ויטאקר קרא את ההכרזה על המלחמה הפוך, מימין לשמאל, באותיות עופרת, שעה וחצי לפני שכל העיר שמעה עליה.</p>
+  <p>מר אברנתי העיר אותו בחמש וחצי, דופק על הדלת של החדר מאחורי בית הדפוס עם מקל המטאטא, כמו כל פעם שהגיעה עבודה דחופה. "הקונגרס הצביע בלילה," הוא צעק מבעד לדלת. "<em>האייג'</em> רוצה דף מיוחד עד שמונה. קום, ילד. היום אתה עושה היסטוריה."</p>
+  <p>אז אליאס עשה היסטוריה. הוא עמד מול ארגז האותיות, עם סינר העור ועם הכתמים השחורים על האצבעות שלא ירדו כבר שלוש שנים, ושלף אותיות מהתאים בלי להסתכל, אחת אחת, אל המסדר שבידו השמאלית. ארה"ב. מכריזה. מלחמה. על. גרמניה. אותיות קטנות מתכת, קרות בבוקר, כל אחת בתא שלה, כל אחת הפוכה. מר אברנתי אמר פעם שאליאס היחיד שהוא העסיק שקורא עופרת מהר יותר מעיתון. אליאס לא אמר לו שזה לא קשה. שהעולם תמיד נראה לו קצת הפוך, ושעופרת רק מודה בזה.</p>
+  <p>הוא היה בן עשרים וארבע. גבוה מדי בשביל התקרה של בית הדפוס, ולכן עמד תמיד קצת כפוף, וגם כשלא היה צריך. רזה, עם עור כהה מאוד, כהה כמו הדיו בפחית, ושיער קצוץ צמוד לראש, כי אמא שלו גזרה לו אותו כל שבת במטבח ואמרה שבחור עם שיער מסודר לא עוצרים ברחוב. ידיים ארוכות מדי לגוף. ועל השפה העליונה, בצד ימין, יבלת קטנה וקשה, שאף אחד לא שם לב אליה חוץ ממי שניגן בכלי נשיפה, ומי שניגן בכלי נשיפה תמיד שם לב.</p>
+  <p>בשש ועשרים הוא שם את הדף הראשון במכבש, ומשך את הידית, והאותיות נישקו את הנייר ויצאו ממנו ישרות. ככה זה עבד. כל מה שהוא סידר הפוך יצא בסוף נכון. הוא עמד רגע והסתכל על הכותרת הלחה, השחורה, הגדולה, ולא הרגיש שום דבר מיוחד, חוץ מרעב.</p>
+  <div class="brk">· · ·</div>
+  <p>טובי גריר הגיע בשבע, עם שני ספלי קפה מהעגלה בפינת לנוקס ורחוב 135 ועם העיתון של הבוקר תחת הזרוע, כאילו אליאס לא הדפיס אותו בעצמו.</p>
+  <p>"ראית?" טובי הניח קפה על אדן החלון, ליד ערימת הדפים המיוחדים. "מלחמה. אמיתית. וילסון חתם עוד מעט, אומרים, אחרי ארוחת הצהריים. אני מקווה שהוא אוכל מהר."</p>
+  <p>טובי היה נמוך ממנו בראש שלם, עגול בפנים, עם משקפיים בעלי מסגרת דקה שהוא ניגב כל הזמן בעניבה, ועם קול גבוה של מי שהתרגל לדבר בשביל שניים. הוא עבד כקלדן במשרד עורכי דין בשדרה השביעית, הקליד מהר יותר מכל לבן במשרד, וניגן קלרינט בכנסיית אבסיניאן בימי ראשון, ובמקומות שכנסיית אבסיניאן לא רצתה לשמוע עליהם בשאר הימים. הם הכירו מגיל תשע, מהרחובות של סן חואן היל, לפני שהמשפחות עברו צפונה, ומאז טובי דיבר ואליאס הקשיב, וזה עבד לשניהם.</p>
+  <p>"אני הולך היום לאולם לפאייט," אמר טובי.</p>
+  <p>אליאס הרים את הספל. הקפה היה חם מדי והוא שתה ממנו בכל זאת.</p>
+  <p>"שמעת אותי? אני הולך להתגייס. לחמש־עשרה." טובי הוריד את המשקפיים וניגב אותן, אף שהיו נקיות. "הלפטננט יורופ בונה להקה. לא סתם להקה של צבא, עם תופים ושריקות. להקה אמיתית. הוא הביא כסף ממיליונר, ממר ריד, הוא מחפש את הנגנים הכי טובים בארץ, הוא אפילו שולח אנשים לפורטו ריקו להביא משם נגנים. הוא אמר שהלהקה של החמש־עשרה תהיה הלהקה הכי טובה בצבא האמריקאי. בכל הצבא. לא רק של הצבעוניים."</p>
+  <p>אליאס שמע על ג'יימס ריס יורופ. כולם בהארלם שמעו. האיש שהביא נגנים שחורים לקרנגי הול, לפני חמש שנים, מאה וחמישים מהם על במה אחת. האיש שניגן לוורנון ואיירין קאסל כשהם לימדו את כל ניו יורק הלבנה לרקוד פוקסטרוט. אליאס ראה אותו פעם אחת ברחוב 135, גבוה ורחב, עם משקפיים עגולות ועם הליכה של מי שהולך לפגישה חשובה גם כשהוא הולך לקנות לחם.</p>
+  <p>"ויש עוד משהו," אמר טובי, ושם את המשקפיים בחזרה. הוא רכן קדימה. "אתה יודע מה אמר לי הסמל בלפאייט? הוא אמר שבחור במדים של צבא ארצות הברית, אף אחד לא יכול להגיד לו לקום. לא ברכבת, לא במסעדה, לא בתיאטרון. הוא אמר שמדים יקנו לנו כיסא בכל מקום."</p>
+  <p>אליאס הסתכל עליו.</p>
+  <p>"מה?" אמר טובי.</p>
+  <p>"כלום."</p>
+  <p>"אתה מסתכל עליי כמו על דף עם שגיאה."</p>
+  <p>אליאס הניח את הספל. הוא חשב על משהו, ולא אמר אותו, כי זה היה של אמא שלו ולא שלו. במקום זה הוא אמר: "יש לך קפה על העניבה."</p>
+  <p>טובי הסתכל למטה, קילל, ומרח את הכתם עם האגודל, ועשה אותו גדול פי שניים.</p>
+  <div class="brk">· · ·</div>
+  <p>הדירה של אמא שלו הייתה בקומה הרביעית, ברחוב 134 בין לנוקס לשדרה השביעית, שלושה חדרים עם חלון אחד לרחוב ואחד לחצר, שבה התייבשו הכביסות של כל הבניין על חבלים שנמתחו מחלון לחלון. אמא שלו כיבסה בשביל שלוש משפחות לבנות ברחוב 72, ומהחבלים בחצר, מהסדינים והכתונות והמפיות עם רקמה, אליאס ידע מי מהן אכלה אצלה תות ומי שפכה יין.</p>
+  <p>הוא הגיע אחרי הצהריים. היא עמדה ליד הכיור, עם השרוולים מופשלים עד המרפקים, ועם ידיים אדומות מהמים החמים, ולא הסתובבה.</p>
+  <p>"וילסון חתם," אמרה. "שמעתי מהחלון. השכן מהשלישית צעק את זה בחצר כאילו הוא הוליד אותו."</p>
+  <p>"אני יודע."</p>
+  <p>"כמובן שאתה יודע. אתה הדפסת את זה." היא סחטה כתונת לבנה, בתנועה אחת חזקה, ומשהו בכתפיים שלה היה חזק מדי. "טובי הלך ללפאייט?"</p>
+  <p>אליאס לא שאל איך היא יודעת. אמא שלו ידעה דברים. בכנסייה אמרו שיש לה את המבט, ואמא שלו אמרה שאין לה שום מבט, יש לה פשוט חלון לרחוב.</p>
+  <p>"הוא הולך היום."</p>
+  <p>"ואתה?"</p>
+  <p>הוא לא ענה. היא הסתובבה סוף־סוף, ניגבה את הידיים בסינר, והסתכלה עליו. היא הייתה נמוכה ממנו בהרבה, ואף פעם, בכל חייו, הוא לא הרגיש שהוא מסתכל עליה מלמעלה.</p>
+  <p>"אמרו לו שמדים יקנו לו כיסא בכל מקום?"</p>
+  <p>אליאס שתק.</p>
+  <p>אמא שלו הלכה לפינה, אל הכיסא שליד החלון. כיסא עץ ישן עם משענת גבוהה ועם מושב קש קרוע, שאף אחד לא ישב עליו. גם לא אורחים. גם לא כשהיה צפוף בחג. על המשענת שלו, כבר תשע־עשרה שנה, היה תלוי כובע שדה חום, מקומט, עם סרט צהוב מסביב, שהדהה מצהוב ללבן.</p>
+  <p>"אבא שלך לבש מדים," היא אמרה. "הוא רכב עם העשירי. הוא עלה על הגבעה בקובה, ליד סנטיאגו, לפני הרוכבים של רוזוולט, וכל העיתונים כתבו שרוזוולט עלה ראשון." היא נגעה בכובע. לא ליטפה. רק נגעה, בקצה האצבעות, כמו שבודקים אם משהו עוד חם. "כשהוא חזר, ברכבת מטמפה, הם הוציאו אותו מהקרון בווירג'יניה. במדים. עם המדליה. העבירו אותו לקרון של הצבעוניים, ליד הקטר, עם העשן. הוא ישב שם על המזוודה שלו, כי לא נשאר כיסא."</p>
+  <p>אליאס שמע את הסיפור הזה. לא ממנה. מדודה רות, פעם אחת, בהלוויה, כשהיה בן שש. אמא שלו אף פעם לא סיפרה אותו.</p>
+  <p>"אני לא אומרת לך לא ללכת," היא אמרה. "אתה גבר. אתה תחליט. אני רק אומרת לך שאף מדים בעולם עוד לא קנו לאף אחד מאיתנו כיסא." היא חזרה אל הכיור. "יש תבשיל על האש. תאכל לפני שאתה מחליט משהו. בבטן ריקה מחליטים רק שטויות."</p>
+  <div class="brk">· · ·</div>
+  <p>בלילה הוא עלה לגג.</p>
+  <p>הקורנט היה של אבא שלו, ישן, פליז שהתכהה כמעט לחום, עם שקע קטן בפעמון מאיזו נפילה שאף אחד לא זכר. אליאס ניקה אותו כל שבוע ושימן את השסתומים, ובכל זאת הצליל שלו היה קצת אפור, כמו קול של איש מבוגר. הוא אהב את זה. הוא לא סבל את הקורנטים החדשים בחלונות הראווה של רחוב 125, שנשמעו כמו ילדים שמנסים להרשים.</p>
+  <p>הגג היה זפת וארובות וחבלי כביסה ריקים. מעל, השמיים של הארלם, שאף פעם לא היו חשוכים באמת, כתומים מהאורות של העיר. מתחת, ברחוב, מישהו שר "Over There" שיכור ולא מדויק, ומישהו אחר צעק עליו לסתום.</p>
+  <p>אליאס הרים את הקורנט ונשף.</p>
+  <p>הוא לא ניגן משהו מסוים. הוא אף פעם לא ניגן משהו מסוים על הגג. הוא התחיל משלושה צלילים, ונתן להם ללכת לאן שהם רוצים, ועקב אחריהם, כמו שעוקבים אחרי חתול. הם ירדו, ועלו, ונעצרו, וחיכו, ועלו שוב. חלון נפתח בבניין ממול. אישה בכתונת לילה נשענה על האדן, עם הסנטר על היד, ולא צעקה עליו לסתום.</p>
+  <p>הוא ניגן עד שהשפה כאבה, ואז עוד קצת.</p>
+  <p>כשהוריד את הקורנט, הבחין שהוא חשב כל הזמן על שני דברים. על הכובע עם הסרט הדהוי. ועל זה שהלהקה של הלפטננט יורופ תנגן, אומרים, מול כל העולם.</p>
+  <div class="brk">· · ·</div>
+  <p>בבוקר, התור מחוץ לאולם לפאייט, בשדרה השביעית פינת רחוב 132, נמשך עד הפינה ופנה בה.</p>
+  <p>בחורים בחליפות של יום ראשון, ובחורים בבגדי עבודה עם אבק מלט על הכתפיים. מלצרים מהמלונות במרכז העיר, שבאו בלבן, לפני המשמרת. סבלים מתחנת פנסילבניה. ילד אחד שלא היה יכול להיות יותר מבן שש־עשרה, עם שפם שצייר בפחם, ששני הבחורים מאחוריו צחקו עליו בלי הפסקה, והוא עמד ישר ולא הסתובב. בתוך התור, מעל הראשים, מישהו מכר בוטנים.</p>
+  <p>אליאס עמד בתור שעתיים וחצי, עם תיק הקורנט ביד, ולא אמר מילה לאף אחד.</p>
+  <p>בפנים היה חם, וריח של עץ ישן, של זיעה ושל עשן סיגרים. שולחן ארוך, ועליו טפסים בשלוש ערימות. מאחורי השולחן ישב סמל שחור, עם שפם אפור ועם צווארון מעומלן כל כך שהוא בקושי הזיז את הראש, ולידו קצין לבן, צעיר, שקרא עיתון ולא הרים את העיניים.</p>
+  <p>"שם."</p>
+  <p>"אליאס ויטאקר."</p>
+  <p>"גיל."</p>
+  <p>"עשרים וארבע."</p>
+  <p>"מקצוע."</p>
+  <p>"סדר. בבית דפוס."</p>
+  <p>הסמל כתב. היה לו כתב יד יפה, משופע, של מי שלמד בבית ספר טוב לפני הרבה זמן. אליאס הסתכל על האותיות שלו נוצרות, הפוכות מהצד שלו של השולחן, וקרא אותן בלי מאמץ.</p>
+  <p>הסמל הרים את המבט אל התיק. "מה זה?"</p>
+  <p>"קורנט."</p>
+  <p>"אתה מנגן או סוחב?"</p>
+  <p>"מנגן."</p>
+  <p>הסמל הניח את העט. הוא הסתכל על אליאס הרבה זמן, מלמטה למעלה, כמו שמסתכלים על סוס. ואז נגע בשפה העליונה שלו, בצד ימין, בקצה האצבע, בדיוק במקום של היבלת.</p>
+  <p>"כמה שנים?"</p>
+  <p>"שתים־עשרה."</p>
+  <p>"קרא תווים?"</p>
+  <p>"כן."</p>
+  <p>הסמל לקח טופס מהערימה השלישית, הקטנה, ולא מהראשונה. הוא כתב משהו בפינה העליונה, וקיפל אותו לשניים. "את זה אתה לא ממלא פה. אתה עולה למעלה, לחדר בסוף המסדרון. יש שם אדם עם משקפיים שישמע אותך מנגן. אם הוא אומר לך לחזור מחר, תחזור מחר. אם הוא לא אומר כלום, תחזור לפה ותמלא את הטופס של כולם." הוא הושיט לו את הדף. "והוא לא אומר כלום כמעט לאף אחד."</p>
+  <p>אליאס לקח את הדף.</p>
+  <p>על המדרגות, בדרך למעלה, הוא שמע מבעד לדלת סגורה בסוף המסדרון מישהו מנגן בקלרינט, מהר ומבריק ומבוהל, והכיר את הצליל הזה מעשרים שנות ימי ראשון בכנסיית אבסיניאן. הקלרינט נעצר באמצע משפט. אחרי רגע קול נמוך, שקט, אמר משהו שאליאס לא שמע.</p>
+  <p>הדלת נפתחה, וטובי יצא, אדום כולו, עם הקלרינט ביד, ועם הבעה של מי שלא יודע אם הוא עומד לצחוק או לבכות.</p>
+  <p>"הוא אמר לי לחזור מחר," לחש טובי. "אליאס. הוא אמר לי לחזור מחר."</p>
+  <p>מבפנים, הקול הנמוך אמר: "הבא."</p>
+  <p>אליאס נכנס.</p>
+  <p>החדר היה קטן, עם חלון אחד ועם פסנתר זקוף ליד הקיר, ועל הפסנתר ערימה של תווים בכתב יד. ליד החלון עמד אדם גבוה ורחב, במדים חדשים שעוד היה עליהם קמט של חנות, עם משקפיים עגולות, וידיים מאחורי הגב. הוא לא הסתובב.</p>
+  <p>"תנגן לי משהו," אמר ג'יימס ריס יורופ אל החלון. "לא משהו שלמדת. משהו שלך."</p>
+  <p>אליאס פתח את התיק. הוא הוציא את הקורנט של אבא שלו, עם השקע בפעמון, וחימם את הפומית בכף היד, כמו שאבא שלו לימד אותו פעם, בזמן שעוד היה לו זמן ללמד.</p>
+  <p>הוא חשב על הגג. על האישה בכתונת הלילה. על שלושה צלילים שהולכים לאן שהם רוצים.</p>
+  <p>הוא הרים את הקורנט, ונשף, והאיש ליד החלון הסתובב.</p>
+</section>
+<p class="end">תודה שקראת.</p>
+</main>
+
+<dialog id="tocd" aria-label="תוכן העניינים">
+  <div class="dh"><h3>תוכן העניינים</h3><button id="tocMark" hidden style="width:auto;font-size:15px;padding:0 12px;color:var(--red)">🔖 לסימנייה</button><button id="closeToc" aria-label="סגירה">×</button></div>
+  <ul class="toc" id="toc"><li><a href="#ch-0" data-c="ch-0"><span class="tn">פרולוג</span><span class="tt">שלוש מילים</span><span class="badge new" hidden>חדש</span><span class="badge here" hidden>את כאן</span></a></li><li><a href="#ch-1" data-c="ch-1"><span class="tn">פרק ראשון</span><span class="tt">כיסא בכל מקום</span><span class="badge new" hidden>חדש</span><span class="badge here" hidden>את כאן</span></a></li></ul>
+</dialog>
+
+<div class="toast" id="toast" hidden role="status"><span id="toastTxt"></span><button id="toastMark" hidden>🔖 לסימנייה</button><button id="toastBtn">לתחילת הספר</button></div>
+
+<script>
+{
+const K='lastbar-reader-v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}};
+const save=o=>{try{localStorage.setItem(K,JSON.stringify(Object.assign(load(),o)))}catch(e){}};
+const st=load();
+const chaps=[...document.querySelectorAll('.chap')];
+const ids=chaps.map(c=>c.id);
+const units=[];
+chaps.forEach(c=>{[...c.querySelectorAll('p,.brk,h2')].forEach((el,i)=>{el.dataset.k=c.id+':'+i;units.push(el)})});
+const bar=document.querySelector('.bar');
+const $=id=>document.getElementById(id);
+
+/* font size */
+let fs=+st.fs||19;
+const setFs=v=>{fs=Math.max(15,Math.min(26,v));document.documentElement.style.setProperty('--fs',fs+'px');save({fs})};
+setFs(fs);
+$('smaller').onclick=()=>{const u=current();setFs(fs-1);u&&jump(u,false)};
+$('bigger').onclick=()=>{const u=current();setFs(fs+1);u&&jump(u,false)};
+
+/* new chapters since last visit */
+const known=st.known||null;
+document.querySelectorAll('#toc a').forEach(a=>{
+  if(known&&!known.includes(a.dataset.c)&&a.dataset.c!=='coming')a.querySelector('.new').hidden=false;
+});
+save({known:ids});
+
+/* where am I */
+function current(){
+  const top=bar.getBoundingClientRect().bottom+8;
+  let lo=0,hi=units.length-1,ans=null;
+  while(lo<=hi){const m=(lo+hi)>>1,r=units[m].getBoundingClientRect();if(r.bottom>top){ans=units[m];hi=m-1}else lo=m+1}
+  return ans;
+}
+function jump(el,smooth){
+  const y=el.getBoundingClientRect().top+scrollY-bar.offsetHeight-16;
+  scrollTo({top:Math.max(0,y),behavior:smooth?'smooth':'auto'});
+}
+const book=$('book');
+function tick(){
+  const h=document.documentElement.scrollHeight-innerHeight;
+  $('prog').style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%';
+  if(book.getBoundingClientRect().top>bar.offsetHeight+40){$('where').textContent='כריכה';return}
+  const u=current();if(!u)return;
+  const c=u.closest('.chap');
+  $('where').textContent=c.dataset.title;
+  if(c.id!=='coming'||true)save({k:u.dataset.k,c:c.id,t:Date.now()});
+}
+let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});
+
+/* contents */
+const dlg=$('tocd');
+function openToc(){
+  const s=load();
+  document.querySelectorAll('#toc .here').forEach(b=>b.hidden=b.closest('a').dataset.c!==s.c);
+  try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}
+}
+$('openToc').onclick=openToc;$('openToc2').onclick=openToc;
+$('closeToc').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.querySelectorAll('#toc a').forEach(a=>a.onclick=e=>{e.preventDefault();dlg.close();const el=$(a.dataset.c);el&&jump(el,true);try{history.replaceState(null,'','#'+a.dataset.c)}catch(_){}});
+
+/* start buttons */
+$('begin').onclick=()=>jump(chaps[0],true);
+const target=()=>{const k=load().k;return k&&document.querySelector('[data-k="'+k+'"]')};
+if(target()){$('resume').hidden=false;$('resume').onclick=()=>{const t=target();t&&jump(t,true)}}
+
+/* toast */
+let tt;function toast(txt){$('toastTxt').textContent=txt;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
+$('toastBtn').onclick=()=>{$('toast').hidden=true;jump(chaps[0],true)};
+
+/* bookmark */
+const markEl=()=>{const m=load().m;return m&&document.querySelector('[data-k="'+m+'"]')};
+function showMark(){
+  document.querySelectorAll('.marked').forEach(e=>e.classList.remove('marked'));
+  const m=markEl();const has=!!m;
+  if(m)m.classList.add('marked');
+  ['toMark','toastMark','tocMark'].forEach(id=>$(id).hidden=!has);
+}
+const goMark=()=>{const m=markEl();if(m){try{dlg.close()}catch(e){}jump(m,true)}};
+['toMark','toastMark','tocMark'].forEach(id=>$(id).onclick=goMark);
+$('mark').onclick=()=>{
+  const u=current();if(!u||book.getBoundingClientRect().top>bar.offsetHeight+40){toast('גללי לעמוד שאת קוראת בו ואז לחצי על סימון');return}
+  save({m:u.dataset.k});showMark();
+  toast('סימנת את המקום: '+u.closest('.chap').dataset.title);
+};
+showMark();
+
+/* open: a #chapter link wins, else the saved spot */
+function openAt(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const byHash=h&&document.getElementById(h);
+  if(byHash&&byHash.classList.contains('chap')){jump(byHash,false);tick();return}
+  const t=target();
+  if(t){jump(t,false);const c=t.closest('.chap');toast('חזרת לאיפה שעצרת: '+c.dataset.title);}
+  tick();
+}
+addEventListener('hashchange',()=>{const el=document.getElementById(location.hash.slice(1));el&&el.classList.contains('chap')&&jump(el,true)});
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(openAt)}else addEventListener('load',openAt);
+}
+</script>
+</body>
+</html>
