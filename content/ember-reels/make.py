@@ -5,8 +5,8 @@ OUT='/home/user/my-plania/content/ember-reels/'; os.makedirs(OUT,exist_ok=True)
 W,H,FPS=1080,1920,30
 CREAM=(248,243,236); TERRA=(189,78,31); DARK=(37,23,14); TXT=(76,58,47)
 def font(size,bold=False,italic=False):
-    if italic: f=ImageFont.truetype(S+'fonts/CormorantGaramond-Italic[wght].ttf',size); f.set_variation_by_axes([500]); return f
-    f=ImageFont.truetype(S+'fonts/PlayfairDisplay[wght].ttf',size); f.set_variation_by_axes([700 if bold else 400]); return f
+    if bold: f=ImageFont.truetype(S+'fonts/PlayfairDisplay[wght].ttf',size); f.set_variation_by_axes([800]); return f
+    f=ImageFont.truetype(S+('fonts/EBGaramond-Italic[wght].ttf' if italic else 'fonts/EBGaramond[wght].ttf'),size); f.set_variation_by_axes([600]); return f
 DI=Image.open('/home/user/my-plania/books/dont-invite-him-in/store/covers/5-real-en.jpg').convert('RGB')
 FB=Image.open('/home/user/my-plania/books/pirchim-bakane/store/covers/cover-en.jpg').convert('RGB')
 CX=500; MAXW=720   # keep right 230px clear (action rail)
@@ -21,21 +21,20 @@ def wrap(d,text,f,maxw):
 def text_block(img,text,f,y,fill,alpha=1.0,maxw=MAXW,spacing=1.25,shadow=True,cx=CX,track=0):
     if alpha<=0: return y
     lay=Image.new('RGBA',img.size,(0,0,0,0)); d=ImageDraw.Draw(lay)
+    sl=Image.new('RGBA',img.size,(0,0,0,0)); ds=ImageDraw.Draw(sl)
     lh=int(f.size*spacing)
+    def put(x,y,t):
+        if shadow: ds.text((x+3,y+4),t,font=f,fill=(0,0,0,int(230*alpha)))
+        d.text((x,y),t,font=f,fill=fill+(int(255*alpha),))
     for ln in (text.split('\n') if '\n' in text else wrap(d,text,f,maxw)):
         if track:
             tw=sum(d.textlength(c,font=f) for c in ln)+track*(len(ln)-1); x=cx-tw/2
-            for c in ln:
-                if shadow: d.text((x+2,y+3),c,font=f,fill=(0,0,0,int(140*alpha)))
-                d.text((x,y),c,font=f,fill=fill+(int(255*alpha),)); x+=d.textlength(c,font=f)+track
+            for c in ln: put(x,y,c); x+=d.textlength(c,font=f)+track
         else:
-            tw=d.textlength(ln,font=f)
-            if shadow: d.text((cx-tw/2+2,y+3),ln,font=f,fill=(0,0,0,int(150*alpha)))
-            d.text((cx-tw/2,y),ln,font=f,fill=fill+(int(255*alpha),))
+            put(cx-d.textlength(ln,font=f)/2,y,ln)
         y+=lh
-    if shadow:
-        sh=lay.filter(ImageFilter.GaussianBlur(1)); img.alpha_composite(sh)
-    else: img.alpha_composite(lay)
+    if shadow: img.alpha_composite(sl.filter(ImageFilter.GaussianBlur(5)))
+    img.alpha_composite(lay)
     return y
 def cover_bg(src,zoom,dark=0.45,blur=0,ox=0.5,oy=0.5):
     sw,sh=src.size; s=max(W/sw,H/sh)*zoom
@@ -88,21 +87,21 @@ def reel1(t):
         text_block(img,'A small town.',font(80,True),620,CREAM,fade(lt,0.0,2.4))
         text_block(img,'A long fog.',font(80,True),740,CREAM,fade(lt,0.45,2.4))
         text_block(img,'Four minutes.',font(80,True),860,(240,170,130),fade(lt,0.9,2.4))
-        text_block(img,'DON’T INVITE HIM IN  ·  THRILLER',font(34),1240,CREAM,fade(lt,1.2,2.4),track=3)
+        text_block(img,'DON’T INVITE HIM IN  ·  THRILLER',font(42,True),1240,CREAM,fade(lt,1.2,2.4),track=3)
         return img
     if t<7.0:
         lt=t-4.6; img=cover_bg(FB,1.06+0.05*lt/2.4,dark=0.4,blur=6,oy=0.3); img.alpha_composite(VIG)
         text_block(img,'Hollywood, 1960s.',font(76,True),620,CREAM,fade(lt,0.0,2.4))
         text_block(img,'A love they were',font(76,True),740,CREAM,fade(lt,0.45,2.4))
         text_block(img,'never allowed.',font(76,True),850,(240,170,130),fade(lt,0.45,2.4))
-        text_block(img,'FLOWERS IN THE BARREL  ·  ROMANCE',font(34),1240,CREAM,fade(lt,1.0,2.4),track=3)
+        text_block(img,'FLOWERS IN THE BARREL  ·  ROMANCE',font(42,True),1240,CREAM,fade(lt,1.0,2.4),track=3)
         return img
     if t<9.6:
         lt=t-7.0; img=Image.new('RGBA',(W,H),DARK+(255,))
         lines=[('Chapter one: free.',0.0),('No account.',0.5),('No card.',0.9),('EPUB + PDF to your inbox.',1.3)]
         y=640
         for s,st in lines:
-            text_block(img,s,font(66,True) if st==0 else font(58),y,CREAM if st else (240,170,130),ease((lt-st)/0.3),shadow=False); y+=130
+            text_block(img,s,font(66,True) if st==0 else font(64),y,CREAM if st else (240,170,130),ease((lt-st)/0.3),shadow=False); y+=130
         return img
     lt=t-9.6; img=Image.new('RGBA',(W,H),CREAM+(255,))
     a=card(DI,430); b=card(FB,430)
@@ -126,7 +125,7 @@ def reel2(t):
     y+=50
     y=text_block(img,'Chapter one is free.',font(60,italic=True) if False else font(58,italic=True),y,CREAM,a)
     ember_mark(img,y+40,a,40)
-    text_block(img,'EMBERBOOKD  ·  COMING SOON',font(36),y+110,CREAM,a,track=4)
+    text_block(img,'EMBERBOOKD  ·  COMING SOON',font(42,True),y+110,CREAM,a,track=4)
     return img
 
 which=sys.argv[1:] or ['1','2']
