@@ -121,59 +121,67 @@ Save this for your next late-night read 🌼
 
 # סדרה 2: סצנות בסגנון הכריכות + ציטוטים חזקים
 
-הרקעים נוצרו ב־Canva בסגנון הציור של הכריכות. בכל ריל יש ציטוטים מהספר על סצנות, ואחריהם הכריכה ו־"Coming soon to Emberbookd".
+הרקעים נוצרו ב־Canva בסגנון הציור של הכריכות (backgrounds/).
 
-## ריל 5: Don't Invite Him In, "Everyone you love" (15.2 שניות)
-"Everyone who gets close to you dies." (גשר בערפל) → "Everyone you love." (מרפסת) → "She won't be next." (דיינר) → כריכה → Coming soon
+## ריל 5: Don't Invite Him In, "Everyone you love"
 
 ```
-"Everyone who gets close to you dies. Everyone you love."
+"Everyone who gets close to you dies."
 
-Six years ago he drove onto a bridge in the fog. Now he's back, and she's the one person in town who won't stay away.
+Six years ago, Jude Marlowe drove onto the Big River bridge with his little sister beside him. He served his time. Now he's home, and the whole town is waiting for it to happen again.
 
-Don't Invite Him In. Coming soon to Emberbookd. Chapter one free.
-Follow so you don't miss it 🕯️
+Nora is new in town. Her grandmother gave her one rule.
+
+Don't Invite Him In. Coming soon to Emberbookd, and chapter one is free.
+
+Follow so you don't miss the opening 🕯️
 
 #thrillerbooks #darkromance #booktok
 ```
 
-## ריל 6: Don't Invite Him In, "Too much" (16.2 שניות)
-"He said it happened because I'm too much." → "A man who tells a woman she's too much means he's too little." → "And he knows it. And he's afraid she'll find out." → כריכה → Coming soon
+## ריל 6: Don't Invite Him In, "Too much"
 
 ```
-If someone ever told you you're "too much," this one's for you.
+If someone ever called you "too much," read this twice.
 
-Don't Invite Him In. A small town, a long fog, and a man who sees her exactly right.
-Coming soon to Emberbookd. Chapter one free.
+A man who tells a woman she's too much means he's too little. And he knows it.
 
-Save this for the next time someone says it 🖤
+Jude Marlowe said that to her at 2 a.m., across a diner counter, in a town that wants her to stay away from him.
+
+Don't Invite Him In. Coming soon to Emberbookd, and chapter one is free.
+
+Save this for the next time someone says it to you 🖤
 
 #booktok #romancebooks #bookstagram
 ```
 
-## ריל 7: Flowers in the Barrel, "A song about you" (15.8 שניות)
-"I'll never be able to sing it." → "Not on television. Not anywhere." → "It's a song against the war." → "It's a song about you." → כריכה → Coming soon
+## ריל 7: Flowers in the Barrel, "A song about you"
 
 ```
 He wrote her a song she could never sing. Not on television. Not anywhere.
 
-Flowers in the Barrel. Hollywood, the 1960s. A TV star with a morals clause, and the boy she was never allowed to love.
-Coming soon to Emberbookd. Chapter one free.
+Hollywood, 1966. She's the new face of a Thursday night show, with a morals clause in her contract. He's a songwriter with a draft card, an army coat, and a daisy behind his ear.
 
-Follow so you don't miss it 🌼
+Flowers in the Barrel. Coming soon to Emberbookd, and chapter one is free.
+
+Follow so you don't miss the opening 🌼
 
 #historicalromance #booktok #1960s
 ```
 
-## ריל 8: Flowers in the Barrel, "Who" (15.8 שניות)
-"I can't do it anymore, Eli." → "Who," he said quietly. → "Nobody." → "Vivi. Who." → "Me." → כריכה → Coming soon
+## ריל 8: Flowers in the Barrel, "Who"
 
 ```
+"Vivi. Who."
+"Me."
+
 She lied to save him. He knew halfway through the sentence.
 
-Flowers in the Barrel. Coming soon to Emberbookd. Chapter one free.
+Flowers in the Barrel, a 1960s Hollywood love story about what you give up, and what you refuse to.
 
-Comment 🌼 if you'd forgive her
+Coming soon to Emberbookd. Chapter one is free.
+
+Comment 🌼 if you'd have forgiven her
 
 #historicalromance #romancebooks #bookstagram
 ```
