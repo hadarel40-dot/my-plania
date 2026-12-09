@@ -16,5 +16,5 @@ All Instagram output is in Hebrew.
 
 ## Books
 
-Before starting or continuing any novel, read `books/BOOK-PLAYBOOK.md`: it holds the user's writing
-rules and the fixed workflow (Hebrew draft → her approval → cover → Hebrew EPUB/PDF → English translation).
+Before starting or continuing any novel, read `books/BOOK-PLAYBOOK.md`: its general rules apply to every book (any genre,
+era or place), and each book gets its own BRIEF.md card; fixed workflow (Hebrew draft → her approval → cover → Hebrew EPUB/PDF → English translation).
