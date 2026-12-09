@@ -20,7 +20,7 @@ cfg={
 L=lang; D=cfg['dir']
 css=f'''@font-face{{font-family:"BookFont";src:url(../fonts/f400.ttf);font-weight:normal}}
 {'@font-face{font-family:"BookFont";src:url(../fonts/f700.ttf);font-weight:bold}' if cfg['font'][2] else ''}
-body{{font-family:"BookFont",serif;line-height:1.6;margin:0 4%}}
+body{{font-family:"BookFont",serif;line-height:1.6;margin:0 4%;font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}}
 p{{margin:0;text-indent:1.4em;text-align:justify}}
 p.first{{text-indent:0}}
 .num{{text-align:center;font-size:.8em;letter-spacing:.3em;color:#8a7a5e;margin-top:3em}}
