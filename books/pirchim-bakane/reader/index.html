@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פרחים בקנה</title>
+<meta name="claude:search" content="ספר קריאה אונליין בעברית: רומן היסטורי רומנטי בהוליווד של שנות השישים. הדף זוכר איפה הקוראת עצרה, עם סימנייה, תוכן עניינים, סימון פרקים חדשים והגדלת אותיות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&family=Suez+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, hypnotic, a paperback from 1967 read by a record player
+   IDEA: a novel published in instalments, with a flower-orange ribbon that keeps your page
+   PICTURE: the cover, sunset over the Hollywood hills: striped sky, palms, a single flower
+   COLOUR and TYPE: cream paper, dusk-violet cover, sunset orange ribbon; Frank Ruhl Libre text, Suez One titles
+   LAYOUT: full-width cover band, then one calm reading column; a thin bar with contents, size and progress */
+:root{color-scheme:light dark;
+  --bg:light-dark(#faf5ea,#1a1420);--ink:light-dark(#1f2326,#e3e1db);--soft:light-dark(#5d6468,#9aa3a8);
+  --line:light-dark(#e3d9c6,#342a3a);--sea:#2b1d33;--sea2:#4a2c45;--red:#d9622b;--bar:light-dark(rgba(250,245,234,.94),rgba(26,20,32,.94));
+  --fs:19px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Frank Ruhl Libre",serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;padding:8px max(4vw,12px);background:var(--bar);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .where{flex:1;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{min-width:44px;height:44px;border:1px solid var(--line);background:none;border-radius:10px;padding:0 12px;font-size:15px}
+.prog{position:absolute;inset-inline:0;bottom:-1px;height:2px;background:transparent}
+.prog i{display:block;height:100%;width:0;background:var(--red);margin-inline-start:0}
+
+.cover{position:relative;background:var(--sea);color:#eef0ec;overflow:hidden}
+.cover svg{display:block;width:100%;height:clamp(240px,42vw,420px)}
+.cover .txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 6vw}
+.cover h1{font:400 clamp(34px,6vw,52px)/1.1 "Suez One",serif;margin:0;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.cover p{margin:10px 0 0;max-width:34em;font-size:clamp(15px,2vw,17px);color:#d6dbd8;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.ribbon{position:absolute;top:0;inset-inline-start:7vw;width:26px;height:clamp(90px,14vw,130px);background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.start{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:22px max(5vw,16px) 6px}
+.start button{min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:none;font-size:17px}
+.start .go{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.meta{text-align:center;color:var(--soft);font-size:14px;margin:6px 16px 0}
+
+main{max-width:680px;margin:0 auto;padding:10px max(5vw,18px) 120px}
+.chap{padding-top:56px}
+.chap .num{text-align:center;font-size:14px;color:var(--red);margin-bottom:4px}
+.chap h2{font:400 clamp(28px,5vw,36px)/1.15 "Suez One",serif;text-align:center;margin:0 0 6px;text-wrap:balance}
+.chap .when{text-align:center;font-style:italic;color:var(--soft);font-size:15px;margin-bottom:34px}
+.chap p{font-size:var(--fs);line-height:1.85;margin:0 0 .15em;text-indent:1.3em;text-align:justify}
+.chap p.first{text-indent:0}
+.chap p.first::first-letter{font-family:"Suez One",serif;font-size:2.6em;float:right;line-height:.95;margin-inline-end:8px;color:var(--red)}
+.chap .brk{text-align:center;color:var(--soft);letter-spacing:.5em;margin:26px 0}
+.fin{text-align:center;font-family:"Suez One",serif;font-size:1.3em;letter-spacing:.3em;margin:2.5em 0 1em}
+.chap.next{margin-top:60px;padding:28px 24px;border:1px solid var(--line);border-radius:16px}
+.chap.next p{text-indent:0;text-align:start;margin-bottom:12px}
+.chap.next b{color:var(--red)}
+.note{font-style:italic;text-align:center!important}
+.end{text-align:center;color:var(--soft);margin-top:40px;font-size:15px}
+
+dialog{border:0;padding:0;border-radius:18px;width:min(560px,94vw);max-height:84vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,14,18,.55)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h3{margin:0;font:400 22px "Suez One",serif}
+.dh button{width:44px;height:44px;border:0;background:none;font-size:22px}
+.toc{list-style:none;margin:0;padding:6px 8px 14px;overflow:auto;max-height:70vh}
+.toc a{display:flex;align-items:baseline;gap:10px;padding:12px;border-radius:10px;text-decoration:none;min-height:44px}
+.toc a:hover{background:light-dark(#ecece6,#1c242b)}
+.tn{flex:none;width:7.2em;color:var(--soft);font-size:14px}
+.tt{flex:1;font-size:17px}
+.badge{flex:none;font-size:12px;padding:2px 8px;border-radius:99px;font-family:sans-serif}
+.badge.new{background:var(--red);color:#fff}
+.badge.here{border:1px solid var(--red);color:var(--red)}
+
+.toast{position:fixed;bottom:18px;inset-inline:0;margin:0 auto;width:max-content;max-width:92vw;background:var(--sea);color:#eef0ec;padding:12px 16px;border-radius:14px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:30;font-size:15px;transition:opacity .4s,transform .4s}
+.toast[hidden]{display:flex;opacity:0;transform:translateY(20px);pointer-events:none}
+.bar #mark{color:var(--red);font-weight:700}
+.marked{position:relative}
+.marked::before{content:"";position:absolute;inset-inline-start:-14px;top:.2em;width:6px;height:1.5em;background:var(--red);border-radius:0 0 3px 3px;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.toast button{border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:10px;min-height:40px;padding:0 12px}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}html{scroll-behavior:auto}}
+@media(max-width:600px){.tn{width:5.6em}.bar .where{font-size:13px}}
+</style>
+</head>
+<body>
+
+<header class="cover" aria-label="כריכה">
+  <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1d33"/><stop offset=".45" stop-color="#7a2f4a"/><stop offset=".7" stop-color="#d9622b"/><stop offset=".86" stop-color="#f2b049"/></linearGradient></defs>
+    <rect width="1200" height="420" fill="url(#sky)"/>
+    <circle cx="600" cy="318" r="92" fill="#f6c25a" opacity=".95"/>
+    <g fill="#2b1d33" opacity=".35"><rect y="262" width="1200" height="6"/><rect y="284" width="1200" height="8"/><rect y="306" width="1200" height="10"/></g>
+    <path d="M0 330c120-40 220-60 330-40s170 40 260 20 200-70 320-60 190 50 290 40v130H0z" fill="#3a2135"/>
+    <path d="M0 360c160-30 300-20 450 0s300 20 450 0 200-20 300-10v70H0z" fill="#21141f"/>
+    <g fill="#140c14">
+      <rect x="180" y="150" width="7" height="230"/><path d="M183 152c-30-10-60 0-80 20 25-8 55-10 80-15zM183 152c30-12 62-6 84 12-26-6-56-6-84-7zM183 150c-10-26-30-42-50-48 18 14 34 30 50 48zM183 150c8-26 26-44 48-52-16 16-34 34-48 52z"/>
+      <rect x="1010" y="170" width="7" height="210"/><path d="M1013 172c-30-10-60 0-80 20 25-8 55-10 80-15zM1013 172c30-12 62-6 84 12-26-6-56-6-84-7zM1013 170c-10-26-30-42-50-48 18 14 34 30 50 48zM1013 170c8-26 26-44 48-52-16 16-34 34-48 52z"/>
+      <rect x="1080" y="210" width="6" height="170"/><path d="M1083 212c-24-8-48 0-64 16 20-6 44-8 64-12zM1083 212c24-10 50-5 67 10-21-5-45-5-67-6zM1083 210c-8-21-24-34-40-38 14 11 27 24 40 38z"/>
+    </g>
+  </svg>
+  <div class="ribbon" aria-hidden="true"></div>
+  <div class="txt">
+    <h1>פרחים בקנה</h1>
+    <p>הוליווד, 1966. זמרת צעירה שהאולפנים רוצים להפוך לנערה המתוקה של אמריקה, ופעיל שלום שהממשלה רוצה לשלוח לווייטנאם. אהבה אחת שאסור לה לקרות, בשנים שבהן כל העולם בער.</p>
+  </div>
+</header>
+
+<div class="start">
+  <button class="go" id="resume" hidden>להמשיך מאיפה שעצרתי</button>
+  <button class="go" id="toMark" hidden>🔖 לסימנייה שלי</button>
+  <button id="begin">להתחיל מההתחלה</button>
+  <button id="openToc2">תוכן העניינים</button>
+</div>
+<p class="meta">עד עכשיו · פרק ראשון: עוצר</p>
+
+<nav class="bar" aria-label="ניווט בספר">
+  <button id="openToc" aria-label="תוכן העניינים">☰ פרקים</button>
+  <span class="where" id="where">כריכה</span>
+  <button id="mark" aria-label="לסמן את המקום שלי">🔖 סימון</button>
+  <button id="smaller" aria-label="אותיות קטנות יותר">א-</button>
+  <button id="bigger" aria-label="אותיות גדולות יותר">א+</button>
+  <div class="prog"><i id="prog"></i></div>
+</nav>
+
+<main id="book">
+<section class="chap" id="ch-0" data-title="פרולוג · הכמוסה הכחולה">
+  <div class="num">פרולוג</div>
+  <h2>הכמוסה הכחולה</h2>
+  <div class="when">טלוויז'ן סיטי, לוס אנג'לס. 1 בדצמבר 1969.</div>
+
+  <p class="first">בחמש אחר הצהריים מישהו גלגל טלוויזיה אל אולפן 33, ואף אחד לא אמר לו לגלגל אותה בחזרה.</p>
+  <p>זה היה יום שני, יום של חזרות. על הבמה עמדה תפאורה של בית חווה עם גדר לבנה ועם חמנייה מקרטון בגובה שני מטרים, והרקדנים ישבו על הרצפה עם הגב אל הקיר, במכנסי טריקו ובגרביים עבות, ועישנו. איש התאורה עמד על סולם. במאי ההקלטה צעק משהו מהבקרה, דרך הרמקול, ואף אחד לא הקשיב לו. כולם הסתכלו על המסך הקטן והאפור, שעמד על עגלה עם גלגלים חורקים בין שתי מצלמות ענקיות של סי־בי־אס.</p>
+  <p>בוושינגטון כבר היה ערב. בחדר עם וילונות כבדים, מול מצלמות ועיתונאים, עמדה צנצנת זכוכית גדולה, ובתוכה שלוש מאות שישים ושש כמוסות פלסטיק כחולות. בכל כמוסה, פתק עם תאריך. כל תאריך בשנה, כולל העשרים ותשעה בפברואר. הגבר הראשון שהושיט יד לתוך הצנצנת היה חבר קונגרס זקן מניו יורק, עם משקפיים ועם פנים של מנהל בנק.</p>
+  <p>הגרלה. בפעם הראשונה מאז מלחמת העולם השנייה, אמריקה הגרילה את הבנים שלה.</p>
+  <p>ויויאן לין עמדה מאחורי כולם, ליד הפסנתר, בשמלה הלבנה של הפתיחה, זאת עם הצווארון הגבוה ועם מאה כפתורים קטנים מפנינה. השיער שלה היה מתוח ומורם ומרוסס בלאק, כמו כל יום שני, עד שהרגישה אותו כמו קסדה. על הלחיים היה לה סומק ורוד של מקס פקטור, שמרחו עליה בשכבה עבה, כי המצלמות של הצבע אכלו כל גוון חלש. היא הייתה בת עשרים ושתיים, ושלושים מיליון אמריקאים ראו אותה כל יום חמישי בשמונה וחצי בערב, ואף אחד מהם לא ידע שהיא לא אכלה כלום מאז הבוקר, ושהיא מחזיקה את המעקה של הפסנתר כדי לא ליפול.</p>
+  <p>"מה זה בכלל," אמר אחד הרקדנים, נער מטקסס עם שפם דק. "בינגו?"</p>
+  <p>"זה התאריך שבו נולדת," אמרה רקדנית אחרת בלי להסתכל עליו. "אם יוצא ראשון, אתה הולך ראשון."</p>
+  <p>"לאן?"</p>
+  <p>היא לא ענתה. היא רק הדליקה סיגריה חדשה מהקודמת.</p>
+  <p>על המסך, חבר הקונגרס הוציא את הכמוסה הראשונה. ידיים של מישהו אחר פתחו אותה, והוציאו את הפתק, והעבירו אותו הלאה, והגבר שעמד ליד הלוח קרא בקול, בלי שום רגש, כמו שקוראים תחזית מזג אוויר:</p>
+  <p>"ארבעה־עשר בספטמבר."</p>
+  <p>ויויאן לא שמעה את המשך. היא שמעה את המספר עולה על הלוח, אחת, ואת הרקדן מטקסס צוחק בהקלה כי הוא נולד במרץ, ואת איש התאורה מקלל מלמעלה. היא שמעה את כל זה כמו מתחת למים.</p>
+  <p>ארבעה־עשר בספטמבר.</p>
+  <p>היא אפתה לו עוגה פעם, ביום הזה. עוגת שוקולד, במטבח של בית מט ליפול בלורל קניון, בתנור שעבד רק אם בעטו בו. העוגה שקעה באמצע, והוא אכל אותה בכל זאת, ישר מהתבנית, עם הידיים, ואמר שזאת העוגה הכי טובה שאכל בחיים שלו, ואחר כך נישק אותה עם שוקולד על השפתיים, ואחר כך הם לא יצאו מהמיטה עד שהשמש עלתה מעל הגבעות.</p>
+  <p>ארבעה־עשר בספטמבר, אלף תשע מאות ארבעים וארבע.</p>
+  <p>מספר אחת.</p>
+  <p>"ויוי?" מישהי נגעה לה בזרוע. העוזרת של הבמאי, עם הלוח והעיפרון מאחורי האוזן. "ויוי, את חיוורת. את רוצה לשבת?"</p>
+  <p>"לא," אמרה ויויאן. הקול שלה יצא רגיל לגמרי. זה היה הדבר שהכי הפחיד אותה, אחר כך, כשנזכרה ברגע הזה: כמה רגיל הקול שלה יצא. שלוש שנים בטלוויזיה לימדו אותה את זה. לחייך כשהמצלמה האדומה נדלקת. לשיר על שמש כשבחוץ יורד גשם. "אני בסדר. אני רק צריכה טלפון."</p>
+  <p>היא הלכה. לא רצה. נערה טובה לא רצה במסדרונות של סי־בי־אס. היא הלכה לאורך המסדרון הארוך, עם הרצפה המבריקה והתמונות הממוסגרות של לוסי ושל ג'קי גליסון ושל אד סאליבן, עד לחדר ההלבשה שלה, עם הכוכב הקטן על הדלת והשם שלה עליו, השם שלא היה השם שלה. היא נעלה את הדלת. היא הרימה את השפופרת של הטלפון הלבן.</p>
+  <p>ואז היא עמדה שם, עם השפופרת ביד, עם הצליל הארוך והרציף של הקו באוזן, ולא חייגה.</p>
+  <p>כי לא היה לה לאן.</p>
+  <p>כי לפני ארבעה חודשים היא אמרה לו ללכת, והוא הלך.</p>
+  <p>במראה, מעל השולחן, מוקפת בנורות, עמדה הנערה המתוקה של אמריקה בשמלה לבנה עם מאה כפתורים, עם השפופרת ביד, והסתכלה עליה בחזרה. ויויאן הסתכלה עליה הרבה זמן. ואחר כך היא הניחה את השפופרת, בזהירות, כמו שמניחים משהו שבור, ופתחה את המגירה העליונה של שולחן האיפור.</p>
+  <p>מתחת לקופסאות הפודרה ולסיכות השיער, מקופלת לארבע, הייתה מפית נייר ממסעדה. רכה מרוב שנפתחה ונסגרה. עם כתם קפה בפינה, ועם שורות בעט כחול, בכתב יד נוטה ומהיר, של מישהו שכתב בחושך.</p>
+  <p>שיר. שיר שהיא לא שרה אף פעם. שהיא לא הורשתה לשיר אף פעם.</p>
+  <p>מחוץ לדלת, מהאולפן, היא שמעה את הגבר מוושינגטון ממשיך לקרוא תאריכים, אחד אחרי השני, בקול של מזג אוויר. עשרים וארבעה באפריל. שלושים בדצמבר. ארבעה־עשר בפברואר.</p>
+  <p>ויויאן לין, שנולדה ויויאן קובלסקי, בבייקרספילד, קליפורניה, ישבה על הרצפה של חדר ההלבשה שלה, בשמלה הלבנה, עם המפית בידיים, וקראה את השיר שוב, מההתחלה.</p>
+  <p>ואז, בפעם הראשונה מזה שלוש שנים, היא שרה אותו. בשקט. לעצמה. לדלת הנעולה.</p>
+  <p>הכול התחיל בלילה אחד בנובמבר, בפינה של סנסט וקרסנט הייטס, כשהיא עוד הייתה בת תשע־עשרה והעולם עוד לא בער.</p>
+</section>
+<section class="chap" id="ch-1" data-title="פרק ראשון · עוצר">
+  <div class="num">פרק ראשון</div>
+  <h2>עוצר</h2>
+  <div class="when">סנסט סטריפ, לוס אנג'לס. שבת, 12 בנובמבר 1966.</div>
+
+  <p class="first">טדי ואנס אמר לה להיפגש בשבע בשוואבס, ולא לאחר, ולא ללבוש את המעיל.</p>
+  <p>היא לבשה את המעיל. הוא היה המעיל היחיד שהיה לה, מעיל צמר בצבע גמל שקנתה בסירס בבייקרספילד בעשרים ושניים דולר, עם כפתור אחד שלא תאם את האחרים. בלוס אנג'לס, אמר טדי, אף אחד לא לובש מעיל בנובמבר. בלוס אנג'לס הקור הוא החלטה. אבל ויויאן קובלסקי גדלה בעמק סן חואקין, איפה שהערפל של החורף יורד על שדות הכותנה כמו סמרטוט רטוב ולא זז שבועות, והיא לא האמינה לשמש של לוס אנג'לס. היא לא האמינה לשום דבר בלוס אנג'לס. עדיין לא.</p>
+  <p>היא הייתה בת תשע־עשרה. היא הייתה בעיר שבעה חודשים.</p>
+  <p>היא ירדה מהאוטובוס של סנסט ברחוב קרסנט הייטס בשש וארבעים וחמש, עם תיק עור קטן ביד ועם דפי תווים מקופלים בתוכו, ועצרה על המדרכה, כי משהו היה לא בסדר בשדרה.</p>
+  <p>בדרך כלל, במוצאי שבת, הסטריפ היה פקק אחד ארוך של מכוניות שנסעו לאט בכוונה. מוסטנגים עם הגג פתוח וקורבטים ושברולטים ישנות צבועות בצבעים של סוכריות, עם נערים בחלונות שצעקו לנערות על המדרכות, ונערות על המדרכות שעשו כאילו לא שמעו. השלטים של המועדונים דלקו לאורך כל השדרה, מערב, עד הוויסקי א־גו־גו, והמוזיקה יצאה מכל דלת פתוחה, והאוויר הריח מדלק ומבושם זול ומשהו מתוק וחריף שויויאן למדה כבר לזהות ולא לשאול עליו.</p>
+  <p>הלילה המכוניות עמדו.</p>
+  <p>לא נסעו לאט. עמדו. מכל הכיוונים, עם צופרים, ובין המכוניות, על הכביש עצמו, הלכו אנשים. צעירים. מאות. אולי יותר. בנים עם שיער עד הכתפיים ובנות עם גרביונים לבנים ועם מגפיים עד הברך, ונערים עם מעילי עור ועם שלטים מקרטון שנכתבו בטוש, באותיות עקומות:</p>
+  <p class="note">תנו לנו את הסטריפ בחזרה<br>עוצר זה לפשיסטים<br>אנחנו לא פושעים, אנחנו מאזינים</p>
+  <p>ויויאן קראה עליהם בעיתון. בעצם, היא קראה עליהם בשולי העיתון, בעמודים הפנימיים של הלוס אנג'לס טיימס, בין פרסומת לשואב אבק לבין מודעה של מכבסה, באותו בוקר, בלובי של הבית שבו גרה: בעלי העסקים בסטריפ התלוננו. יותר מדי צעירים. יותר מדי שיער. יותר מדי רעש, ומכוניות חוסמות את המסעדות היקרות, והשכנים בגבעות לא ישנים. אז השריף התחיל לאכוף את העוצר הישן של המחוז, זה שאף אחד לא זכר שהוא קיים: מי שעוד לא בן שמונה־עשרה, אסור לו להיות ברחוב אחרי עשר בלילה. וסגני השריף התחילו לעצור ילדים. בעשרות. מול המועדונים. ולבקש תעודות מכל מי שנראה צעיר. וכל מי שהיה לו שיער ארוך נראה צעיר.</p>
+  <p>ומישהו הדפיס פליירים, וחילק אותם בבתי הספר ובחנויות התקליטים: <em>מוצאי שבת. פנדורה'ס בוקס. בואו.</em></p>
+  <p>ויויאן לא חשבה שמישהו באמת יבוא.</p>
+  <p>פנדורה'ס בוקס עמד ממש מולה, על אי התנועה שבאמצע הצומת, בית קפה קטן ונמוך עם גג משופע וקירות צבועים, כמו בית של שדונים שמישהו שכח באמצע הכביש. הדלתות שלו היו פתוחות, ומתוכן יצאה מוזיקה, גיטרות חשמליות שהתנגשו זו בזו, ומסביבו, על אי התנועה ועל הכביש ועל המדרכות של שני הצדדים, עמדו אנשים צפופים כמו בהופעה. מישהו טיפס על עמוד של רמזור. מישהי ישבה על הכתפיים של מישהו וצעקה. רדיו טרנזיסטור קטן, ביד של נער עם משקפיים עגולים, ניגן את ג'וני ריברס, <em>הצד העני של העיר</em>, השיר שהיה ראשון במצעד כבר שבוע, וכמה בנות שרו איתו בקולות גבוהים ולא נכונים, וצחקו.</p>
+  <p>ויויאן עמדה ליד שוואבס והסתכלה על כל זה, והרגישה את מה שהרגישה כל יום מאז שירדה מהגרייהאונד בתחנה במרכז העיר באפריל: שכולם פה יודעים משהו שהיא לא יודעת.</p>
+  <div class="brk">· · ·</div>
+  <p>היא הייתה גבוהה מדי. ככה אמא שלה אמרה תמיד, בקול של מי שמצטערת על משהו שלא יכלה למנוע. מטר שבעים ושלוש, עם רגליים ארוכות של עגורן ועם ידיים גדולות של אבא שלה, ועם כתפיים שלא ידעה מה לעשות איתן אף פעם, אז היא כופפה אותן, כל החיים, כדי להיראות קטנה יותר. היה לה שיער חום כהה, עבה, עד המותן, שאמא שלה קלעה לה בצמה אחת כל בוקר עד גיל חמש־עשרה, ושטדי ואנס, בפעם הראשונה שראה אותה, הרים ביד אחת, כמו שמרימים חבל, ואמר: <em>את זה נקצר.</em> היו לה עיניים בצבע של דבש כהה, רחוקות זו מזו, ונמשים על האף שלא נעלמו גם בנובמבר, ורווח קטן בין שתי השיניים הקדמיות, שכשהייתה ילדה יכלה לשרוק דרכו כמו נער.</p>
+  <p>את זה טדי גם רצה לתקן. היה לו רופא שיניים בבוורלי הילס.</p>
+  <p>והיה לה קול.</p>
+  <p>זה היה הדבר היחיד שאף אחד לא אמר עליו אף פעם שהוא יותר מדי. קול נמוך, עמוק, עם משהו מחוספס בתחתית, כמו קפה ששרף קצת בסיר. קול שלא התאים לנערה בת תשע־עשרה עם נמשים. היא גדלה ליד הרדיו בתחנת הדלק של דוד שלה, על כביש 99, ששידר רק דבר אחד: את המוזיקה של בייקרספילד. באק אוונס, עם הגיטרות החשמליות החדות שלו שנשמעו כמו זכוכית נשברת. מרל הגרד, שישב פעם בכלא סן קוונטין והיה עכשיו גיבור. שירים על בתי מרזח ועל נשים שעזבו ועל רכבות שלא חוזרות. היא שרה אותם לבד, בשירותים של התחנה, כי האקוסטיקה שם הייתה טובה, ובכנסייה הפולנית בימי ראשון, כי אמא שלה הכריחה אותה. ובגיל שמונה־עשרה, בלילה של תחרות כישרונות בפאלומינו, המועדון בצפון הוליווד שכל זמרי הקאנטרי של העמק נסעו אליו כמו לירושלים, היא עלתה לבמה עם הגיטרה של אבא שלה ושרה שיר של פטסי קליין.</p>
+  <p>היא לא זכתה. זכה בחור עם בנג'ו.</p>
+  <p>אבל בשולחן האחורי ישב גבר בחליפה אפורה, עם עניבה דקה ועם שעון זהב ועם שיער שחור מסורק לאחור בברילנטין, שלא שתה את הוויסקי שלו כל הערב. והוא חיכה לה ליד היציאה, ונתן לה כרטיס ביקור לבן ועבה, עם אותיות מובלטות: <em>תיאודור ואנס. ניהול אמנים. שדרות סנסט 9000.</em></p>
+  <p>"את לא זמרת קאנטרי," הוא אמר לה. "את רק לא יודעת את זה עדיין."</p>
+  <p>זה היה לפני שלושה שבועות.</p>
+  <p>ביום שני בבוקר, בעשר, היה לה מבחן מצלמה בטלוויז'ן סיטי. סי־בי־אס, בפינת בוורלי ופיירפקס. תוכנית מגוון חדשה, לאמצע העונה, שחיפשה "נערה רעננה". שלושה שירים. טדי בחר אותם. אף אחד מהם לא היה קאנטרי.</p>
+  <p>לכן הוא אמר לה להיפגש בשבע בשוואבס. לעבור על השירים. ולא ללבוש את המעיל.</p>
+  <div class="brk">· · ·</div>
+  <p>היא חיכתה ליד הדלת של שוואבס עד שבע ועשרים. טדי לא הגיע. בפנים, ליד דלפק הסודה, ישבו שחקנים צעירים עם פנים יפות ועייפות, ושתו קפה בעשרה סנט ועשו כאילו הם לא מחכים שמישהו יגלה אותם, כמו שגילו את לאנה טרנר, לפי האגדה, על כיסא בדיוק כזה. ויויאן לא נכנסה. היא לא רצתה להיות עוד אחת מהם.</p>
+  <p>בשבע ועשרים ושתיים, הסירנות התחילו.</p>
+  <p>היא שמעה אותן קודם, מכיוון מערב, מהגבעות, הרבה בבת אחת, ואחר כך ראתה את האורות האדומים מסתובבים על הקירות של הבניינים. ההמון סביב פנדורה'ס בוקס זז, כמו שדה חיטה ברוח. מישהו צעק <em>הם באים!</em> ומישהו אחר צעק משהו גס, וכמה צחקו, ואז, מעבר לצומת, ויויאן ראתה אותם.</p>
+  <p>שורה של גברים בקסדות. במדים כהים, עם אלות ארוכות מעץ, שהחזיקו אותן לרוחב, בשתי ידיים, כמו משוטים. הם התקדמו לאורך הכביש בצעד אחד, לאט, דוחפים לפניהם את מי שעמד בדרך. ושוטרים של לוס אנג'לס מהכיוון השני, מהמזרח, מהוליווד. כי פנדורה'ס בוקס עמד בדיוק על הקו: ממזרח לו, העיר. ממערב, הסטריפ, שלא היה שייך לשום עיר בכלל, רק למחוז ולשריף שלו.</p>
+  <p>ובאמצע, מוקפים משני הצדדים, אלף ילדים עם שלטים מקרטון.</p>
+  <p>ויויאן הרגישה את ההמון לוחץ עליה. היא נדחפה אחורה, אל קיר הלבנים של שוואבס, ואחר כך הצידה, ואחר כך היא כבר לא ראתה את הדלת. מישהו דרך לה על הרגל. מישהו נתקל בה עם המרפק בצלעות, והיא איבדה את האוויר. אוטובוס עירוני, לבן וכחול, שנתקע באמצע הצומת עם נוסעים מבוהלים בחלונות, התנדנד, כי עשרות ידיים דחפו אותו מצד לצד, וזכוכית נשברה, ומישהי צרחה, וויויאן לא ידעה אם זאת צרחה של פחד או של שמחה, כי באותו לילה, היא תבין אחר כך, זה היה אותו דבר.</p>
+  <p>ואז השורה של הקסדות הגיעה אליהם.</p>
+  <p>היא ראתה נער, אולי בן שש־עשרה, עם שיער בהיר ועם ז'קט ג'ינס, נופל על המדרכה, ושני סגני שריף מושכים אותו בשתי הידיים, והראש שלו נגרר על הבטון. היא ראתה בחורה בחצאית קצרה עם סימן שלום מצויר על הלחי בשפתון, מכה בשלט מקרטון על קסדה של שוטר, והשלט מתקפל כמו נייר. היא ראתה אלה עולה ויורדת. היא שמעה את הקול שזה עשה.</p>
+  <p>והיא לא זזה. היא פשוט לא זזה. היא עמדה עם התיק הקטן צמוד לחזה, עם דפי התווים של שלושה שירים שהיא לא אוהבת, ולא יכלה לזוז, כמו בחלום שבו הרגליים לא שומעות.</p>
+  <p>"גברת." קול של גבר, צמוד אליה. "גברת, הם עוצרים כל מי שעומד. את צריכה ללכת."</p>
+  <p>היא לא ענתה. היא לא הבינה שמדברים אליה.</p>
+  <p>"<em>היי.</em>"</p>
+  <p>יד נסגרה על המרפק שלה. לא בעדינות. חזק, כמו אזיק, והיא הסתובבה, מוכנה להכות, והראשון שראתה היה שם. <em>BRANDT.</em> אותיות שחורות, רקומות על פס בד ירוק מעל כיס החזה של מעיל צבאי. ומתחתיו, על הכיס השני, <em>U.S. ARMY.</em></p>
+  <p>חייל. הדבר הראשון שחשבה: הוא חייל, הוא איתם. והיא משכה את היד.</p>
+  <p>הוא לא שחרר.</p>
+  <p>"אני לא איתם," הוא אמר, כאילו שמע אותה חושבת. "והם לא שואלים. בואי."</p>
+  <p>והוא משך.</p>
+  <div class="brk">· · ·</div>
+  <p>הוא לא היה עדין. זה הדבר הראשון שהיא זכרה אחר כך. לא החזיק אותה כמו בסרטים, עם זרוע מגוננת סביב הכתפיים. הוא גרר אותה. דרך ההמון, עם הכתף קדימה, כמו מי שהולך נגד גלים, וכשמישהו עמד בדרך הוא דחף אותו בלי להתנצל, והיא נתקלה בכל דבר, בעקבים של הנעליים היחידות הטובות שהיו לה, והוא לא האט. פעם אחת היא כמעט נפלה, והוא משך אותה למעלה בתנועה אחת, בלי להסתכל לאחור, כמו שמרימים שק.</p>
+  <p>הם חצו את סנסט באלכסון, בין מכוניות עומדות, וויויאן ראתה נהג של קדילק לבנה צופר וצועק משהו, ובחור עם זקן עומד על מכסה המנוע של הקדילק ורוקד. ואז הם היו בצד השני, ועלו צפונה, ברחוב קרסנט הייטס, ועוד צפונה, איפה שהרחוב הפסיק להיות רחוב והתחיל להתפתל ולעלות בין הגבעות, ונעשה פתאום חשוך, עם עצי אקליפטוס גבוהים ועם בתים קטנים מעץ, תלויים על המדרון בצד הכביש כמו קיני ציפורים.</p>
+  <p>לורל קניון. היא ידעה את השם. היא לא הייתה שם אף פעם.</p>
+  <p>הרעש של ההמון נשאר מאחוריהם, מתחתם, כמו ים. הוא עצר רק כשהם הגיעו לחומת אבנים נמוכה בעיקול, מתחת לפנס רחוב אחד שזמזם. הוא שחרר אותה. היא כמעט נפלה שוב, כי הרגליים שלה רעדו, והיא נשענה על החומה.</p>
+  <p>"מה אתה <em>עושה</em>?" הקול שלה יצא גבוה וזר. "מי אתה? לאן אתה לוקח אותי?"</p>
+  <p>"לשום מקום. פה." הוא התיישב על החומה, במרחק של שני מטרים ממנה. לא קרוב. הוא נשם מהר, והיא ראתה שגם לו הידיים רועדות, קצת, ושהוא מנסה להסתיר את זה בכך שהוא מחפש משהו בכיס. "רצית לחכות שם עד שיגיעו אלייך? הם עצרו את פיטר פונדה. ראיתי אותם שמים לו אזיקים. אם הם עוצרים את הבן של הנרי פונדה, הם יעצרו גם בחורה עם מעיל של סבתא."</p>
+  <p>"זה לא מעיל של סבתא."</p>
+  <p>הוא הרים אליה את העיניים. אור הפנס נפל עליו מלמעלה, ופעם ראשונה היא ראתה את הפנים שלו.</p>
+  <p>הוא היה צעיר יותר משחשבה. אולי עשרים ושתיים, עשרים ושלוש. גבוה, גבוה ממנה, וזה כבר היה נדיר, עם גוף רזה וארוך ועם כתפיים רחבות שהמעיל הצבאי היה גדול עליהן בכל זאת, כאילו נתפר למישהו אחר. שיער בצבע של חול רטוב, ארוך מדי, עד הצווארון, נופל על המצח. זיפים של כמה ימים. אף ישר, עם בליטה קטנה באמצע, כאילו נשבר פעם והתאחה לבד. ועיניים בהירות, ירוקות או אפורות, היא לא יכלה לדעת באור הזה, שהסתכלו עליה בלי חיוך, בלי שום ניסיון להיות נחמד, כמו שמסתכלים על משהו כדי להבין מה הוא.</p>
+  <p>וגבה אחת, השמאלית, הייתה חצויה. עכשיו. דם ירד ממנה לאורך הרקה, דק, כהה, עד הלסת.</p>
+  <p>"אתה מדמם," אמרה.</p>
+  <p>"אני יודע."</p>
+  <p>"אתה צריך—"</p>
+  <p>"אני יודע מה אני צריך." הוא מצא את מה שחיפש בכיס. חפיסה מקומטת של לאקי סטרייק. הוא הוציא סיגריה, והסתכל עליה, ואז, משום מה, החזיר אותה לחפיסה. "את מבוהלת. זה בסדר. שבי שתי דקות. כשההמון יזוז מזרחה, אני אוריד אותך בחזרה ותיקחי מונית."</p>
+  <p>"אני לא מבוהלת."</p>
+  <p>"את מחזיקה את התיק הזה כאילו יש בו יהלומים."</p>
+  <p>היא הסתכלה על התיק. הידיים שלה היו לבנות סביב הרצועה.</p>
+  <p>"תווים," אמרה. "יש בו תווים."</p>
+  <p>"אה." הוא הסתכל עליה שוב, לרגע ארוך יותר. "את זמרת."</p>
+  <p>זאת לא הייתה שאלה, והיא לא ענתה. היא חשבה על טדי ואנס. על <em>נערה רעננה</em>. על ביום שני בעשר בבוקר. ועל מה טדי היה אומר אם היה רואה אותה עכשיו, בלורל קניון, בחושך, עם גרב קרועה בברך ועם בוץ על המעיל, ליד גבר זר בז'קט צבאי שהשוטרים כנראה מחפשים.</p>
+  <p>"אני צריכה ללכת," אמרה. "חיכו לי."</p>
+  <p>"מי?"</p>
+  <p>"זה לא עניינך."</p>
+  <p>"נכון," הוא הסכים. "זה לא." ולא זז.</p>
+  <div class="brk">· · ·</div>
+  <p>הם שתקו. מלמטה עלו הסירנות, וצעקות, ושיר שמישהו שר בקול גדול ושבור, משהו של הביטלס. ריח של אקליפטוס ושל עשן רחוק. ויויאן הרגישה את הברך שלה שורפת, ואת הלב שלה דופק בצוואר. היא הסתכלה עליו בצד, בלי לסובב את הראש. הוא הסתכל על העיר שלמטה, על האורות, עם הידיים על הברכיים.</p>
+  <p>הדם על הלחי שלו התחיל להתייבש.</p>
+  <p>היא פתחה את התיק, והוציאה את הממחטה של אמא שלה, הממחטה הלבנה עם ה־K הרקומה בפינה, שאמא שלה דחפה לה ליד בתחנת האוטובוס בבייקרספילד, ואמרה <em>שלא תצטרכי לבקש מאף אחד</em>, והושיטה לו אותה.</p>
+  <p>הוא הסתכל על הממחטה. אחר כך עליה.</p>
+  <p>"היא תתלכלך," אמר.</p>
+  <p>"אז היא תתלכלך."</p>
+  <p>הוא לקח אותה. הוא לא ניגב את הפנים שלו. הוא קיפל אותה, ולחץ אותה על הגבה, והחזיק אותה שם, והם שתקו שוב. אבל זאת הייתה שתיקה אחרת.</p>
+  <p>"מאיפה את?" שאל לבסוף.</p>
+  <p>"בייקרספילד."</p>
+  <p>משהו בפנים שלו זז. בפעם הראשונה. לא חיוך, אבל קרוב.</p>
+  <p>"באק אוונס," אמר.</p>
+  <p>היא הסתובבה אליו, מופתעת. אף אחד בלוס אנג'לס לא אמר לה את זה. כשאמרה <em>בייקרספילד</em>, אנשים אמרו <em>אה</em>, או <em>כותנה</em>, או עשו פרצוף של מי שמריח נפט.</p>
+  <p>"אתה מכיר את באק אוונס?"</p>
+  <p>"אח שלי." הוא לא הסתכל עליה. "אח שלי הכיר כל שיר. כשהביטלס הוציאו את <em>אקט נצ'ורלי</em> בגרסה שלהם, הוא כעס שבוע. אמר שרינגו גנב לבאק." הוא נשמע מופתע, כאילו שכח שהוא זוכר. "הוא שר את המקור במקלחת. רע. נורא. כל בוקר, שנה שלמה. אמא שלי אמרה שהיא תשבור את התקליט."</p>
+  <p>ויויאן חיכתה. הוא לא המשיך.</p>
+  <p>"ומה הוא אומר על זה?" שאלה. "שאתה מבריח בחורות זרות לקניון באמצע מהומה?"</p>
+  <p>הוא שתק רגע ארוך. הוא הוריד את הממחטה מהגבה, והסתכל על הכתם האדום שהשאיר עליה, ועל ה־K הרקומה. ואז הוא העביר אצבע אחת, לאט, על השם שעל החזה שלו. <em>BRANDT.</em> כמו שנוגעים במשהו כדי לבדוק שהוא עוד שם.</p>
+  <p>"זה המעיל שלו," אמר.</p>
+  <p>וזה כל מה שהוא אמר. אבל ויויאן גדלה בבייקרספילד, בעיירה שבה כל שבוע, כבר שנה, מישהו מהכנסייה הפולנית או מהתיכון או מתחנת הדלק נסע לפורט אורד ולא חזר כמו שהיה. או לא חזר. היא ידעה איך נראה אדם שלובש מעיל של מישהו שלא יבוא לקחת אותו.</p>
+  <p>היא לא אמרה <em>אני מצטערת</em>. היא לא ידעה למה, אבל היא ידעה שאסור.</p>
+  <p>"הוא שר רע?" אמרה במקום זה.</p>
+  <p>הוא הרים אליה את העיניים. ובפעם הראשונה, הוא חייך. חיוך קצר, עקום, שעלה רק בצד אחד של הפה, ושינה לו את כל הפנים, והיא הרגישה אותו בבטן, בדיוק מתחת לצלעות, במקום שבו המרפק של מישהו פגע בה קודם.</p>
+  <p>"הכי רע ששמעת בחיים," אמר.</p>
+  <div class="brk">· · ·</div>
+  <p>הוא הוריד אותה בחזרה בשמונה ועשרים, כשהסירנות כבר נסעו מזרחה, אחרי ההמון, לכיוון הוליווד. הסטריפ נראה כמו חוף אחרי סערה. שלטים מקרטון דרוסים על הכביש. נעל של בחורה, אחת, לבנה, על המדרכה. זכוכיות. האוטובוס העירוני עמד עדיין בצומת, ריק, עם החלונות שבורים. ליד פנדורה'ס בוקס, שני סגני שריף עמדו עם הקסדות ביד, מזיעים, ועישנו בשתיקה.</p>
+  <p>הוא לא הוריד אותה עד הפינה. הוא עצר עשרים מטר לפני, בצל של חנות סגורה.</p>
+  <p>"מפה את לבד," אמר. "אני לא מסתובב ליד שוטרים עם המעיל הזה הערב."</p>
+  <p>"למה? מה עשית?"</p>
+  <p>"עוד כלום." הוא הכניס את הידיים לכיסים. "תשמרי על עצמך, בייקרספילד."</p>
+  <p>"יש לי שם."</p>
+  <p>"אני בטוח." הוא כבר התחיל ללכת אחורה, אל החושך של קרסנט הייטס. "אבל לא אמרת לי אותו."</p>
+  <p>והיא לא אמרה לו. היא לא ידעה למה. אולי כי עוד לא החליטה איזה שם הוא. ויויאן קובלסקי, מתחנת הדלק על כביש 99. או השם החדש שטדי ואנס כתב לה על מפית בשוואבס לפני שבוע, בעט זהב, וסובב אותה אליה כדי שתקרא: <em>ויויאן לין. קצר. נקי. אמריקאי.</em></p>
+  <p>"גם אתה לא אמרת לי," אמרה.</p>
+  <p>הוא עצר. הסתכל עליה מהחושך.</p>
+  <p>"איליי," אמר.</p>
+  <p>ואז הוא הסתובב והלך, במעלה הרחוב, אל הגבעות, בצעד מהיר וארוך של מי שהולך הרבה ברגל, עם הידיים בכיסים של מעיל שלא היה שלו, ונבלע בין עצי האקליפטוס.</p>
+  <p>רק כשהוא נעלם, היא הבינה שהממחטה של אמא שלה נשארה אצלו.</p>
+  <div class="brk">· · ·</div>
+  <p>הקדילק של טדי ואנס עמדה מול שוואבס. דה־ויל שחורה, מבריקה כמו פסנתר, עם הגג הלבן. טדי עמד לידה עם סיגריה ועם שעון הזהב, בחליפה האפורה, ונראה כאילו המהומה עברה מסביבו ולא נגעה בו. כמו מים מסביב לסלע.</p>
+  <p>הוא ראה אותה מגיעה. הוא ראה את המעיל, ואת הבוץ על המעיל, ואת הגרב הקרועה ואת הברך המדממת, ואת השיער שלה, שנפל מהסיכות ונשפך על הכתפיים. הוא לא שאל אם היא בסדר. הוא זרק את הסיגריה, ודרך עליה עם נעל עור איטלקית, ופתח לה את הדלת האחורית.</p>
+  <p>"איפה היית?"</p>
+  <p>"הייתי פה. חיכיתי לך. הייתה מהומה, ונדחפתי, ואז מישהו—"</p>
+  <p>"מישהו." טדי לא הרים את הקול. הוא אף פעם לא הרים את הקול. "מי זה מישהו?"</p>
+  <p>ויויאן הסתכלה עליו. על העיניים השחורות, החכמות, שראו הכול ולא הראו כלום. על הפה הדק. היא חשבה על מעיל צבאי עם שם של מת. על חיוך שעלה רק בצד אחד.</p>
+  <p>"אף אחד," אמרה. "סתם בחור. הוא עזר לי לצאת מהבלגן."</p>
+  <p>טדי הסתכל עליה עוד רגע. ואחר כך הוא חייך, חיוך יפה, מושלם, של מי שיודע בדיוק כמה שווה כל חיוך, והושיט לה יד כדי לעזור לה להיכנס למכונית.</p>
+  <p>"תקשיבי לי טוב, ויויאן," אמר בקול רך, כשהיא כבר ישבה, על המושב מעור לבן, עם הברך המדממת. "ביום שני בעשר בבוקר את נכנסת לטלוויז'ן סיטי, ואת הנערה הכי נקייה שהם ראו אי פעם. נערה שהולכת לכנסייה ביום ראשון ומתקשרת לאמא שלה בשבת ולא יודעת איפה נמצא לורל קניון. את מבינה אותי?"</p>
+  <p>"כן."</p>
+  <p>"אז הלילה," אמר טדי ואנס, וסגר את הדלת בעדינות, "את לא היית פה."</p>
+  <p>הקדילק נסעה מערבה לאורך הסטריפ, לאט, בין השלטים הדרוסים והזכוכיות. ויויאן ישבה מאחור והסתכלה מהחלון על הגבעות, החשוכות, שמעל השדרה. על האורות הקטנים של הבתים שתלויים על המדרון. אחד מהם, היא חשבה, אחד מהאורות האלה הוא שלו.</p>
+  <p>היא לא ידעה עדיין שהשוטרים יחזרו לסטריפ גם בשבת הבאה, ובזו שאחריה, ושבחור צעיר בשם סטיבן סטילס יכתוב שיר על מה שקרה ברחוב הזה, ושהשיר הזה יתנגן בכל רדיו באמריקה לפני האביב. היא לא ידעה שבעוד שלוש שנים היא תשב על רצפה של חדר הלבשה ותשמע תאריך אחד מוושינגטון.</p>
+  <p>היא ידעה רק דבר אחד, והוא ישב לה בבטן, בדיוק מתחת לצלעות.</p>
+  <p>שהיא הולכת לחזור לקניון הזה.</p>
+</section>
+<section class="chap next" id="coming" data-title="בקרוב · בפרק הבא">
+  <div class="num">בקרוב</div>
+  <h2>בפרק הבא</h2>
+  <p><b>מבחן מצלמה.</b> יום שני בעשר בבוקר, בטלוויז'ן סיטי. מספרה בבוורלי הילס, שמלה בצבע תכלת ושלושה שירים שויוי שונאת. ופליירים על לוח מודעות בחנות תקליטים, עם כתובת של כנסייה ברחוב שמונה.</p>
+</section>
+<p class="end">תודה שקראת.</p>
+</main>
+
+<dialog id="tocd" aria-label="תוכן העניינים">
+  <div class="dh"><h3>תוכן העניינים</h3><button id="tocMark" hidden style="width:auto;font-size:15px;padding:0 12px;color:var(--red)">🔖 לסימנייה</button><button id="closeToc" aria-label="סגירה">×</button></div>
+  <ul class="toc" id="toc"><li><a href="#ch-0" data-c="ch-0"><span class="tn">פרולוג</span><span class="tt">הכמוסה הכחולה</span><span class="badge new" hidden>חדש</span><span class="badge here" hidden>את כאן</span></a></li><li><a href="#ch-1" data-c="ch-1"><span class="tn">פרק ראשון</span><span class="tt">עוצר</span><span class="badge new" hidden>חדש</span><span class="badge here" hidden>את כאן</span></a></li><li><a href="#coming" data-c="coming"><span class="tn">בקרוב</span><span class="tt">בפרק הבא</span><span class="badge new" hidden>חדש</span><span class="badge here" hidden>את כאן</span></a></li></ul>
+</dialog>
+
+<div class="toast" id="toast" hidden role="status"><span id="toastTxt"></span><button id="toastMark" hidden>🔖 לסימנייה</button><button id="toastBtn">לתחילת הספר</button></div>
+
+<script>
+{
+const K='pirchim-reader-v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}};
+const save=o=>{try{localStorage.setItem(K,JSON.stringify(Object.assign(load(),o)))}catch(e){}};
+const st=load();
+const chaps=[...document.querySelectorAll('.chap')];
+const ids=chaps.map(c=>c.id);
+const units=[];
+chaps.forEach(c=>{[...c.querySelectorAll('p,.brk,h2')].forEach((el,i)=>{el.dataset.k=c.id+':'+i;units.push(el)})});
+const bar=document.querySelector('.bar');
+const $=id=>document.getElementById(id);
+
+/* font size */
+let fs=+st.fs||19;
+const setFs=v=>{fs=Math.max(15,Math.min(26,v));document.documentElement.style.setProperty('--fs',fs+'px');save({fs})};
+setFs(fs);
+$('smaller').onclick=()=>{const u=current();setFs(fs-1);u&&jump(u,false)};
+$('bigger').onclick=()=>{const u=current();setFs(fs+1);u&&jump(u,false)};
+
+/* new chapters since last visit */
+const known=st.known||null;
+document.querySelectorAll('#toc a').forEach(a=>{
+  if(known&&!known.includes(a.dataset.c)&&a.dataset.c!=='coming')a.querySelector('.new').hidden=false;
+});
+save({known:ids});
+
+/* where am I */
+function current(){
+  const top=bar.getBoundingClientRect().bottom+8;
+  let lo=0,hi=units.length-1,ans=null;
+  while(lo<=hi){const m=(lo+hi)>>1,r=units[m].getBoundingClientRect();if(r.bottom>top){ans=units[m];hi=m-1}else lo=m+1}
+  return ans;
+}
+function jump(el,smooth){
+  const y=el.getBoundingClientRect().top+scrollY-bar.offsetHeight-16;
+  scrollTo({top:Math.max(0,y),behavior:smooth?'smooth':'auto'});
+}
+const book=$('book');
+function tick(){
+  const h=document.documentElement.scrollHeight-innerHeight;
+  $('prog').style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%';
+  if(book.getBoundingClientRect().top>bar.offsetHeight+40){$('where').textContent='כריכה';return}
+  const u=current();if(!u)return;
+  const c=u.closest('.chap');
+  $('where').textContent=c.dataset.title;
+  if(c.id!=='coming'||true)save({k:u.dataset.k,c:c.id,t:Date.now()});
+}
+let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});
+
+/* contents */
+const dlg=$('tocd');
+function openToc(){
+  const s=load();
+  document.querySelectorAll('#toc .here').forEach(b=>b.hidden=b.closest('a').dataset.c!==s.c);
+  try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}
+}
+$('openToc').onclick=openToc;$('openToc2').onclick=openToc;
+$('closeToc').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.querySelectorAll('#toc a').forEach(a=>a.onclick=e=>{e.preventDefault();dlg.close();const el=$(a.dataset.c);el&&jump(el,true);try{history.replaceState(null,'','#'+a.dataset.c)}catch(_){}});
+
+/* start buttons */
+$('begin').onclick=()=>jump(chaps[0],true);
+const target=()=>{const k=load().k;return k&&document.querySelector('[data-k="'+k+'"]')};
+if(target()){$('resume').hidden=false;$('resume').onclick=()=>{const t=target();t&&jump(t,true)}}
+
+/* toast */
+let tt;function toast(txt){$('toastTxt').textContent=txt;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
+$('toastBtn').onclick=()=>{$('toast').hidden=true;jump(chaps[0],true)};
+
+/* bookmark */
+const markEl=()=>{const m=load().m;return m&&document.querySelector('[data-k="'+m+'"]')};
+function showMark(){
+  document.querySelectorAll('.marked').forEach(e=>e.classList.remove('marked'));
+  const m=markEl();const has=!!m;
+  if(m)m.classList.add('marked');
+  ['toMark','toastMark','tocMark'].forEach(id=>$(id).hidden=!has);
+}
+const goMark=()=>{const m=markEl();if(m){try{dlg.close()}catch(e){}jump(m,true)}};
+['toMark','toastMark','tocMark'].forEach(id=>$(id).onclick=goMark);
+$('mark').onclick=()=>{
+  const u=current();if(!u||book.getBoundingClientRect().top>bar.offsetHeight+40){toast('גללי לעמוד שאת קוראת בו ואז לחצי על סימון');return}
+  save({m:u.dataset.k});showMark();
+  toast('סימנת את המקום: '+u.closest('.chap').dataset.title);
+};
+showMark();
+
+/* open: a #chapter link wins, else the saved spot */
+function openAt(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const byHash=h&&document.getElementById(h);
+  if(byHash&&byHash.classList.contains('chap')){jump(byHash,false);tick();return}
+  const t=target();
+  if(t){jump(t,false);const c=t.closest('.chap');toast('חזרת לאיפה שעצרת: '+c.dataset.title);}
+  tick();
+}
+addEventListener('hashchange',()=>{const el=document.getElementById(location.hash.slice(1));el&&el.classList.contains('chap')&&jump(el,true)});
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(openAt)}else addEventListener('load',openAt);
+}
+</script>
+</body>
+</html>
