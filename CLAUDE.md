@@ -13,3 +13,8 @@ the repo copy directly). Write any voice updates back to the repo copy, and do t
 `swipe.md` and other files the skills keep under `~/.claude/instagram/`.
 
 All Instagram output is in Hebrew.
+
+## Books
+
+Before starting or continuing any novel, read `books/BOOK-PLAYBOOK.md`: it holds the user's writing
+rules and the fixed workflow (Hebrew draft → her approval → cover → Hebrew EPUB/PDF → English translation).
