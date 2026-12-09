@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סוכן Claude בוואטסאפ</title>
+<meta name="claude:search" content="מדריך הקמה מלא בעברית לבניית סוכן Claude שמדבר בוואטסאפ דרך Kapso ו-Supabase. כולל תרשים של מסלול ההודעה, קוד מוכן להעתקה, טבלת מסד נתונים, הגדרת webhook, בדיקות, פתרון תקלות והרחבה להפקת חשבוניות באישור. בנוי כמו חוברת עבודה של סדנה עם שלבים ממוספרים וכפתורי העתקה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: מעשי, חם וברור, כמו חוברת סדנה טובה שמחזיקים ליד המחשב.
+IDEA: חוברת עבודה של משרד תכנון: שלבים מסומנים, תיבות "מה צריך" ותיבות אזהרה.
+PICTURE: תרשים גדול של מסלול ההודעה, מהטלפון דרך Kapso והפונקציה אל Claude וחזרה.
+COLOUR and TYPE: אבן #e7e4df, שחור, לבנה #c8371e, לוחות לבנים. Rubik לעברית, JetBrains Mono לקוד.
+LAYOUT: כותרת ותרשים בפס עליון, שורת קישורים לפרקים, ואז פרקים בעמודה אחת קריאה.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#141210,#eeeae4);
+--mute:light-dark(#5b554e,#a9a199);--line:light-dark(#cfc9c1,#3a3530);--brick:light-dark(#c8371e,#ec6a4f);
+--code:light-dark(#1b1916,#0f0d0c);--codeink:#efe9e1;--soft:light-dark(#f4f1ec,#1c1a17);--ok:light-dark(#1f6b45,#5cc493)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Rubik,"Heebo","Arial Hebrew",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.08;margin:0 0 16px;font-weight:800;text-wrap:balance}
+.lede{font-size:18px;color:var(--mute);margin:0 0 20px;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin:0;padding:0;list-style:none}
+.facts b{color:var(--brick)}
+.fig{position:relative;min-height:360px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--ink);scrollbar-width:thin}
+nav.scroll a{flex:none;color:var(--bg);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:4px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--brick);color:#fff;outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+main{max-width:860px;margin-inline:auto}
+section{padding-block:clamp(28px,4vw,48px);border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+h2{font-size:clamp(26px,3vw,32px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
+.step{display:inline-block;font-size:15px;font-weight:700;color:var(--brick);margin-bottom:6px}
+h3{font-size:20px;margin:28px 0 6px}
+p{margin:0 0 14px}
+ol,ul{padding-inline-start:1.3em;margin:0 0 14px}li{margin-bottom:6px}
+a{color:var(--brick)}
+.box{background:var(--panel);border:1px solid var(--line);border-inline-start:4px solid var(--ink);padding:14px 18px;border-radius:4px;margin:16px 0}
+.box.warn{border-inline-start-color:var(--brick)}
+.box.ok{border-inline-start-color:var(--ok)}
+.box b:first-child{display:block;margin-bottom:4px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.86em;background:var(--soft);border:1px solid var(--line);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+.code{position:relative;margin:14px 0 18px}
+.code pre{direction:ltr;text-align:left;background:var(--code);color:var(--codeink);margin:0;padding:18px 16px 16px;border-radius:5px;font:14px/1.6 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto;tab-size:2}
+.code .lbl{position:absolute;top:0;left:12px;transform:translateY(-55%);background:var(--brick);color:#fff;font-size:13px;padding:1px 8px;border-radius:3px;direction:ltr}
+.copy{position:absolute;top:8px;right:8px;min-height:36px;min-width:64px;font:500 14px Rubik,sans-serif;background:#3a342e;color:#fff;border:0;border-radius:4px;cursor:pointer}
+.copy:hover,.copy:focus-visible{background:var(--brick);outline:2px solid #fff;outline-offset:1px}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px;background:var(--panel);font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:start;vertical-align:top}
+th{background:var(--ink);color:var(--bg);font-weight:500}
+td.n{white-space:nowrap}
+.kv td:first-child{white-space:nowrap;font-weight:500}
+.chk{list-style:none;padding:0}.chk li{padding-inline-start:30px;position:relative}
+.chk li::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:16px;height:16px;border:2px solid var(--brick);border-radius:3px}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);text-align:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.fig{min-height:300px}}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:500}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>סוכן Claude שמדבר איתך בוואטסאפ</h1>
+    <p class="lede">מדריך הקמה מלא, צעד אחרי צעד: מספר וואטסאפ דרך Kapso, פונקציה קטנה ב-Supabase שזוכרת את השיחה, ו-Claude שעונה בסגנון שלך. בסוף יש גם הרחבה להפקת חשבוניות באישור.</p>
+    <ul class="facts">
+      <li><b>זמן:</b> כשעה וחצי</li>
+      <li><b>קוד:</b> מעתיקים ומדביקים</li>
+      <li><b>עלות התחלתית:</b> כמה דולרים בחודש</li>
+    </ul>
+  </div>
+  <div class="fig" aria-label="תרשים מסלול ההודעה"><svg id="flow" role="img" aria-label="ההודעה עוברת מהטלפון ל-Kapso, משם לפונקציה ב-Supabase, משם ל-Claude, והתשובה חוזרת באותה דרך"></svg></div>
+</div></header>
+
+<nav class="scroll" aria-label="פרקי המדריך">
+  <a href="#how">איך זה עובד</a><a href="#need">מה צריך</a><a href="#kapso">Kapso</a><a href="#claude">מפתח Claude</a><a href="#db">מסד נתונים</a><a href="#secrets">סודות</a><a href="#code">הקוד</a><a href="#webhook">חיבור webhook</a><a href="#test">בדיקה</a><a href="#persona">אישיות</a><a href="#invoices">חשבוניות</a><a href="#trouble">תקלות</a><a href="#safety">אבטחה ועלויות</a>
+</nav>
+
+<main class="band">
+
+<section id="how">
+  <h2>איך זה עובד</h2>
+  <p>כל הודעה שנשלחת למספר הוואטסאפ של הסוכן עוברת ארבע תחנות:</p>
+  <ol>
+    <li><b>וואטסאפ ו-Kapso:</b> ההודעה מגיעה למספר שמחובר ל-Kapso. ‏Kapso שולח אותה מיד, כ-webhook, לכתובת שהגדרנו.</li>
+    <li><b>הפונקציה ב-Supabase:</b> מוודאת שההודעה באמת הגיעה מ-Kapso ושהשולח הוא המספר המורשה, שומרת אותה בטבלה ושולפת את ההיסטוריה של השיחה.</li>
+    <li><b>Claude:</b> מקבל את ההוראות (האישיות של הסוכן) ואת השיחה, וכותב תשובה.</li>
+    <li><b>חזרה:</b> הפונקציה שומרת את התשובה ושולחת אותה בחזרה לוואטסאפ דרך ה-API של Kapso.</li>
+  </ol>
+  <div class="box"><b>למה דווקא כך?</b><p>הכול יושב אצלכם: הקוד, הזיכרון וההוראות. אפשר לשנות את האישיות, להוסיף יכולות או לחבר תוכנות אחרות בלי להיות תלויים בבונה בוטים חיצוני.</p></div>
+</section>
+
+<section id="need">
+  <h2>מה צריך לפני שמתחילים</h2>
+  <table class="stack">
+    <thead><tr><th>חשבון</th><th>בשביל מה</th><th>עלות</th></tr></thead>
+    <tbody>
+      <tr><td>Kapso</td><td>המספר בוואטסאפ, קבלת הודעות ושליחת תשובות</td><td>חינם עד 2,000 הודעות בחודש</td></tr>
+      <tr><td>Anthropic Console</td><td>מפתח API של Claude</td><td>לפי שימוש. לשיחה אישית יומיומית, בדרך כלל כמה דולרים בחודש</td></tr>
+      <tr><td>Supabase</td><td>הפונקציה שמריצה את הסוכן ומסד הנתונים לזיכרון</td><td>מסלול חינמי מספיק להתחלה</td></tr>
+    </tbody>
+  </table>
+  <div class="box warn"><b>חשוב: מנוי Claude הוא לא מפתח API</b><p>מנוי Pro או Max באפליקציה של Claude לא כולל שימוש ב-API. החיוב ב-Console נפרד: טוענים קרדיט ומשלמים לפי שימוש.</p></div>
+</section>
+
+<section id="kapso">
+  <span class="step">שלב 1</span>
+  <h2>מספר וואטסאפ ב-Kapso</h2>
+  <ol>
+    <li>נרשמים ב-<a href="https://kapso.com">kapso.com</a> ופותחים פרויקט.</li>
+    <li>מחברים מספר. יש שתי אפשרויות:
+      <ul>
+        <li><b>מספר הבדיקות (sandbox) של Kapso:</b> הכי מהיר. לא צריך אימות עסקי ב-Meta. מצוין לסוכן אישי שרק אתם מדברים איתו.</li>
+        <li><b>מספר משלכם:</b> מחברים דרך תהליך החיבור של Kapso ל-WhatsApp Business. המספר הזה לא יכול להיות פעיל באותו זמן באפליקציית הוואטסאפ הרגילה.</li>
+      </ul>
+    </li>
+    <li>בעמוד של המספר מעתיקים את ה-<code>phone_number_id</code>. זה מזהה מספרי ארוך, לא מספר הטלפון עצמו.</li>
+    <li>בהגדרות הפרויקט יוצרים <b>API Key</b> ושומרים אותו במקום בטוח. משתמשים בו בשלב 4.</li>
+  </ol>
+  <div class="box"><b>שמרו בצד שלושה דברים</b><ul><li><code>phone_number_id</code> של המספר ב-Kapso</li><li>מפתח ה-API של Kapso</li><li>מספר הטלפון האישי שלכם בפורמט בינלאומי בלי פלוס ובלי אפסים מובילים, למשל <code>972501234567</code></li></ul></div>
+</section>
+
+<section id="claude">
+  <span class="step">שלב 2</span>
+  <h2>מפתח API של Claude</h2>
+  <ol>
+    <li>נכנסים ל-<a href="https://console.anthropic.com">console.anthropic.com</a> ונרשמים. זה חשבון נפרד מהאפליקציה של Claude.</li>
+    <li>בתפריט Billing טוענים קרדיט. 5 עד 10 דולר מספיקים לזמן רב של שימוש אישי.</li>
+    <li>מגדירים <b>מגבלת הוצאה חודשית</b> (Limits). זו רשת ביטחון חשובה.</li>
+    <li>בתפריט API Keys יוצרים מפתח חדש ומעתיקים אותו. הוא מוצג פעם אחת בלבד.</li>
+  </ol>
+  <div class="box warn"><b>אל תדביקו מפתחות בצ'אט, במסמך או בקוד</b><p>מפתח שדלף מאפשר לכל אחד להשתמש בחשבון שלכם על חשבונכם. המפתחות נשמרים רק במסך הסודות של Supabase, בשלב 4.</p></div>
+</section>
+
+<section id="db">
+  <span class="step">שלב 3</span>
+  <h2>טבלת זיכרון ב-Supabase</h2>
+  <ol>
+    <li>נכנסים ל-<a href="https://supabase.com">supabase.com</a> ויוצרים פרויקט חדש. כדאי לבחור אזור קרוב, למשל Frankfurt.</li>
+    <li>בתפריט הצד פותחים את <b>SQL Editor</b>, מדביקים את הקוד הבא ולוחצים Run.</li>
+  </ol>
+  <div class="code" data-src="sql-schema" data-lbl="SQL"></div>
+  <p>הטבלה שומרת כל הודעה: ממי היא, מה נכתב בה ומתי. העמודה <code>wa_message_id</code> מונעת טיפול כפול באותה הודעה, למקרה ש-Kapso שולח אותה שוב.</p>
+  <div class="box ok"><b>למה RLS בלי מדיניות?</b><p>כך אף אחד מבחוץ לא יכול לקרוא או לכתוב לטבלה. רק הפונקציה, שרצה עם מפתח השירות של Supabase, ניגשת אליה.</p></div>
+</section>
+
+<section id="secrets">
+  <span class="step">שלב 4</span>
+  <h2>שמירת הסודות</h2>
+  <p>ב-Supabase נכנסים ל-<b>Edge Functions</b> ואז ל-<b>Secrets</b>, ומוסיפים את הערכים הבאים אחד אחד:</p>
+  <table class="kv stack">
+    <thead><tr><th>שם</th><th>מה מכניסים</th></tr></thead>
+    <tbody>
+      <tr><td><code>ANTHROPIC_API_KEY</code></td><td>המפתח מה-Console של Anthropic</td></tr>
+      <tr><td><code>KAPSO_API_KEY</code></td><td>מפתח ה-API של Kapso</td></tr>
+      <tr><td><code>KAPSO_PHONE_NUMBER_ID</code></td><td>ה-<code>phone_number_id</code> של המספר ב-Kapso</td></tr>
+      <tr><td><code>KAPSO_WEBHOOK_SECRET</code></td><td>סיסמה ארוכה ואקראית שאתם ממציאים, 32 תווים ומעלה. תשתמשו בה שוב בשלב 6</td></tr>
+      <tr><td><code>ALLOWED_NUMBER</code></td><td>מספר הטלפון שלכם, למשל <code>972501234567</code>. רק ממנו הסוכן יקבל הודעות</td></tr>
+    </tbody>
+  </table>
+  <p>הערכים <code>SUPABASE_URL</code> ו-<code>SUPABASE_SERVICE_ROLE_KEY</code> כבר זמינים לפונקציה אוטומטית, ולא צריך להוסיף אותם.</p>
+</section>
+
+<section id="code">
+  <span class="step">שלב 5</span>
+  <h2>הפונקציה שמריצה את הסוכן</h2>
+  <ol>
+    <li>ב-Supabase נכנסים ל-<b>Edge Functions</b> ובוחרים ליצור פונקציה חדשה דרך העורך בדפדפן (Via Editor).</li>
+    <li>קוראים לה <code>whatsapp-agent</code>.</li>
+    <li>מוחקים את הקוד לדוגמה, מדביקים את כל הקוד הבא ולוחצים Deploy.</li>
+  </ol>
+  <div class="code" data-src="ts-main" data-lbl="index.ts"></div>
+  <h3>הגדרה אחת שחייבים לשנות</h3>
+  <p>בהגדרות הפונקציה מכבים את <b>Enforce JWT verification</b> (נקרא גם Verify JWT). ‏Kapso לא שולח אסימון של Supabase, ובלי הכיבוי כל הודעה תיחסם. האבטחה נשמרת בזכות בדיקת החתימה שבקוד.</p>
+  <p>מי שעובד עם ה-CLI של Supabase יכול לפרוס כך:</p>
+  <div class="code" data-src="sh-deploy" data-lbl="Terminal"></div>
+  <p>אחרי הפריסה מעתיקים את כתובת הפונקציה. היא נראית כך: <code>https://xxxx.supabase.co/functions/v1/whatsapp-agent</code></p>
+  <h3>מה הקוד עושה, בקצרה</h3>
+  <ul>
+    <li><b>בודק חתימה:</b> כל בקשה ש-Kapso שולח חתומה עם הסיסמה מהשלב הקודם. בקשה בלי חתימה תקינה נדחית.</li>
+    <li><b>עונה מהר:</b> ‏Kapso מצפה לתשובה תוך 10 שניות, אז הפונקציה מאשרת מיד וממשיכה לעבוד ברקע.</li>
+    <li><b>מסנן שולחים:</b> הודעות ממספרים אחרים פשוט מתעלמים מהן.</li>
+    <li><b>זוכר:</b> שולף את 30 ההודעות האחרונות ושולח אותן ל-Claude עם ההודעה החדשה.</li>
+    <li><b>מחלק תשובות ארוכות:</b> וואטסאפ מגביל הודעה לכ-4,000 תווים, אז תשובה ארוכה נשלחת בכמה חלקים.</li>
+  </ul>
+</section>
+
+<section id="webhook">
+  <span class="step">שלב 6</span>
+  <h2>חיבור Kapso לפונקציה</h2>
+  <p>עכשיו אומרים ל-Kapso לשלוח כל הודעה נכנסת לפונקציה.</p>
+  <h3>דרך הדשבורד</h3>
+  <ol>
+    <li>ב-Kapso פותחים את המספר ונכנסים להגדרות ה-Webhooks שלו. זה webhook של המספר, לא של הפרויקט.</li>
+    <li>מוסיפים webhook מסוג Kapso (ברירת המחדל).</li>
+    <li>בשדה הכתובת מדביקים את כתובת הפונקציה.</li>
+    <li>בשדה ה-Secret מדביקים בדיוק את הערך של <code>KAPSO_WEBHOOK_SECRET</code>.</li>
+    <li>מסמנים רק את האירוע <code>whatsapp.message.received</code> ושומרים.</li>
+  </ol>
+  <h3>או דרך ה-API</h3>
+  <p>אם הממשק נראה אחרת, אפשר לרשום את ה-webhook בפקודה אחת. מחליפים את הערכים באותיות גדולות:</p>
+  <div class="code" data-src="sh-webhook" data-lbl="Terminal"></div>
+</section>
+
+<section id="test">
+  <span class="step">שלב 7</span>
+  <h2>בדיקה ראשונה</h2>
+  <ol>
+    <li>שולחים מהטלפון האישי הודעה למספר של הסוכן, למשל "היי, מי את?".</li>
+    <li>אחרי כמה שניות אמורה להגיע תשובה.</li>
+    <li>שולחים הודעה שנייה שמתייחסת לראשונה, כדי לבדוק שהזיכרון עובד.</li>
+  </ol>
+  <p>אם לא הגיעה תשובה, נכנסים ב-Supabase ל-<b>Edge Functions</b>, בוחרים את <code>whatsapp-agent</code> ופותחים את <b>Logs</b>. כל תקלה תופיע שם. הטבלה בפרק <a href="#trouble">תקלות</a> מסבירה את הנפוצות.</p>
+</section>
+
+<section id="persona">
+  <span class="step">שלב 8</span>
+  <h2>האישיות של הסוכן</h2>
+  <p>כל ההתנהגות של הסוכן נקבעת בטקסט אחד בראש הקוד: <code>SYSTEM_PROMPT</code>. כדי לשנות אותה, עורכים את הטקסט ופורסים שוב.</p>
+  <h3>מה כדאי לכתוב שם</h3>
+  <ul>
+    <li><b>מי הוא:</b> "את העוזרת האישית שלי לתוכן ולעסק".</li>
+    <li><b>למי הוא מדבר ואיך:</b> בלשון נקבה או זכר, רשמי או חברי, אורך תשובה מועדף.</li>
+    <li><b>מה הוא יודע עליכם:</b> תחום העסק, קהל היעד, מוצרים ומחירים.</li>
+    <li><b>קול המותג:</b> מדביקים פרופיל קול מוכן, דוגמאות לכיתובים שאהבתם ומילים שאתם אף פעם לא משתמשים בהן.</li>
+    <li><b>מה אסור לו:</b> להמציא נתונים, להבטיח בשמכם דברים, לענות בנושאים מסוימים.</li>
+  </ul>
+  <div class="code" data-src="txt-persona" data-lbl="SYSTEM_PROMPT"></div>
+  <div class="box"><b>טיפ</b><p>עדיף לתאר מה רוצים לקבל מאשר לכתוב רשימה ארוכה של איסורים. משפט כמו "תשובות קצרות, כמו הודעה מחברה" עובד טוב יותר מעשרה כללים.</p></div>
+</section>
+
+<section id="invoices">
+  <span class="step">הרחבה</span>
+  <h2>הפקת חשבוניות באישור</h2>
+  <p>אפשר לחבר את הסוכן לתוכנת החשבוניות שלכם, למשל מורנינג (חשבונית ירוקה), iCount, EZcount או סאמיט, אם היא מציעה API. התהליך נראה כך:</p>
+  <ol>
+    <li>כותבים לסוכן: "חשבונית לדנה כהן, 1,200 ש"ח, ליווי אינסטגרם לדצמבר, שולם בביט".</li>
+    <li>‏Claude מבין את הפרטים ושומר <b>טיוטה</b>. הסוכן שולח סיכום: לקוחה, סכום, תיאור ואמצעי תשלום.</li>
+    <li>רק אם עונים "מאשרת" (או "מאשר") תוך 30 דקות, הקוד עצמו מפיק את המסמך בתוכנה ושולח קישור.</li>
+  </ol>
+  <div class="box warn"><b>למה האישור נבדק בקוד ולא על ידי Claude</b><p>חשבונית היא מסמך חשבונאי רשמי. בדרך כלל אי אפשר למחוק אותה אלא רק לבטל אותה במסמך זיכוי. לכן Claude רק מנסח טיוטה, וההפקה עצמה קורית רק כשהקוד רואה אישור מפורש מהמספר המורשה. גם אם Claude יטעה, שום מסמך לא יצא בלי האישור שלכם.</p></div>
+  <h3>טבלה לטיוטות</h3>
+  <div class="code" data-src="sql-invoices" data-lbl="SQL"></div>
+  <h3>הקוד שמוסיפים לפונקציה</h3>
+  <p>זה שלד. את הפונקציה <code>issueInvoice</code> ממלאים לפי התיעוד של ה-API של תוכנת החשבוניות שלכם, ואת המפתח שלה שומרים כסוד נוסף ב-Supabase.</p>
+  <div class="code" data-src="ts-invoice" data-lbl="invoice.ts"></div>
+  <ul class="chk">
+    <li>בדקו שהמסלול שלכם בתוכנת החשבוניות כולל גישה ל-API.</li>
+    <li>התחילו בסביבת הבדיקות (sandbox) של התוכנה, אם יש לה כזו, לפני שמפיקים מסמכים אמיתיים.</li>
+    <li>ודאו שהתוכנה מטפלת במספרי הקצאה מרשות המסים גם כשמפיקים דרך ה-API.</li>
+    <li>שיעור המע"מ והגדרות העוסק נקבעים בתוכנת החשבוניות. אל תכתבו אותם בקוד.</li>
+  </ul>
+</section>
+
+<section id="trouble">
+  <h2>תקלות נפוצות</h2>
+  <table class="stack">
+    <thead><tr><th>מה רואים</th><th>הסיבה הסבירה</th><th>מה עושים</th></tr></thead>
+    <tbody>
+      <tr><td>אין תשובה, ואין שום דבר ב-Logs</td><td>ה-webhook לא רשום, או שהכתובת שגויה</td><td>בודקים את הכתובת ב-Kapso ושהאירוע <code>whatsapp.message.received</code> מסומן</td></tr>
+      <tr><td>ב-Logs מופיע 401</td><td>JWT verification עדיין פעיל</td><td>מכבים את Enforce JWT verification בהגדרות הפונקציה</td></tr>
+      <tr><td>ב-Logs מופיע bad signature</td><td>הסיסמה ב-Kapso שונה מ-<code>KAPSO_WEBHOOK_SECRET</code></td><td>מעתיקים שוב את אותו ערך בדיוק לשני המקומות, בלי רווחים</td></tr>
+      <tr><td>ב-Logs מופיע ignored sender</td><td><code>ALLOWED_NUMBER</code> לא תואם למספר השולח</td><td>כותבים את המספר עם 972, בלי פלוס, בלי אפס ובלי מקפים</td></tr>
+      <tr><td>שגיאה 401 מ-Anthropic</td><td>מפתח Claude שגוי או שנמחק</td><td>יוצרים מפתח חדש ומעדכנים את הסוד</td></tr>
+      <tr><td>שגיאה על קרדיט מ-Anthropic</td><td>נגמר הקרדיט ב-Console</td><td>טוענים קרדיט ב-Billing</td></tr>
+      <tr><td>Claude ענה, אבל התשובה לא הגיעה</td><td>מפתח Kapso או <code>phone_number_id</code> שגויים</td><td>בודקים את שני הסודות. השגיאה המלאה מ-Kapso מופיעה ב-Logs</td></tr>
+      <tr><td>אותה תשובה מגיעה פעמיים</td><td>‏Kapso שלח את ההודעה שוב, והטבלה נוצרה בלי <code>unique</code></td><td>מריצים שוב את קוד ה-SQL משלב 3</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="safety">
+  <h2>אבטחה ועלויות</h2>
+  <ul class="chk">
+    <li>הסוכן עונה רק למספר אחד (<code>ALLOWED_NUMBER</code>). אל תורידו את הבדיקה הזו, במיוחד אם הסוכן מחובר לחשבוניות או למידע עסקי.</li>
+    <li>כל המפתחות נשמרים רק ב-Secrets של Supabase.</li>
+    <li>הגדירו מגבלת הוצאה חודשית ב-Console של Anthropic.</li>
+    <li>השיחות נשמרות בטבלה שלכם. כדי לנקות את הזיכרון: <code>delete from messages;</code></li>
+    <li><b>חלון 24 השעות של וואטסאפ:</b> הסוכן יכול לענות בחופשיות עד 24 שעות מההודעה האחרונה שלכם. כדי שיפנה אליכם ביוזמתו אחרי זמן ארוך יותר, למשל לתזכורת, צריך תבנית הודעה מאושרת.</li>
+    <li><b>שליטה בעלות:</b> הקוד משתמש ב-<code>claude-opus-5-5</code> ברמת מאמץ <code>low</code>, שמתאימה לשיחה. אפשר להחליף לדגם זול יותר, כמו <code>claude-sonnet-5-5</code>, או לקצר את ההיסטוריה (<code>HISTORY_LIMIT</code>).</li>
+  </ul>
+</section>
+
+</main>
+<footer>המדריך מתאר את Kapso, Supabase ו-Claude API כפי שהם עובדים בדצמבר 2026. ממשקי ניהול משתנים מדי פעם, אבל ההיגיון נשאר זהה.</footer>
+
+<script type="text/plain" id="sql-schema">
+create table messages (
+  id            bigint generated always as identity primary key,
+  wa_message_id text unique,
+  phone         text not null,
+  role          text not null check (role in ('user', 'assistant')),
+  content       text not null,
+  created_at    timestamptz not null default now()
+);
+
+create index messages_phone_created on messages (phone, created_at desc);
+
+alter table messages enable row level security;
+</script>
+
+<script type="text/plain" id="ts-main">
+import Anthropic from "npm:@anthropic-ai/sdk";
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+// ---------- הגדרות ----------
+const MODEL = "claude-opus-5-5";
+const HISTORY_LIMIT = 30; // כמה הודעות אחרונות הסוכן זוכר
+
+const SYSTEM_PROMPT = `
+את העוזרת האישית שלי בוואטסאפ.
+את מדברת איתי בעברית, בגובה העיניים, כמו חברה חכמה שמבינה בתוכן ובעסקים.
+תשובות קצרות וברורות, כמו הודעת וואטסאפ. בלי כותרות ובלי טבלאות.
+אם חסר לך מידע, תשאלי שאלה אחת לפני שאת עונה.
+אל תמציאי עובדות, מספרים או מחירים.
+`.trim();
+
+// ---------- סודות ----------
+const env = (name: string) => {
+  const v = Deno.env.get(name);
+  if (!v) throw new Error(`Missing secret: ${name}`);
+  return v;
+};
+const KAPSO_API_KEY = env("KAPSO_API_KEY");
+const KAPSO_PHONE_NUMBER_ID = env("KAPSO_PHONE_NUMBER_ID");
+const KAPSO_WEBHOOK_SECRET = env("KAPSO_WEBHOOK_SECRET");
+const ALLOWED_NUMBER = env("ALLOWED_NUMBER");
+
+const anthropic = new Anthropic(); // קורא את ANTHROPIC_API_KEY אוטומטית
+const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"));
+const enc = new TextEncoder();
+
+// ---------- נקודת הכניסה ----------
+Deno.serve(async (req) => {
+  if (req.method !== "POST") return new Response("ok");
+
+  const raw = await req.text();
+  const signature = req.headers.get("x-webhook-signature") ?? "";
+  if (!(await validSignature(raw, signature))) {
+    console.warn("bad signature");
+    return new Response("bad signature", { status: 401 });
+  }
+
+  if (req.headers.get("x-webhook-event") !== "whatsapp.message.received") {
+    return new Response("ignored event");
+  }
+
+  const body = JSON.parse(raw);
+  const payloads = body.batch === true ? body.data : [body];
+
+  // Kapso מצפה לתשובה תוך 10 שניות: מאשרים מיד וממשיכים ברקע
+  EdgeRuntime.waitUntil(
+    Promise.all(payloads.map((p: any) => handleMessage(p).catch((e) => console.error(e)))),
+  );
+  return new Response("ok");
+});
+
+// ---------- טיפול בהודעה ----------
+async function handleMessage(payload: any) {
+  const msg = payload?.message;
+  if (!msg || msg.kapso?.direction !== "inbound") return;
+
+  const from: string = msg.from ?? payload.conversation?.phone_number ?? "";
+  if (from !== ALLOWED_NUMBER) {
+    console.warn("ignored sender");
+    return;
+  }
+
+  if (msg.type !== "text" || !msg.text?.body) {
+    await sendWhatsApp(from, "כרגע אני מבינה רק הודעות טקסט 🙂");
+    return;
+  }
+  const text: string = msg.text.body;
+
+  // שמירה. אם ההודעה כבר טופלה (Kapso שלח שוב), עוצרים כאן
+  const { error: insertError } = await db
+    .from("messages")
+    .insert({ wa_message_id: msg.id, phone: from, role: "user", content: text });
+  if (insertError) {
+    if (insertError.code === "23505") return; // כפילות
+    throw insertError;
+  }
+
+  const history = await loadHistory(from);
+  const reply = await askClaude(history);
+
+  await db.from("messages").insert({ phone: from, role: "assistant", content: reply });
+  await sendWhatsApp(from, reply);
+}
+
+// ---------- זיכרון ----------
+async function loadHistory(phone: string) {
+  const { data, error } = await db
+    .from("messages")
+    .select("role, content")
+    .eq("phone", phone)
+    .order("created_at", { ascending: false })
+    .limit(HISTORY_LIMIT);
+  if (error) throw error;
+
+  // מסדרים מהישן לחדש, ומאחדים הודעות רצופות של אותו צד
+  const merged: { role: "user" | "assistant"; content: string }[] = [];
+  for (const m of (data ?? []).reverse()) {
+    const last = merged[merged.length - 1];
+    if (last && last.role === m.role) last.content += "\n\n" + m.content;
+    else merged.push({ role: m.role, content: m.content });
+  }
+  while (merged.length && merged[0].role !== "user") merged.shift(); // השיחה חייבת להתחיל במשתמש
+  return merged;
+}
+
+// ---------- Claude ----------
+async function askClaude(messages: { role: "user" | "assistant"; content: string }[]) {
+  const response = await anthropic.beta.messages.create({
+    model: MODEL,
+    max_tokens: 4000,
+    system: SYSTEM_PROMPT,
+    output_config: { effort: "low" }, // מתאים לשיחה: מהיר וחסכוני
+    // אם הבקשה נחסמת בטעות על ידי מסנני בטיחות, היא עוברת אוטומטית לדגם חלופי
+    betas: ["server-side-fallback-2026-07-01"],
+    fallbacks: "default",
+    messages,
+  });
+
+  if (response.stop_reason === "refusal") {
+    return "לא אוכל לעזור בזה. אפשר לנסח את הבקשה אחרת?";
+  }
+  const text = response.content
+    .filter((b: any) => b.type === "text")
+    .map((b: any) => b.text)
+    .join("\n")
+    .trim();
+  return text || "משהו השתבש אצלי, אפשר לנסות שוב?";
+}
+
+// ---------- שליחה לוואטסאפ דרך Kapso ----------
+async function sendWhatsApp(to: string, text: string) {
+  for (const part of splitText(text, 3800)) {
+    const res = await fetch(
+      `https://api.kapso.ai/meta/whatsapp/v24.0/${KAPSO_PHONE_NUMBER_ID}/messages`,
+      {
+        method: "POST",
+        headers: { "X-API-Key": KAPSO_API_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messaging_product: "whatsapp",
+          recipient_type: "individual",
+          to,
+          type: "text",
+          text: { body: part },
+        }),
+      },
+    );
+    if (!res.ok) console.error("Kapso send failed", res.status, await res.text());
+  }
+}
+
+function splitText(text: string, max: number) {
+  const parts: string[] = [];
+  let rest = text;
+  while (rest.length > max) {
+    let cut = rest.lastIndexOf("\n", max);
+    if (cut < max / 2) cut = rest.lastIndexOf(" ", max);
+    if (cut < max / 2) cut = max;
+    parts.push(rest.slice(0, cut).trim());
+    rest = rest.slice(cut).trim();
+  }
+  if (rest) parts.push(rest);
+  return parts;
+}
+
+// ---------- אימות חתימה ----------
+async function validSignature(raw: string, signature: string) {
+  if (!signature) return false;
+  const key = await crypto.subtle.importKey(
+    "raw", enc.encode(KAPSO_WEBHOOK_SECRET),
+    { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
+  );
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(raw)));
+  const expected = Array.from(mac, (b) => b.toString(16).padStart(2, "0")).join("");
+  if (expected.length !== signature.length) return false;
+  let diff = 0;
+  for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ signature.charCodeAt(i);
+  return diff === 0;
+}
+</script>
+
+<script type="text/plain" id="sh-deploy">
+npx supabase login
+npx supabase link --project-ref YOUR_PROJECT_REF
+npx supabase functions new whatsapp-agent
+# מדביקים את הקוד בקובץ supabase/functions/whatsapp-agent/index.ts
+npx supabase functions deploy whatsapp-agent --no-verify-jwt
+</script>
+
+<script type="text/plain" id="sh-webhook">
+curl -X POST "https://api.kapso.ai/platform/v1/whatsapp/phone_numbers/PHONE_NUMBER_ID/webhooks" \
+  -H "X-API-Key: KAPSO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "whatsapp_webhook": {
+      "kind": "kapso",
+      "url": "https://xxxx.supabase.co/functions/v1/whatsapp-agent",
+      "events": ["whatsapp.message.received"],
+      "secret_key": "KAPSO_WEBHOOK_SECRET"
+    }
+  }'
+</script>
+
+<script type="text/plain" id="txt-persona">
+את העוזרת האישית שלי בוואטסאפ, ואת מדברת איתי בלשון נקבה.
+
+על העסק שלי:
+אני מלווה בעלות עסקים קטנים בשיווק באינסטגרם. הקהל שלי: נשים בנות 30 עד 50
+שמנהלות עסק לבד ואין להן זמן ללמוד שיווק לעומק.
+
+איך לדבר איתי:
+קצר, חם וישיר, כמו הודעה מחברה. בלי כותרות, בלי טבלאות ובלי רשימות ארוכות.
+כשאני מבקשת כיתוב או הוק, תני שלוש גרסאות שונות באמת זו מזו.
+
+קול המותג שלי:
+(כאן מדביקים פרופיל קול, דוגמאות לכיתובים שאהבתן ומילים שלא משתמשים בהן)
+
+גבולות:
+אל תמציאי נתונים, מחירים או תוצאות של לקוחות.
+אם משהו לא ברור לך, תשאלי שאלה אחת.
+</script>
+
+<script type="text/plain" id="sql-invoices">
+create table pending_invoices (
+  id          bigint generated always as identity primary key,
+  phone       text not null,
+  draft       jsonb not null,
+  status      text not null default 'pending' check (status in ('pending', 'issued', 'cancelled')),
+  created_at  timestamptz not null default now()
+);
+
+alter table pending_invoices enable row level security;
+</script>
+
+<script type="text/plain" id="ts-invoice">
+// 1. הכלי ש-Claude מקבל. הוא רק שומר טיוטה, לא מפיק כלום
+const invoiceTool = {
+  name: "draft_invoice",
+  description:
+    "שומר טיוטת חשבונית לאישור המשתמשת. השתמשי בו רק כשהמשתמשת ביקשה במפורש להפיק חשבונית " +
+    "ומסרה שם לקוח, סכום ותיאור. אם חסר פרט, שאלי עליו במקום לנחש.",
+  strict: true,
+  input_schema: {
+    type: "object",
+    additionalProperties: false,
+    required: ["client_name", "amount", "description", "payment_method", "doc_type"],
+    properties: {
+      client_name: { type: "string" },
+      client_email: { type: ["string", "null"] },
+      amount: { type: "number", description: "הסכום הכולל בשקלים, כפי שהמשתמשת כתבה" },
+      description: { type: "string" },
+      payment_method: { type: "string", enum: ["bit", "paybox", "transfer", "cash", "credit", "other"] },
+      doc_type: { type: "string", enum: ["tax_invoice_receipt", "tax_invoice", "receipt"] },
+    },
+  },
+};
+
+// 2. בתוך handleMessage, לפני הקריאה ל-Claude: האם זו הודעת אישור?
+const APPROVALS = ["מאשרת", "מאשר", "אישור", "מאושר"];
+if (APPROVALS.includes(text.trim())) {
+  const { data: draft } = await db
+    .from("pending_invoices")
+    .select("*")
+    .eq("phone", from)
+    .eq("status", "pending")
+    .gte("created_at", new Date(Date.now() - 30 * 60 * 1000).toISOString())
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (draft) {
+    const result = await issueInvoice(draft.draft); // ההפקה האמיתית, רק כאן
+    await db.from("pending_invoices").update({ status: "issued" }).eq("id", draft.id);
+    const done = `החשבונית הופקה ✅\n${result.url}`;
+    await db.from("messages").insert({ phone: from, role: "assistant", content: done });
+    await sendWhatsApp(from, done);
+    return;
+  }
+}
+
+// 3. בקריאה ל-Claude מוסיפים: tools: [invoiceTool]
+//    ואם בתשובה יש tool_use בשם draft_invoice:
+const toolUse = response.content.find((b: any) => b.type === "tool_use" && b.name === "draft_invoice");
+if (toolUse) {
+  const d = toolUse.input;
+  await db.from("pending_invoices").insert({ phone: from, draft: d });
+  const summary =
+    `טיוטת חשבונית:\n` +
+    `לקוח/ה: ${d.client_name}\n` +
+    `סכום: ${d.amount} ש"ח\n` +
+    `תיאור: ${d.description}\n` +
+    `תשלום: ${d.payment_method}\n\n` +
+    `לאישור והפקה כתבי "מאשרת" (תוקף: 30 דקות).`;
+  // שומרים בהיסטוריה רק את הטקסט, כדי שהשיחה תישאר תקינה
+  await db.from("messages").insert({ phone: from, role: "assistant", content: summary });
+  await sendWhatsApp(from, summary);
+  return;
+}
+
+// 4. ממלאים לפי התיעוד של תוכנת החשבוניות שלכם
+async function issueInvoice(draft: any): Promise<{ url: string }> {
+  // לדוגמה: מקבלים אסימון גישה, שולחים בקשת POST ליצירת מסמך
+  // עם פרטי הלקוח, שורת הפריט ואמצעי התשלום, ומחזירים את קישור ה-PDF
+  throw new Error("issueInvoice not implemented yet");
+}
+</script>
+
+<script>
+{
+  // בלוקי קוד עם כפתור העתקה
+  for (const box of document.querySelectorAll('.code')) {
+    const src = document.getElementById(box.dataset.src);
+    const text = src ? src.textContent.replace(/^\n/, '').replace(/\s+$/, '') : '';
+    const pre = document.createElement('pre');
+    const code = document.createElement('code');
+    code.style.cssText = 'background:none;border:0;padding:0;font-size:inherit';
+    code.textContent = text;
+    pre.appendChild(code);
+    const lbl = document.createElement('span');
+    lbl.className = 'lbl'; lbl.textContent = box.dataset.lbl || '';
+    const btn = document.createElement('button');
+    btn.className = 'copy'; btn.type = 'button'; btn.textContent = 'העתקה';
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'הועתק'; }
+      catch (e) {
+        const r = document.createRange(); r.selectNodeContents(code);
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = 'סומן, Ctrl+C';
+      }
+      setTimeout(() => { btn.textContent = 'העתקה'; }, 1800);
+    });
+    box.append(lbl, pre, btn);
+  }
+
+  // תרשים מסלול ההודעה
+  const svg = document.getElementById('flow');
+  const nodes = [
+    { t: 'הטלפון שלך', s: 'וואטסאפ', icon: 'phone' },
+    { t: 'Kapso', s: 'המספר וה-webhook', icon: 'hub' },
+    { t: 'Supabase', s: 'פונקציה וזיכרון', icon: 'db' },
+    { t: 'Claude', s: 'כותב תשובה', icon: 'spark' },
+  ];
+  const icon = (k, x, y, c) => {
+    if (k === 'phone') return `<rect x="${x-11}" y="${y-18}" width="22" height="36" rx="4" style="fill:none;stroke:${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y+12}" r="2" style="fill:${c}"/>`;
+    if (k === 'hub') return `<circle cx="${x}" cy="${y}" r="7" style="fill:${c}"/><circle cx="${x}" cy="${y}" r="16" style="fill:none;stroke:${c}" stroke-width="2.5"/>`;
+    if (k === 'db') return `<ellipse cx="${x}" cy="${y-11}" rx="15" ry="5" style="fill:none;stroke:${c}" stroke-width="2.5"/><path d="M${x-15} ${y-11}v22c0 3 7 5 15 5s15-2 15-5v-22M${x-15} ${y}c0 3 7 5 15 5s15-2 15-5" style="fill:none;stroke:${c}" stroke-width="2.5"/>`;
+    return `<path d="M${x} ${y-18}L${x+5} ${y-5}L${x+18} ${y}L${x+5} ${y+5}L${x} ${y+18}L${x-5} ${y+5}L${x-18} ${y}L${x-5} ${y-5}Z" style="fill:${c}"/>`;
+  };
+  const draw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight;
+    if (!W || !H) return;
+    const ink = 'var(--ink)', brick = 'var(--brick)', panel = 'var(--bg)';
+    const narrow = W < 520;
+    const n = nodes.length, pad = narrow ? 14 : 26;
+    const gap = narrow ? 10 : 18;
+    const bw = (W - pad * 2 - gap * (n - 1)) / n, bh = narrow ? 104 : 122;
+    const y0 = H * 0.5 - bh / 2;
+    let out = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${brick}"/></marker><marker id="ai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${ink}"/></marker></defs>`;
+    // סדר מימין לשמאל
+    const xs = nodes.map((_, i) => W - pad - bw * (i + 1) - gap * i);
+    nodes.forEach((nd, i) => {
+      const x = xs[i], cx = x + bw / 2, last = i === n - 1;
+      out += `<rect x="${x}" y="${y0}" width="${bw}" height="${bh}" rx="6" style="fill:${last ? brick : panel};stroke:${ink}" stroke-width="1.5"/>`;
+      out += icon(nd.icon, cx, y0 + (narrow ? 30 : 36), last ? '#fff' : ink);
+      out += `<text x="${cx}" y="${y0 + (narrow ? 70 : 82)}" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" font-size="${narrow ? 13 : 16}" style="fill:${last ? '#fff' : ink}">${nd.t}</text>`;
+      if (!narrow) out += `<text x="${cx}" y="${y0 + 104}" text-anchor="middle" font-family="Rubik,sans-serif" font-size="13" style="fill:${last ? '#fff' : ink}" opacity=".8">${nd.s}</text>`;
+    });
+    // חיצים: הלוך למעלה, חזור למטה
+    for (let i = 0; i < n - 1; i++) {
+      const a = xs[i], b = xs[i + 1] + bw;
+      const yt = y0 - (narrow ? 26 : 34), yb = y0 + bh + (narrow ? 26 : 34);
+      const ca = a + bw * 0.3, cb = b - bw * 0.3;
+      out += `<path d="M${ca} ${y0 - 4}C${ca} ${yt} ${cb} ${yt} ${cb} ${y0 - 6}" style="fill:none;stroke:${brick}" stroke-width="2.5" marker-end="url(#ah)"/>`;
+      out += `<path d="M${cb} ${y0 + bh + 4}C${cb} ${yb} ${ca} ${yb} ${ca} ${y0 + bh + 6}" style="fill:none;stroke:${ink}" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#ai)"/>`;
+    }
+    const fs = narrow ? 12 : 14;
+    out += `<text x="${W - pad}" y="${y0 - (narrow ? 44 : 56)}" text-anchor="start" font-family="Rubik,sans-serif" font-size="${fs}" style="fill:${brick}" font-weight="700">ההודעה שלך</text>`;
+    out += `<text x="${W - pad}" y="${y0 + bh + (narrow ? 54 : 66)}" text-anchor="start" font-family="Rubik,sans-serif" font-size="${fs}" style="fill:${ink}" font-weight="700">התשובה חוזרת</text>`;
+    svg.innerHTML = out;
+  };
+  const flowObserver = new ResizeObserver(draw);
+  flowObserver.observe(svg);
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+}
+</script>
+</body>
+</html>
