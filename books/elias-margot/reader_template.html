@@ -53,6 +53,9 @@ main{max-width:680px;margin:0 auto;padding:10px max(5vw,18px) 120px}
 .chap p.first::first-letter{font-family:"Suez One",serif;font-size:2.6em;float:right;line-height:.95;margin-inline-end:8px;color:var(--red)}
 .chap .brk{text-align:center;color:var(--soft);letter-spacing:.5em;margin:26px 0}
 .fin{text-align:center;font-family:"Suez One",serif;font-size:1.3em;letter-spacing:.3em;margin:2.5em 0 1em}
+.chap .copy{display:block;margin:-20px auto 30px;min-height:40px;padding:0 16px;border:1px solid var(--line);background:none;border-radius:10px;font-size:14px;color:var(--soft)}
+.chap .copy:hover{color:var(--red);border-color:var(--red)}
+.chap .copy.end{margin:34px auto 0}
 .chap.next{margin-top:60px;padding:28px 24px;border:1px solid var(--line);border-radius:16px}
 .chap.next p{text-indent:0;text-align:start;margin-bottom:12px}
 .chap.next b{color:var(--red)}
@@ -222,6 +225,28 @@ $('mark').onclick=()=>{
   toast('סימנת את המקום: '+u.closest('.chap').dataset.title);
 };
 showMark();
+
+
+/* copy a chapter */
+function chapText(c){
+  const out=[];
+  c.querySelectorAll('.num,h2,.when,p,.brk').forEach(el=>{
+    const t=el.textContent.replace(/\s+/g,' ').trim();if(t)out.push(t);
+  });
+  return out.join('\n\n')+'\n';
+}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;opacity:0';
+  document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  ta.remove();return ok;
+}
+chaps.filter(c=>!c.classList.contains('next')).forEach(c=>{
+  const mk=end=>{const b=document.createElement('button');b.type='button';b.className='copy'+(end?' end':'');
+    b.textContent='📋 העתקת הפרק';b.setAttribute('aria-label','העתקת הפרק: '+c.dataset.title);
+    b.onclick=async()=>{const ok=await copyText(chapText(c));toast(ok?'הפרק הועתק: '+c.dataset.title:'לא הצלחתי להעתיק, נסי שוב')};return b};
+  const w=c.querySelector('.when')||c.querySelector('h2');w.after(mk(false));c.append(mk(true));
+});
 
 /* open: a #chapter link wins, else the saved spot */
 function openAt(){
