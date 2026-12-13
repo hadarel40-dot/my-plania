@@ -222,81 +222,91 @@ def dihi():
 
 # ---------------------------------------------------------------- Flowers in the Barrel
 def flowers():
+    """Cinematic close-ups cut from the cover, then the cover and the Amazon card.
+    0-3.6s the microphone, her hair in the wind / 3.6-7.2s him under the Hollywood
+    sign / 7.2s on: the whole cover, NOW ON AMAZON."""
     rng = np.random.default_rng(5); random.seed(5)
-    DUR = 14.0; N = int(DUR * FPS)
+    DUR = 13.0; N = int(DUR * FPS)
     src = Image.open('/home/user/my-plania/books/pirchim-bakane/store/covers/cover-en.jpg').convert('RGB')
-    CW_, CH_ = 1080, 1620          # the cover window inside the 9:16 frame
-    s = CH_ / src.height; SW, SH = int(src.width * s), int(src.height * s)
+    s = 1.8; SW, SH = int(src.width * s), int(src.height * s)
     rgb = np.asarray(src.resize((SW, SH), Image.LANCZOS)).astype(np.float32)
     mall = np.asarray(Image.open(A + 'fl_mask_all.png').convert('L')).copy()
     mman = np.asarray(Image.open(A + 'fl_mask_man.png').convert('L')).copy()
     h0, w0 = mall.shape; yy0, xx0 = np.mgrid[0:h0, 0:w0]
-    mall[(xx0 > 620) | (yy0 > 1325) | ((xx0 > 300) & (yy0 < 230))] = 0      # woman only, no title letters
-    mman[(xx0 < 630) | (yy0 > 1255)] = 0                                     # man only, no daisy
-    mw = cv2.GaussianBlur(cv2.resize(mall, (SW, SH)), (0, 0), 1.2)
-    mm = cv2.GaussianBlur(cv2.resize(mman, (SW, SH)), (0, 0), 1.2)
+    mall[(xx0 > 620) | (yy0 > 1325) | ((xx0 > 300) & (yy0 < 230))] = 0
+    mman[(xx0 < 630) | (yy0 > 1255)] = 0
+    mw = cv2.GaussianBlur(cv2.resize(mall, (SW, SH)), (0, 0), 1.5)
+    mm = cv2.GaussianBlur(cv2.resize(mman, (SW, SH)), (0, 0), 1.5)
     wom = Layer(rgb, mw); man = Layer(rgb, mm)
-    bg = inpaint(inpaint(rgb, mm, 13), mw, 9)
+    bg = inpaint(inpaint(rgb, mm, 17), mw, 13)
     yy, xx = np.mgrid[0:SH, 0:SW].astype(np.float32)
-    # hair mask on the woman: saturated, mid-dark, warm; not the face
     hsv = cv2.cvtColor(rgb.astype(np.uint8), cv2.COLOR_RGB2HSV).astype(np.float32)
-    hair = ((hsv[..., 1] > 95) & (hsv[..., 2] < 200) & ((hsv[..., 0] < 22) | (hsv[..., 0] > 170))).astype(np.float32)
+    hair = ((hsv[..., 1] > 90) & (hsv[..., 2] < 205) & ((hsv[..., 0] < 22) | (hsv[..., 0] > 170))).astype(np.float32)
     hair *= (xx > 0.16 * SW) * (yy > 0.12 * SH)
-    hair = cv2.GaussianBlur(hair, (0, 0), 9) * (mw / 255.0)
-    grow = np.clip((yy / SH - 0.15) / 0.6, 0, 1)                 # the ends move more than the roots
+    hair = cv2.GaussianBlur(hair, (0, 0), 12) * (mw / 255.0)
+    grow = np.clip((yy / SH - 0.12) / 0.55, 0, 1) ** 1.3
     dais = (np.clip((xx / SW - 0.68) / 0.08, 0, 1) * np.clip((yy / SH - 0.8) / 0.05, 0, 1))
-    motes = [[random.uniform(0, W), random.uniform(0, H), random.uniform(2, 6), random.uniform(12, 40),
-              random.uniform(0, 6.28), random.randint(50, 140)] for _ in range(70)]
-    HOOK1 = text_layer([("Hollywood, 1960s.", ITAL(100), 700, 0, CREAM)])
-    HOOK2 = text_layer([("A love they were", SERIF(86, 500), 860, 2, CREAM), ("never allowed.", SERIF(86, 500), 960, 2, CREAM)])
+    motes = [[random.uniform(0, W), random.uniform(0, H), random.uniform(2, 7), random.uniform(15, 45),
+              random.uniform(0, 6.28), random.randint(60, 150)] for _ in range(80)]
+    grain = [rng.normal(0, 7, (H // 2, W // 2)).astype(np.float32) for _ in range(6)]
+    vy, vx = np.mgrid[0:H, 0:W].astype(np.float32)
+    vign = (1 - 0.45 * np.clip(((vx / W - .5) ** 2 + (vy / H - .5) ** 2) * 2.2, 0, 1))[..., None]
+    # shots in cover pixels (1024 x 1536): centre and window height, start -> end
+    shots = [(0.0, 3.6, (213, 965, 760), (200, 960, 700)),
+             (3.6, 7.2, (810, 970, 740), (810, 950, 680))]
+    HOOK1 = text_layer([("Hollywood, 1960s.", ITAL(108), 1300, 0, CREAM)])
+    HOOK2 = text_layer([("A love they were", SERIF(90, 500), 1230, 2, CREAM), ("never allowed.", SERIF(90, 500), 1335, 2, CREAM)])
     cover = src
     fd = A + 'r_flowers'; shutil.rmtree(fd, ignore_errors=True); os.makedirs(fd)
-    for i in (TEST or range(N)):
-        t = i / FPS
+
+    def scene(t):
         b = bg.copy()
-        # daisies sway in the breeze
-        dx = (3.5 * np.sin(2 * math.pi * t / 2.6 + xx * 0.03 + yy * 0.01) * dais).astype(np.float32)
-        b = cv2.remap(b, (xx + dx).astype(np.float32), yy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-        canvas = b
-        # the man in the distance: breathing, a slight sway
-        place(canvas, man, ang=0.4 * math.sin(2 * math.pi * t / 6), scy=1 + 0.006 * math.sin(2 * math.pi * t / 3.8),
-              dx=-6 * ease(t / 10))
-        # the woman: hair moves in the wind, she breathes; foreground parallax
-        wave = (np.sin(2 * math.pi * t / 3.2 - yy * 0.012) * 7 + np.sin(2 * math.pi * t / 1.9 - yy * 0.02) * 2.5)
-        hx = (wave * hair * grow).astype(np.float32); hy = (np.sin(2 * math.pi * t / 2.7 + xx * 0.01) * 2 * hair * grow).astype(np.float32)
+        dx = (5 * np.sin(2 * math.pi * t / 2.6 + xx * 0.02 + yy * 0.007) * dais).astype(np.float32)
+        b = cv2.remap(b, xx + dx, yy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        place(b, man, ang=0.6 * math.sin(2 * math.pi * t / 5), scy=1 + 0.008 * math.sin(2 * math.pi * t / 3.6),
+              dx=-10 * ease(t / 7))
+        wave = np.sin(2 * math.pi * t / 3.0 - yy * 0.008) * 16 + np.sin(2 * math.pi * t / 1.7 - yy * 0.015) * 5
+        hx = (wave * hair * grow).astype(np.float32)
+        hy = (np.sin(2 * math.pi * t / 2.4 + xx * 0.008) * 4 * hair * grow).astype(np.float32)
         wr = cv2.remap(wom.rgb, xx - hx, yy - hy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         wa = cv2.remap(wom.a, xx - hx, yy - hy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
-        k = ease(t / 9.5)
-        place(canvas, wom, sc=1 + 0.012 * k, scy=1 + 0.012 * k + 0.004 * math.sin(2 * math.pi * t / 4.2),
-              dx=-18 * k, rgb=wr, alpha=wa)
-        # golden light: a slow warm leak sweeping across, gentle shimmer
-        lk = (0.5 + 0.5 * math.sin(t * 0.6)) * 0.22
-        leak = np.exp(-(((xx - SW * (0.2 + 0.6 * (t / DUR))) ** 2) / (2 * (SW * 0.25) ** 2)))[..., None]
-        canvas = canvas + leak * lk * np.array([255, 170, 80], np.float32) * 0.6
-        canvas *= 1 + 0.02 * math.sin(2 * math.pi * t * 1.3)
-        win = view(canvas, SW / 2, SH / 2 - 8 * k, 1.0 + 0.04 * k, CW_, CH_)
-        # 9:16 frame: blurred cover above and below the window
-        full = cv2.resize(cv2.GaussianBlur(cv2.resize(win, (CW_ // 10, CH_ // 10)), (0, 0), 2), (W, H)) * 0.35
-        full[150:150 + CH_] = win
-        im = Image.fromarray(np.clip(full, 0, 255).astype(np.uint8)).convert('RGBA')
+        place(b, wom, scy=1 + 0.005 * math.sin(2 * math.pi * t / 4.2), dx=-14 * ease(t / 7), rgb=wr, alpha=wa)
+        leak = np.exp(-(((xx - SW * (0.1 + 0.8 * t / DUR)) ** 2) / (2 * (SW * 0.22) ** 2)))[..., None]
+        return b + leak * (0.12 + 0.1 * math.sin(t * .7)) * np.array([255, 165, 70], np.float32) * 0.6
+
+    def shot(canvas, t, sh):
+        t0, t1, a, b = sh; k = ease((t - t0) / (t1 - t0 + 0.5))
+        cx, cy, vh = [(a[j] + (b[j] - a[j]) * k) * s for j in range(3)]
+        return view(canvas, cx, cy, SH / vh, W, H)
+
+    for i in (TEST or range(N)):
+        t = i / FPS
+        canvas = scene(t)
+        if t < 7.2:
+            cur = 0 if t < 3.6 else 1
+            fr = shot(canvas, t, shots[cur])
+            if cur == 0 and t > 3.3:                      # dissolve into the second shot
+                m = ease((t - 3.3) / 0.3); fr = fr * (1 - m) + shot(canvas, t, shots[1]) * m
+        else:
+            fr = shot(canvas, t, shots[1])
+        fr = fr * vign + cv2.resize(grain[i % 6], (W, H))[..., None]
+        im = Image.fromarray(np.clip(fr, 0, 255).astype(np.uint8)).convert('RGBA')
         ml = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dm = ImageDraw.Draw(ml)
         for x0, y0, r, sp, ph, al in motes:
-            y = (y0 - sp * t) % H; x = x0 + 18 * math.sin(t * 0.7 + ph)
+            y = (y0 - sp * t) % H; x = x0 + 20 * math.sin(t * 0.7 + ph)
             dm.ellipse([x - r, y - r, x + r, y + r], fill=(255, 225, 170, al))
-        im.alpha_composite(ml.filter(ImageFilter.GaussianBlur(1.6)))
-        dim = 0.55 * (1 - ease((t - 3.2) / 0.9))
-        if dim > 0: im.alpha_composite(Image.new('RGBA', (W, H), (20, 12, 6, int(255 * dim))))
-        put(im, HOOK1, ease((t - 0.3) / 0.6) * (1 - ease((t - 3.0) / 0.5)))
-        put(im, HOOK2, ease((t - 1.2) / 0.6) * (1 - ease((t - 3.0) / 0.5)))
+        im.alpha_composite(ml.filter(ImageFilter.GaussianBlur(2)))
+        put(im, HOOK1, ease((t - 0.4) / 0.7) * (1 - ease((t - 3.1) / 0.4)))
+        put(im, HOOK2, ease((t - 4.0) / 0.7) * (1 - ease((t - 6.8) / 0.4)))
         rgbf = np.asarray(im.convert('RGB')).astype(np.float32)
-        if t >= 9.6:
-            im = end_card(rgbf, cover, 9.6, t, [(AMAZON, 0.7), (LINK, 1.4)])
-        fb = ease(t / 0.5) * (1 - ease((t - (DUR - 0.5)) / 0.5))
+        if t >= 7.0:
+            im = end_card(rgbf, cover, 7.0, t, [(AMAZON, 1.1), (LINK, 1.8)])
+        fb = ease(t / 0.4) * (1 - ease((t - (DUR - 0.5)) / 0.5))
         out = np.asarray(im.convert('RGB')).astype(np.float32) * fb
         Image.fromarray(out.astype(np.uint8)).save(f'{fd}/{i:04d}.jpg', quality=93)
     if TEST: return
     out = OUT + 'reel5-flowers-amazon.mp4'; encode(fd, out)
-    Image.open(f'{fd}/{int(12 * FPS):04d}.jpg').save(OUT + 'reel5-flowers-amazon-cover.jpg', quality=92)
+    Image.open(f'{fd}/{int(11 * FPS):04d}.jpg').save(OUT + 'reel5-flowers-amazon-cover.jpg', quality=92)
     print(out)
 
 
