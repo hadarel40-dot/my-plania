@@ -185,3 +185,35 @@ Comment 🌼 if you'd have forgiven her
 
 #historicalromance #romancebooks #bookstagram
 ```
+
+---
+
+## ריל 4 + 5: Now on Amazon (הדמויות זזות)
+
+נבנו עם `amazon_reels.py`: הדמויות נגזרות מהכריכה ומונפשות בשכבות (פרלקסה, נשימה, צעד, שיער ופרחים ברוח, אור, ערפל, גשם).
+כל ריל 14 שניות, בלי סאונד. מוסיפים מוזיקה מתוך אינסטגרם בזמן ההעלאה.
+
+- `reel4-dont-invite-him-in-amazon.mp4`: Some doors / should stay closed. → הכותרת → NOW ON AMAZON / Link in bio
+- `reel5-flowers-amazon.mp4`: Hollywood, 1960s. / A love they were never allowed. → הכריכה → NOW ON AMAZON / Link in bio
+
+**Caption, Don't Invite Him In:**
+
+```
+Some doors should stay closed. She opened it anyway.
+
+Don't Invite Him In is out now on Amazon. 🕯️
+Link in bio.
+
+#thrillerbooks #booktok #newrelease
+```
+
+**Caption, Flowers in the Barrel:**
+
+```
+Hollywood, 1960s. A love they were never allowed.
+
+Flowers in the Barrel is out now on Amazon. 🌼
+Link in bio.
+
+#romancebooks #booktok #newrelease
+```
