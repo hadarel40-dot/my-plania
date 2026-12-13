@@ -2,7 +2,7 @@ import numpy as np, os, subprocess, shutil, math, random
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 S='/tmp/claude-0/s/982989681100/scratchpad/'
 OUTDIR='/home/user/my-plania/books/dont-invite-him-in/store/covers/'
-W,H,FPS,DUR=1080,1728,24,12
+W,H,FPS,DUR=1080,1728,24,14
 N=FPS*DUR
 rng=np.random.default_rng(7); random.seed(7)
 art=Image.open(OUTDIR+'5-real-art-clean.png').convert('RGB').resize((W,H),Image.LANCZOS)
@@ -48,10 +48,12 @@ def textlayer(items):
             ds.text((x+3,y+5),c,font=f,fill=(0,0,0,220)); d.text((x,y),c,font=f,fill=CREAM+(255,)); x+=d.textlength(c,font=f)+track
     sh=sh.filter(ImageFilter.GaussianBlur(7)); sh.alpha_composite(lay); return sh
 T1=textlayer([("DON’T",FT,55,4),("invite him",FI,205,0),("IN",FT,262,4)])
-T2=textlayer([("A Novel",FN,1508,0),("EMBER",FE,1585,14)])
-ImageDraw.Draw(T2).line([(500,1500),(580,1500)],fill=(170,40,35,255),width=3)
+T2=textlayer([("A Novel",FN,1418,0),("EMBER",FE,1492,14)])
+FA=font('CormorantGaramond[wght].ttf',44,700)
+T3=textlayer([("NOW ON AMAZON",FA,1612,9)])
+ImageDraw.Draw(T2).line([(500,1410),(580,1410)],fill=(170,40,35,255),width=3)
 def ease(t): t=max(0,min(1,t)); return t*t*(3-2*t)
-fd=S+'anim/f'; shutil.rmtree(fd,ignore_errors=True); os.makedirs(fd)
+fd=S+'anim/f2'; shutil.rmtree(fd,ignore_errors=True); os.makedirs(fd)
 for i in range(N):
     t=i/FPS; f=flicker(t)
     img=A*(1+(f-1)*1.6*warm[...,None])
@@ -85,6 +87,9 @@ for i in range(N):
     a1=ease((t-2.2)/1.8); a2=ease((t-4.6)/1.5)
     if a1>0:
         tl=T1.copy(); tl.putalpha(tl.getchannel('A').point(lambda p:int(p*a1))); im.alpha_composite(tl)
+    a3=ease((t-7.0)/1.2)
+    if a3>0:
+        tl=T3.copy(); tl.putalpha(tl.getchannel('A').point(lambda p:int(p*a3))); im.alpha_composite(tl)
     if a2>0:
         tl=T2.copy(); tl.putalpha(tl.getchannel('A').point(lambda p:int(p*a2))); im.alpha_composite(tl)
     im=im.convert('RGB')
