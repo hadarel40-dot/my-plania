@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Assistant:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#E5D9CF;--wine:#5D1519;--rose:#C9A0A4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Assistant',sans-serif}
+#flyer{width:1080px;height:1350px;background:var(--wine);color:var(--cream);position:relative;overflow:hidden;text-align:center}
+b{font-weight:800}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+.photo{position:absolute;inset:0;background:url(laptop-photo.jpg) 50% 40%/cover no-repeat;opacity:.22;filter:grayscale(.3)}
+.photo:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(93,21,25,.2),rgba(93,21,25,.9) 75%)}
+.z{position:relative}
+
+.head{display:flex;justify-content:space-between;align-items:center;padding:36px 70px 0}
+.bsd{font-size:22px;font-weight:700}
+.logo{width:170px}
+.tag{display:inline-block;margin-top:14px;border:3px solid var(--cream);padding:5px 20px;font-weight:800;font-size:25px;border-radius:6px}
+
+.start{display:inline-block;margin-top:40px;background:var(--cream);color:var(--wine);font-weight:800;font-size:30px;padding:8px 26px;border-radius:40px;transform:rotate(-3deg)}
+h1{font-family:'Suez One',serif;font-weight:400;font-size:168px;line-height:1;margin-top:30px;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+.hl{display:inline-block;background:var(--cream);color:var(--wine);padding:0 40px 22px;margin-top:14px;border-radius:14px;transform:rotate(-2deg);text-shadow:none;box-shadow:10px 12px 0 rgba(0,0,0,.25)}
+h2{font-family:'Suez One',serif;font-weight:400;font-size:56px;line-height:1.1;margin-top:34px;color:var(--rose)}
+.sw{display:block;width:520px;height:40px;margin:6px auto 0}
+.note{font-size:30px;font-weight:600;margin-top:12px}
+
+.chips{display:flex;justify-content:center;gap:14px;margin-top:34px}
+.chip{border:2px solid rgba(229,217,207,.5);border-radius:40px;padding:8px 22px;font-size:25px;font-weight:700}
+
+.ticket{position:absolute;left:70px;right:70px;bottom:50px;background:var(--cream);color:var(--wine);border-radius:18px;padding:26px 40px 24px}
+.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:var(--wine)}
+.ticket:before{right:-22px}.ticket:after{left:-22px}
+.inner{border:2px dashed rgba(93,21,25,.35);border-radius:10px;padding:16px 20px}
+.t1{font-family:'Suez One',serif;font-size:38px;line-height:1.15}
+.t2{font-size:26px;font-weight:700;margin-top:6px}
+.sep{opacity:.45;margin:0 10px}
+.t3{font-family:'Suez One',serif;font-size:32px;margin-top:10px}
+</style>
+</head>
+<body>
+<section id="flyer">
+  <div class="photo"></div>
+  <div class="z">
+    <div class="head"><span class="bsd">בס"ד</span><img class="logo" src="logo-cream.png" alt="Plania's"></div>
+    <span class="tag">קורס AI לבעלות עסקים</span><br>
+    <span class="start">מתחילות ביום שלישי, 15.12</span>
+    <h1>הזדמנות<br><span class="hl">אחרונה</span></h1>
+    <h2>במחיר של המחזור הראשון</h2>
+    <svg class="sw" viewBox="0 0 560 46"><path d="M6 34 C140 18 320 10 552 14 M60 40 C210 28 380 24 520 26" fill="none" stroke="#E5D9CF" stroke-width="5" stroke-linecap="round"/></svg>
+    <p class="note">המחיר הזה נשאר <b>רק למחזור 1</b>.</p>
+    <div class="chips"><span class="chip">Claude מוכן לעבודה</span><span class="chip">אתר ראשון לעסק</span><span class="chip">קרוסלה וסרטון</span></div>
+  </div>
+
+  <div class="ticket"><div class="inner">
+    <div class="t1">מחזור 1 · שלישי 15.12 ו-22.12 · 18:00 עד 21:00</div>
+    <div class="t2">מרכז קליקה, איתמר<span class="sep">·</span>קבוצה של 6<span class="sep">·</span>כולל ארוחת ערב<span class="sep">·</span>4 תשלומים</div>
+    <div class="t3">לפרטים: <span class="ltr">053-9306048</span><span class="sep">|</span>ההרשמה בקישור המצורף</div>
+  </div></div>
+</section>
+</body>
+</html>
