@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ככה Claude מתחיל להכיר את העסק שלך</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b2133'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23e9a27a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2b2133; --ink-soft:#5a4d62; --paper:#f6efe6;
+    --accent:#e9a27a; --accent-deep:#c8704a;
+    --r-sm:6px; --r-md:12px;
+    --display:"Frank Ruhl Libre","David",serif;
+    --body:"Assistant","Arial Hebrew",system-ui,sans-serif;
+    --ease:cubic-bezier(.22,.8,.24,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+  .top{position:fixed;inset-block-start:0;inset-inline:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,4vw,48px);pointer-events:none;transition:color .4s var(--ease)}
+  .brand{font-family:var(--display);font-weight:700;font-size:20px;pointer-events:auto;color:inherit;text-decoration:none}
+  .brand span{color:var(--accent-deep)}
+  .top a.cta-mini{pointer-events:auto;font-weight:600;font-size:14px;color:inherit;text-decoration:none;border:1px solid currentColor;padding:8px 14px;border-radius:var(--r-sm);transition:background .25s var(--ease),color .25s var(--ease)}
+  .top a.cta-mini:hover{background:var(--ink);color:var(--paper)}
+  .top.dark{color:var(--paper)}
+  .top.dark a.cta-mini:hover{background:var(--paper);color:var(--ink)}
+
+  .scrolly{position:relative;height:700vh}
+  .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr 1.15fr;align-items:center}
+  .bg{position:absolute;inset:0;z-index:0}
+  .bignum{position:absolute;inset-inline-end:2vw;inset-block-end:-6vh;font-family:var(--display);font-weight:900;font-size:clamp(180px,30vw,480px);line-height:1;color:transparent;-webkit-text-stroke:2px rgba(43,33,51,.13);z-index:2;pointer-events:none;user-select:none;direction:ltr}
+  .bignum span{position:absolute;inset-inline-end:0;bottom:0;opacity:0;transform:translateY(40px);transition:opacity .5s var(--ease),transform .7s var(--ease)}
+  .bignum span.on{opacity:1;transform:none}
+  .stage.dark{color:var(--paper)}
+  .stage.dark .bignum{-webkit-text-stroke-color:rgba(246,239,230,.13)}
+
+  .copy{position:relative;z-index:5;height:100%;display:flex;align-items:center}
+  .panel{position:absolute;inset-inline:clamp(24px,6vw,96px);max-width:460px;opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease);pointer-events:none}
+  .panel.on{opacity:1;transform:none;pointer-events:auto}
+  .kicker{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--accent-deep);margin-bottom:18px}
+  .kicker i{display:block;width:28px;height:1px;background:currentColor}
+  .stage.dark .kicker{color:var(--accent)}
+  .panel h1,.panel h2{font-family:var(--display);font-weight:700;line-height:1.08;letter-spacing:-.01em}
+  .panel h1{font-size:clamp(40px,5.2vw,76px)}
+  .panel h2{font-size:clamp(34px,4vw,58px)}
+  .panel p{margin-top:20px;font-size:clamp(17px,1.35vw,20px);line-height:1.65;color:var(--ink-soft);max-width:40ch}
+  .stage.dark .panel p{color:rgba(246,239,230,.78)}
+  .hint{margin-top:34px;display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink-soft)}
+  .hint svg{animation:nudge 1.8s var(--ease) infinite}
+  @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+  .rail{position:absolute;z-index:6;inset-inline-start:clamp(24px,6vw,96px);inset-block-end:36px;display:flex;gap:22px;font-size:13px;font-weight:700}
+  .rail div{display:flex;flex-direction:column;gap:8px;opacity:.4;transition:opacity .4s var(--ease)}
+  .rail div.on{opacity:1}
+  .rail b{display:block;width:56px;height:2px;background:currentColor;opacity:.25;position:relative;overflow:hidden}
+  .rail b i{position:absolute;inset-block:0;inset-inline-start:0;background:currentColor;width:0}
+
+  .scene{position:relative;height:100%;width:100%}
+  .gl{position:absolute;inset:0;z-index:1}
+  .gl canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .loading{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--ink-soft);transition:opacity .5s}
+
+  .final{position:relative;background:var(--ink);color:var(--paper);padding:clamp(96px,16vh,180px) clamp(24px,6vw,96px);text-align:center}
+  .final h2{font-family:var(--display);font-weight:700;font-size:clamp(38px,6vw,84px);line-height:1.05;max-width:14ch;margin-inline:auto}
+  .final p{margin:22px auto 0;max-width:42ch;font-size:clamp(17px,1.4vw,20px);line-height:1.65;color:rgba(246,239,230,.75)}
+  .final a.btn{display:inline-block;margin-top:40px;background:var(--accent);color:var(--ink);font-weight:700;font-size:18px;padding:16px 30px;border-radius:var(--r-sm);text-decoration:none;transition:transform .25s var(--ease),background .25s var(--ease)}
+  .final a.btn:hover{transform:translateY(-2px);background:#f0b68f}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  footer{background:var(--ink);color:rgba(246,239,230,.5);font-size:13px;text-align:center;padding:0 24px 32px}
+
+  @media (max-width:820px){
+    .stage{grid-template-columns:1fr;grid-template-rows:58% 42%}
+    .scene{margin-top:40px;height:calc(100% - 40px)}
+    .scene{grid-row:1}
+    .copy{grid-row:2;align-items:flex-start;padding-top:4px}
+    .panel{inset-inline:24px}
+    .panel p{margin-top:12px}
+    .rail{inset-block-end:20px;gap:14px;font-size:11px}
+    .rail b{width:40px}
+    .bignum{inset-block-end:-4vh;font-size:56vw}
+    .hint{margin-top:18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hint svg{animation:none}
+    .panel,.bignum span{transition:none}
+  }
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+
+<div class="top" id="top">
+  <a class="brand" href="#">הדראל<span>.</span></a>
+  <a class="cta-mini" href="#course">לפרטים על הקורס</a>
+</div>
+
+<section class="scrolly" id="scrolly" aria-label="התהליך בקורס">
+  <div class="stage" id="stage">
+    <div class="bg" id="bg"></div>
+    <div class="gl" id="gl"></div>
+    <div class="bignum" aria-hidden="true"><span data-n="1">01</span><span data-n="2">02</span><span data-n="3">03</span></div>
+
+    <div class="copy">
+      <div class="panel on" data-p="0">
+        <div class="kicker"><i></i>הקורס, שלב אחרי שלב</div>
+        <h1>ככה Claude מתחיל להכיר את העסק שלך</h1>
+        <p>זו הצנצנת של העסק שלך. כרגע היא ריקה. גללי למטה ותראי איך ממלאים אותה בקורס.</p>
+        <div class="hint"><svg width="14" height="20" viewBox="0 0 14 20" fill="none"><path d="M7 1v17M1 12l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>לגלול</div>
+      </div>
+      <div class="panel" data-p="1">
+        <div class="kicker"><i></i>שלב 01 · החיבורים</div>
+        <h2>קודם כול מחברים את מה שכבר יש לך.</h2>
+        <p>המייל, היומן, הדרייב, קנבה. כל מה שהעסק שלך כבר עובד איתו מתחבר למקום אחד, ו-Claude יכול לראות אותו ולעבוד איתו.</p>
+      </div>
+      <div class="panel" data-p="2">
+        <div class="kicker"><i></i>שלב 02 · הזיכרון</div>
+        <h2>ואז מכניסות לו את הזיכרון של העסק.</h2>
+        <p>מי את, מי הלקוחות שלך, כמה את גובה ואיך את מדברת. מסבירים פעם אחת, ומשם הוא פשוט זוכר.</p>
+      </div>
+      <div class="panel" data-p="3">
+        <div class="kicker"><i></i>שלב 03 · העבודה</div>
+        <h2>ומשם הוא עובד איתך, בקול שלך.</h2>
+        <p>פוסטים, הצעות מחיר, דפי נחיתה. דברים שלקחו לך שעות יוצאים כמו שאת היית כותבת אותם.</p>
+      </div>
+    </div>
+
+    <div class="scene" id="scene" style="z-index:3"><div class="loading" id="loading">רגע, מכינה את הצנצנת...</div></div>
+
+    <div class="rail" id="rail">
+      <div data-r="1">החיבורים<b><i></i></b></div>
+      <div data-r="2">הזיכרון<b><i></i></b></div>
+      <div data-r="3">העבודה<b><i></i></b></div>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="course">
+  <h2>רוצה למלא כזאת לעסק שלך?</h2>
+  <p>בקורס עושות את זה ביחד, צעד אחרי צעד: מחברות, מלמדות אותו את העסק, ומתחילות לעבוד.</p>
+  <a class="btn" href="#">לפרטים על הקורס</a>
+</section>
+<footer>הדראל איפרגן · <a href="#" style="color:inherit">מדיניות פרטיות</a></footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const ease = t => 1 - Math.pow(1 - t, 3);
+const easeIO = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+const back = t => { const c = 1.6; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+const bounce = t => { const n = 7.5625, d = 2.75;
+  if (t < 1/d) return n*t*t; if (t < 2/d) return n*(t-=1.5/d)*t+.75;
+  if (t < 2.5/d) return n*(t-=2.25/d)*t+.9375; return n*(t-=2.625/d)*t+.984375; };
+const lerp = (a, b, t) => a + (b - a) * t;
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const scrolly = $('#scrolly'), stage = $('#stage'), bg = $('#bg'), sceneEl = $('#scene'), top = $('#top');
+const panels = $$('.panel'), nums = $$('.bignum span'), rails = $$('.rail div');
+
+const R = { c1:[.1,.37], c2:[.37,.69], c3:[.69,.96] };
+const BG = ['#f4e7dc', '#dde3d2', '#efcdb6', '#2b2133'].map(c => new THREE.Color(c));
+
+const INK = '#2b2133', ACC = '#e9a27a', ACCD = '#c8704a', PAPER = '#fffaf4';
+
+// ---------- textures drawn on canvas ----------
+await Promise.race([
+  Promise.all([document.fonts.load('700 40px "Frank Ruhl Libre"'), document.fonts.load('700 30px "Assistant"')]),
+  new Promise(r => setTimeout(r, 2500))
+]);
+const FD = '"Frank Ruhl Libre", David, serif', FB = '"Assistant", Arial, sans-serif';
+
+function canvasTex(w, h, draw){
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'); draw(g, w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+function wrap(g, text, x, y, maxW, lh){
+  const words = text.split(' '); let line = '';
+  for (const w of words){
+    const test = line ? line + ' ' + w : w;
+    if (g.measureText(test).width > maxW && line){ g.fillText(line, x, y); line = w; y += lh; }
+    else line = test;
+  }
+  g.fillText(line, x, y);
+}
+function rtl(g){ g.direction = 'rtl'; g.textAlign = 'right'; g.textBaseline = 'alphabetic'; }
+
+const ICONS = {
+  'מייל':   ['M3 7a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z', 'M3 7l9 6 9-6'],
+  'יומן':   ['M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z', 'M3 10h18M8 3v4M16 3v4'],
+  'דרייב':  ['M4 7a2 2 0 012-2h4l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2z'],
+  'קנבה':   ['M20 12a8 8 0 11-16 0 8 8 0 0116 0z', 'M15 9.5a3.5 3.5 0 100 5'],
+  'טבלאות': ['M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z', 'M3 9h18M9 9v11M15 9v11'],
+  'וואטסאפ':['M5 18l1.2-3.6A7 7 0 1112 19a7 7 0 01-3.4-.9z']
+};
+function tileTex(name){
+  return canvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = PAPER; g.fillRect(0, 0, w, h);
+    g.save(); g.translate(64, 40); g.scale(5.3, 5.3);
+    g.strokeStyle = INK; g.lineWidth = 1.5; g.lineCap = 'round'; g.lineJoin = 'round';
+    ICONS[name].forEach(d => g.stroke(new Path2D(d)));
+    g.restore();
+    g.fillStyle = INK; g.font = `700 34px ${FB}`; g.textAlign = 'center'; g.direction = 'rtl';
+    g.fillText(name, w/2, 222);
+  });
+}
+function noteTex(label, text){
+  return canvasTex(640, 400, (g, w, h) => {
+    g.fillStyle = PAPER; g.fillRect(0, 0, w, h);
+    g.fillStyle = 'rgba(43,33,51,.06)'; for (let y = 120; y < h; y += 52) g.fillRect(40, y + 30, w - 80, 2);
+    g.fillStyle = ACCD; g.fillRect(w - 64, 54, 24, 4);
+    rtl(g); g.fillStyle = ACCD; g.font = `700 30px ${FB}`; g.fillText(label, w - 76, 68);
+    g.fillStyle = INK; g.font = `700 50px ${FD}`; wrap(g, text, w - 40, 150, w - 80, 62);
+  });
+}
+function docTex(kind){
+  return canvasTex(512, 640, (g, w, h) => {
+    g.fillStyle = PAPER; g.fillRect(0, 0, w, h);
+    const bar = (x, y, bw, bh, c) => { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, bw, bh, 6); g.fill(); };
+    rtl(g); g.fillStyle = INK; g.font = `700 34px ${FB}`;
+    if (kind === 0){
+      g.fillText('פוסט לאינסטגרם', w - 36, 62);
+      const grd = g.createLinearGradient(36, 90, w - 36, 400); grd.addColorStop(0, '#f6cdb2'); grd.addColorStop(1, ACCD);
+      g.fillStyle = grd; g.beginPath(); g.roundRect(36, 90, w - 72, 330, 12); g.fill();
+      g.fillStyle = PAPER; g.font = `700 44px ${FD}`; g.textAlign = 'center'; g.fillText('ככה התחלתי בקטן', w/2, 270);
+      bar(36, 450, w - 72, 16, 'rgba(43,33,51,.15)'); bar(156, 482, w - 192, 16, 'rgba(43,33,51,.15)'); bar(236, 514, w - 272, 16, 'rgba(43,33,51,.15)');
+      bar(36, 568, 120, 34, ACC);
+    } else if (kind === 1){
+      g.fillText('הצעת מחיר', w - 36, 62);
+      bar(36, 96, w - 72, 2, 'rgba(43,33,51,.15)');
+      g.font = `600 26px ${FB}`; g.fillStyle = INK;
+      [['בניית אתר', 150], ['ליווי חודשי', 210], ['צילום ותוכן', 270]].forEach(([t, y]) => {
+        g.textAlign = 'right'; g.fillText(t, w - 36, y);
+        bar(36, y - 18, 110, 18, 'rgba(43,33,51,.18)');
+        bar(36, y + 22, w - 72, 1, 'rgba(43,33,51,.1)');
+      });
+      bar(36, 330, w - 72, 70, '#f3e3d6');
+      g.fillStyle = INK; g.font = `700 30px ${FB}`; g.textAlign = 'right'; g.fillText('סה״כ', w - 60, 376);
+      bar(60, 352, 140, 26, INK);
+      bar(36, 440, w - 72, 14, 'rgba(43,33,51,.12)'); bar(126, 468, w - 162, 14, 'rgba(43,33,51,.12)');
+      g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.moveTo(70, 590); g.bezierCurveTo(110, 540, 140, 620, 190, 570); g.stroke();
+    } else {
+      g.fillText('דף נחיתה', w - 36, 62);
+      bar(36, 90, w - 72, 34, 'rgba(43,33,51,.06)');
+      g.fillStyle = INK; g.font = `700 46px ${FD}`; g.textAlign = 'right'; wrap(g, 'בונות לבד, בלי לפחד', w - 36, 200, w - 72, 56);
+      bar(136, 270, w - 172, 14, 'rgba(43,33,51,.15)'); bar(196, 298, w - 232, 14, 'rgba(43,33,51,.15)');
+      bar(w - 236, 340, 200, 52, ACCD);
+      g.fillStyle = PAPER; g.font = `700 24px ${FB}`; g.textAlign = 'center'; g.fillText('להרשמה', w - 136, 374);
+      [0,1,2].forEach(i => bar(36 + i * 152, 430, 136, 150, i === 1 ? '#f3d2bd' : 'rgba(43,33,51,.07)'));
+    }
+  });
+}
+
+// ---------- renderer / scene ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const glEl = $('#gl'); glEl.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(BG[0]);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+
+const camera = new THREE.PerspectiveCamera(32, 1, .1, 100);
+const target = new THREE.Vector3(0, 1.25, 0);
+
+const key = new THREE.DirectionalLight('#fff4ea', 2.4);
+key.position.set(-3.5, 7, 4.5); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.bias = -.0004;
+Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 20 });
+scene.add(key);
+scene.add(new THREE.HemisphereLight('#ffffff', '#d8b8a0', .55));
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: .2 }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -0.18; floor.receiveShadow = true;
+scene.add(floor);
+
+// pedestal (the "pan")
+const pedMat = new THREE.MeshPhysicalMaterial({ color: '#1f1826', roughness: .32, metalness: .2, clearcoat: .6 });
+const ped = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.36, .18, 96), pedMat);
+ped.position.y = -0.09; ped.castShadow = ped.receiveShadow = true; scene.add(ped);
+const ringMat = new THREE.MeshStandardMaterial({ color: '#3a2c38', emissive: ACC, emissiveIntensity: 0, roughness: .4 });
+const ring = new THREE.Mesh(new THREE.TorusGeometry(1.34, .028, 16, 160), ringMat);
+ring.rotation.x = Math.PI / 2; ring.position.y = -0.09; scene.add(ring);
+
+// glass jar
+const prof = [[0,0],[.8,0],[.87,.04],[.9,.16],[.92,.5],[.92,1.86],[.86,2.0],[.74,2.08],[.72,2.14],[.75,2.17],[.75,2.32],[.72,2.34]]
+  .map(([x, y]) => new THREE.Vector2(x, y));
+const glassMat = new THREE.MeshPhysicalMaterial({
+  color: '#ffffff', metalness: 0, roughness: .02, transmission: 1, thickness: .08, ior: 1.45,
+  clearcoat: 1, clearcoatRoughness: .03, side: THREE.DoubleSide, envMapIntensity: 1.6, specularIntensity: 1
+});
+const jar = new THREE.Mesh(new THREE.LatheGeometry(prof, 128), glassMat);
+scene.add(jar);
+
+// liquid ("the memory")
+const liqMat = new THREE.MeshPhysicalMaterial({ color: '#e8955f', roughness: .18, clearcoat: 1, sheen: .3, emissive: '#c8704a', emissiveIntensity: 0 });
+const liquid = new THREE.Mesh(new THREE.CylinderGeometry(.86, .84, 1, 96), liqMat);
+liquid.geometry.translate(0, .5, 0); liquid.position.y = .06; liquid.scale.y = .001; liquid.castShadow = true;
+scene.add(liquid);
+
+// lid
+const lid = new THREE.Group();
+const lidMat = new THREE.MeshStandardMaterial({ color: '#d6b38c', roughness: .85 });
+const lidBody = new THREE.Mesh(new THREE.CylinderGeometry(.8, .8, .24, 96), lidMat);
+const lidKnob = new THREE.Mesh(new THREE.SphereGeometry(.16, 32, 16), new THREE.MeshPhysicalMaterial({ color: INK, roughness: .3, clearcoat: 1 }));
+lidKnob.position.y = .17; lidKnob.scale.y = .7;
+lidBody.castShadow = lidKnob.castShadow = true;
+lid.add(lidBody, lidKnob); scene.add(lid);
+const LID_REST = new THREE.Vector3(0, 2.36, 0);
+
+// connector blocks + cables
+const names = Object.keys(ICONS);
+const blockGeo = new RoundedBoxGeometry(.62, .62, .62, 5, .1);
+const blocks = names.map((n, i) => {
+  const ang = [-155, -115, -65, -25, 22, 158][i] * Math.PI / 180;
+  const rad = 2.35;
+  const m = new THREE.Mesh(blockGeo, new THREE.MeshPhysicalMaterial({ map: tileTex(n), roughness: .55, clearcoat: .3 }));
+  m.castShadow = m.receiveShadow = true;
+  const home = new THREE.Vector3(Math.cos(ang) * rad, -0.18 + .31, Math.sin(ang) * rad);
+  m.position.copy(home); m.position.y = 9; scene.add(m);
+  // cable lies on the floor from the block to the pedestal edge
+  const end = new THREE.Vector3(Math.cos(ang) * 1.36, -0.12, Math.sin(ang) * 1.36);
+  const start = new THREE.Vector3(Math.cos(ang) * (rad - .3), -0.15, Math.sin(ang) * (rad - .3));
+  const mid = start.clone().lerp(end, .5); const perp = new THREE.Vector3(-Math.sin(ang), 0, Math.cos(ang)).multiplyScalar(.22 * (i % 2 ? 1 : -1));
+  mid.add(perp); mid.y = -0.15;
+  const curve = new THREE.CatmullRomCurve3([start, mid, end]);
+  const tg = new THREE.TubeGeometry(curve, 60, .035, 10, false);
+  const cable = new THREE.Mesh(tg, new THREE.MeshStandardMaterial({ color: INK, roughness: .45 }));
+  cable.castShadow = true; tg.setDrawRange(0, 0); scene.add(cable);
+  const plug = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, .14, 16), new THREE.MeshStandardMaterial({ color: ACCD, roughness: .3, metalness: .4 }));
+  plug.position.copy(end); plug.rotation.z = Math.PI / 2; plug.rotation.y = -ang; plug.visible = false; scene.add(plug);
+  return { m, home, ang, cable, total: tg.index.count, plug };
+});
+
+// memory notes
+const noteGeo = new THREE.BoxGeometry(1.5, .94, .012);
+const noteData = [['מי אני', 'אמא, יזמית, עם מיליון דברים בראש'], ['הלקוחות שלי', 'נשים עם עסק קטן שרוצות לבנות לבד'],
+                  ['המחירים', 'מחירון, חבילות ומה כלול בכל אחת'], ['איך אני מדברת', 'פשוט, חם, במשפטים קצרים']];
+const notes = noteData.map(([a, b], i) => {
+  const mat = new THREE.MeshStandardMaterial({ map: noteTex(a, b), roughness: .9 });
+  const m = new THREE.Mesh(noteGeo, mat); m.castShadow = true; m.visible = false; scene.add(m); return m;
+});
+
+// outputs
+const docGeo = new THREE.BoxGeometry(1.16, 1.45, .014);
+const docs = [0, 1, 2].map(k => {
+  const m = new THREE.Mesh(docGeo, new THREE.MeshStandardMaterial({ map: docTex(k), roughness: .85 }));
+  m.castShadow = true; m.visible = false; scene.add(m); return m;
+});
+
+// ---------- layout ----------
+let mobile = false;
+function resize(){
+  const w = glEl.clientWidth, h = glEl.clientHeight;
+  mobile = innerWidth <= 820;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  // the scene lives in the .scene region; shift the view so the target sits at its centre
+  const sr = sceneEl.getBoundingClientRect(), gr = glEl.getBoundingClientRect();
+  const cx = sr.left - gr.left + sr.width / 2, cy = sr.top - gr.top + sr.height / 2;
+  target.y = mobile ? 1.5 : 1.25;
+  const Wh = mobile ? 2.55 : 3.3, Hh = mobile ? 2.35 : 2.6;
+  const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  camera.userData.dist = Math.max(Hh * h / (sr.height * t), Wh * h / (sr.width * t));
+  camera.setViewOffset(w, h, w / 2 - cx, h / 2 - cy, w, h);
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+let current = -1;
+function setChapter(i){
+  if (i === current) return; current = i;
+  panels.forEach(p => p.classList.toggle('on', +p.dataset.p === i));
+  nums.forEach(n => n.classList.toggle('on', +n.dataset.n === i));
+  stage.classList.toggle('dark', i === 3);
+}
+
+const tmpC = new THREE.Color();
+function update(time){
+  const rect = scrolly.getBoundingClientRect();
+  const p = clamp(-rect.top / (scrolly.offsetHeight - innerHeight));
+  const c1 = seg(p, ...R.c1), c2 = seg(p, ...R.c2), c3 = seg(p, ...R.c3);
+  const ch = p < R.c1[0] + .02 ? 0 : p < R.c2[0] ? 1 : p < R.c3[0] ? 2 : 3;
+  setChapter(ch);
+  rails.forEach((r, i) => { r.classList.toggle('on', ch === i + 1); r.querySelector('i').style.width = [c1, c2, c3][i] * 100 + '%'; });
+
+  // background
+  if (p < R.c1[0]) tmpC.copy(BG[0]);
+  else if (p < R.c2[0]) tmpC.copy(BG[0]).lerp(BG[1], ease(seg(p, R.c1[0], R.c1[0] + .07)));
+  else if (p < R.c3[0]) tmpC.copy(BG[1]).lerp(BG[2], ease(seg(p, R.c2[0], R.c2[0] + .07)));
+  else tmpC.copy(BG[2]).lerp(BG[3], ease(seg(p, R.c3[0], R.c3[0] + .07)));
+  bg.style.background = '#' + tmpC.getHexString();
+  scene.background.copy(tmpC);
+  top.classList.toggle('dark', p >= R.c3[0] + .04 && rect.bottom > 80);
+  floor.material.opacity = lerp(.2, .45, ease(seg(p, R.c3[0], R.c3[0] + .07)));
+
+  // camera: slow orbit tied to scroll, small idle drift
+  const t = time * .001;
+  const az = lerp(-.42, .42, p) + Math.sin(t * .4) * .02;
+  const el = lerp(.32, .22, p);
+  const d = camera.userData.dist;
+  camera.position.set(Math.sin(az) * Math.cos(el) * d, target.y + Math.sin(el) * d, Math.cos(az) * Math.cos(el) * d);
+  camera.lookAt(target);
+
+  // 01 blocks drop and bounce into place, cables plug in
+  let plugged = 0;
+  blocks.forEach((b, i) => {
+    const u = seg(c1, i * .08, i * .08 + .42);
+    const fall = bounce(u);
+    b.m.position.set(b.home.x, lerp(7, b.home.y, fall), b.home.z);
+    b.m.rotation.set((1 - ease(u)) * 2.4 * (i % 2 ? 1 : -1), -b.ang - Math.PI / 2 + (1 - ease(u)) * 1.5, (1 - ease(u)) * .8);
+    b.m.visible = u > 0;
+    const w = ease(seg(c1, i * .08 + .38, i * .08 + .62));
+    b.cable.geometry.setDrawRange(0, Math.floor(b.total * w / 6) * 6);
+    b.plug.visible = w > .98; plugged += w > .98 ? 1 : 0;
+    // step back a bit in chapter 3
+    const s = lerp(1, .82, easeIO(seg(c3, 0, .4)));
+    b.m.scale.setScalar(s);
+    if (s < 1) b.m.position.y = b.home.y - (1 - s) * .31;
+  });
+  ringMat.emissiveIntensity = plugged / blocks.length * 1.6 * (1 - .4 * c3);
+
+  // lid: opens in 02 and again in 03
+  const open2 = ease(seg(c2, 0, .08)) * (1 - easeIO(seg(c2, .9, 1)));
+  const open3 = ease(seg(c3, .02, .14));
+  const open = Math.max(open2, open3);
+  const lx = lerp(.7, 1.5, open3), lz = lerp(-1.4, -2.4, open3), ly = lerp(.75, .35, open3);
+  lid.position.set(lerp(0, lx, open), LID_REST.y + open * ly, lerp(0, lz, open));
+  lid.rotation.set(-open * .75, 0, open * .3);
+
+  // 02 notes: float in, hold, tumble into the jar
+  let fill = 0;
+  notes.forEach((n, i) => {
+    const u = seg(c2, .06 + i * .21, .06 + i * .21 + .3);
+    const show = ease(seg(u, 0, .38)), drop = easeIO(seg(u, .55, 1));
+    n.visible = u > 0 && drop < 1;
+    const side = i % 2 ? 1 : -1;
+    const hover = new THREE.Vector3(side * .15, mobile ? 2.55 : 2.75, 1.6);
+    const x = lerp(hover.x, 0, drop), z = lerp(hover.z, 0, drop);
+    const y = lerp(lerp(6.5, hover.y, show), .25 + fill * 1.55, drop) + Math.sin(drop * Math.PI) * 1.5;
+    n.position.set(x, y, z);
+    n.lookAt(camera.position.x, camera.position.y, camera.position.z);
+    n.rotateX(drop * -1.5); n.rotateZ((1 - show) * side * .6 + drop * side * .4 + Math.sin(t * 1.3 + i) * .03 * (1 - drop));
+    n.scale.setScalar(lerp(1, .5, drop));
+    fill += drop / notes.length;
+  });
+  liquid.visible = fill > .005;
+  liquid.scale.y = Math.max(.001, fill * 1.55 + (fill > 0 ? .02 * Math.sin(t * 2) : 0));
+  liqMat.emissiveIntensity = lerp(0, .55, ease(seg(c3, 0, .3))) * (.85 + .15 * Math.sin(t * 2.2));
+
+  // 03 outputs rise out of the jar
+  const spots = mobile
+    ? [[-1.3, 2.75, .9, .38], [1.3, 2.4, .8, -.38], [0, 3.3, .2, 0]]
+    : [[-1.9, 2.65, .9, .4], [1.9, 2.35, .8, -.4], [0, 3.55, .1, 0]];
+  docs.forEach((m, i) => {
+    const u = easeIO(seg(c3, .12 + i * .14, .5 + i * .14));
+    m.visible = u > 0;
+    const [sx, sy, sz, ry] = spots[i];
+    const lift = Math.sin(u * Math.PI) * .6;
+    m.position.set(lerp(0, sx, u), lerp(1.2, sy, u) + lift * (1 - u) + Math.sin(t * 1.1 + i * 2) * .04 * u, lerp(0, sz, u));
+    m.lookAt(camera.position.x, m.position.y + .5, camera.position.z);
+    m.rotateY(ry * .3); m.rotateZ((1 - u) * (i - 1) * .8 + (i - 1) * -.06);
+    m.scale.setScalar(lerp(.35, 1, u));
+  });
+}
+
+let first = true;
+renderer.setAnimationLoop(time => {
+  update(time);
+  renderer.render(scene, camera);
+  if (first){ first = false; $('#loading').style.opacity = 0; }
+});
+</script>
+</body>
+</html>
