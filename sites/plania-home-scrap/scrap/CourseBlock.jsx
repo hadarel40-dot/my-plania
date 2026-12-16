@@ -7,7 +7,7 @@ import Title from './Title';
 
 const EASE = [0.22, 1, 0.36, 1];
 // Hadarel's own photo: working on the laptop at home.
-const LAPTOP_PHOTO = 'https://media.base44.com/images/public/6ac284b25278ab1689bc08f5/d50e8e6a137182646bc6cf984ad51ebc_hadarel-business.jpg';
+const LAPTOP_PHOTO = 'https://media.base44.com/images/public/6ac284b25278ab1689bc08f5/5dcdbe09fc846362a16eb0f6d7385973_generated_image.png';
 
 export default function CourseBlock() {
   const reduce = useReducedMotion();
@@ -44,8 +44,8 @@ export default function CourseBlock() {
             viewport={{ once: true, margin: '0px 0px -15% 0px' }}
             transition={{ duration: 1.2, ease: EASE }}
           >
-            <Image src={LAPTOP_PHOTO} alt="יד על מחשב נייד פתוח, על כרית בבית" focalPointX={0.5} focalPointY={0.4} className="block w-full aspect-[4/5]" />
-            <span className="absolute bottom-4 inset-x-0 text-center font-heading text-[18px] text-[#5E1D1D]/80">ככה זה נראה אצלי</span>
+            <Image src={LAPTOP_PHOTO} alt="מחשב נייד עם עיצובים פתוחים, טלפון וכוס קפה על שולחן עבודה" focalPointX={0.5} focalPointY={0.5} className="block w-full aspect-[4/5]" />
+            <span className="absolute bottom-4 inset-x-0 text-center font-heading text-[18px] text-[#5E1D1D]/80">מהרעיון לעסק שעובד</span>
             <span className="absolute -top-3 right-8 w-24 h-6 bg-[#DCE5DE]/85 rotate-[6deg]" />
             <span className="absolute -top-3 left-8 w-20 h-6 bg-[#F2E4BD]/85 rotate-[-5deg]" />
           </motion.div>

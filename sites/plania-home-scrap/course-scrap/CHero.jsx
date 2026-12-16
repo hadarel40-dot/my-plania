@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Image } from '@/components/ui/image';
-import { COURSE_DATES, COURSE_TIME_PLACE, COURSE_PHOTO_CREATE } from '@/lib/course';
+import { COURSE_PHOTO_CREATE } from '@/lib/course';
 import Stamp from '@/components/scrap/Stamp';
 import Doodle from '@/components/scrap/Doodle';
 import Title from '@/components/scrap/Title';
@@ -45,9 +45,9 @@ function Collage() {
           transition={{ duration: 1.1, delay: 0.7, ease: EASE }}
         >
           <Doodle name="clip" className="absolute -top-6 right-3 w-9 text-[#5E1D1D]/70" delay={1.2} />
-          <p className="text-[10px] md:text-[11px] text-[#5E1D1D]/70">ימי שלישי</p>
-          <p className="mt-1 font-heading text-[22px] md:text-[28px] leading-none text-[#5E1D1D]">15.12 · 22.12</p>
-          <p className="mt-2 text-[10px] md:text-[11px] text-[#5E1D1D]/70">18:00 עד 21:00</p>
+          <p className="text-[10px] md:text-[11px] text-[#5E1D1D]/70">המחזור הבא</p>
+          <p className="mt-1 font-heading text-[22px] md:text-[28px] leading-none text-[#5E1D1D]">בקרוב</p>
+          <p className="mt-2 text-[10px] md:text-[11px] text-[#5E1D1D]/70">וגם לקבוצות סגורות</p>
         </motion.div>
       </motion.div>
       <motion.div className="absolute bottom-[2%] right-0 w-[32%] z-10" style={{ y: s(yStamp) }}>
@@ -85,13 +85,13 @@ export default function CHero() {
             שני ערבים מעשיים שבהם את בונה לעסק שלך, עם AI.
           </motion.p>
           <motion.p {...fade(0.8)} className="mt-3 max-w-[440px] text-[14px] md:text-[15px] leading-relaxed text-[#2a1414]/60">
-            {COURSE_DATES}
+            המחזור הבא נפתח בקרוב. השאירי פרטים ותהיי מהראשונות לשמוע.
             <br />
-            {COURSE_TIME_PLACE}
+            יש לכן קבוצה? אפשר להזמין אותי אליכן.
           </motion.p>
           <motion.div {...fade(0.85)} className="mt-9 flex flex-wrap items-center gap-3">
             <a href="#signup" className="h-12 px-7 inline-flex items-center rounded-md bg-[#5E1D1D] text-[#FAF6F1] text-[15px] font-semibold transition-colors hover:bg-[#4a1616]">
-              להרשמה לקורס
+              לרשימת המתעניינות
             </a>
             <a href="#program" className="h-12 px-7 inline-flex items-center rounded-md border border-[#5E1D1D]/40 text-[#5E1D1D] text-[15px] font-semibold transition-colors hover:bg-[#5E1D1D]/5">
               מה לומדים

@@ -4,7 +4,7 @@ import Heading from '@/components/scrap/Heading';
 const EASE = [0.22, 1, 0.36, 1];
 const EVENINGS = [
   {
-    n: '1', title: 'יסודות וחיבורים', date: '15.12', r: -1.5, tape: '#DCE5DE',
+    n: '1', title: 'יסודות וחיבורים', r: -1.5, tape: '#DCE5DE',
     steps: [
       'מכירות את Claude ולומדות לכתוב לו הוראות שנותנות תוצאה',
       'מחברות אותו למייל, ליומן ול-Drive שלך',
@@ -15,7 +15,7 @@ const EVENINGS = [
     outcome: 'תצאי עם Claude מחובר, סקיל, פרויקט עם זיכרון על העסק, ושיעורי בית קצרים לשבוע שבין הערבים.',
   },
   {
-    n: '2', title: 'תוכן ואתר', date: '22.12', r: 1.5, tape: '#EEDADC',
+    n: '2', title: 'תוכן ואתר', r: 1.5, tape: '#EEDADC',
     steps: [
       'כותבות דף סגנון אחד, כדי שהכול ייראה וישמע כמוך',
       'יוצרות קרוסלה וטיוטת סרטון לעסק',
@@ -53,7 +53,7 @@ export default function CEvenings() {
               <span className="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-7 rotate-[-3deg]" style={{ background: e.tape, opacity: 0.9 }} />
               <span className="absolute top-0 bottom-0 right-12 w-px bg-[#A86A78]/45" aria-hidden="true" />
               <div className="pr-8">
-                <p className="text-[12px] text-[#A86A78]">ערב {e.n} · {e.date} · 18:00 עד 21:00</p>
+                <p className="text-[12px] text-[#A86A78]">ערב {e.n} · שלוש שעות</p>
                 <h3 className="mt-1 font-heading text-[30px] md:text-[36px] leading-tight text-[#5E1D1D]">{e.title}</h3>
                 <ol className="mt-5 space-y-2">
                   {e.steps.map((s, k) => (

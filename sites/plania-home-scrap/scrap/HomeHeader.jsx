@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
 import { Image } from '@/components/ui/image';
 import { LOGO_URL } from '@/lib/brand';
 import { isSplashRunning, onSplashDone } from '@/lib/splashIntro';
@@ -14,61 +13,117 @@ const NAV = [
   { to: '/social', label: 'מנהלת סושיאל' },
 ];
 
+const EASE = [0.22, 1, 0.36, 1];
+
 export default function HomeHeader() {
   // While the intro animation runs, the animated logo lands on data-splash-logo,
   // so this one stays hidden until it arrives.
   const [logoShown, setLogoShown] = useState(() => !isSplashRunning());
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { pathname } = useLocation();
+
   useEffect(() => {
     if (logoShown) return undefined;
     return onSplashDone(() => setLogoShown(true));
   }, [logoShown]);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [open]);
+
   return (
-    <header className="relative z-30 bg-[#DCE5DE] border-b border-[#4A6355]/15">
-      <span className="absolute top-1.5 right-3 text-[10px] leading-none text-[#5E1D1D]/70">בס״ד</span>
-      <div className="mx-auto max-w-[1200px] h-16 md:h-[72px] px-5 md:px-8 flex items-center justify-between gap-6">
-        <Link to="/" aria-label="Plania's" className="shrink-0">
+    <header
+      className={`sticky top-0 z-40 transition-[background-color,box-shadow] duration-300 ${
+        scrolled || open ? 'bg-[#FAF6F1]/92 backdrop-blur-md shadow-[0_1px_0_rgba(94,29,29,0.10)]' : 'bg-[#FAF6F1]'
+      }`}
+    >
+      <div className="relative mx-auto max-w-[1200px] h-14 md:h-[68px] px-5 md:px-8 flex items-center justify-between gap-6">
+        <Link to="/" aria-label="Plania's" className="shrink-0" onClick={() => setOpen(false)}>
           <div data-splash-logo className="inline-block">
             <div className="transition-opacity duration-300" style={{ opacity: logoShown ? 1 : 0 }}>
-              <Image src={LOGO_URL} alt="PLANIA'S" className="w-32 h-8 md:w-40 md:h-10" />
+              <Image src={LOGO_URL} alt="PLANIA'S" className="w-[104px] h-[26px] md:w-32 md:h-8" />
             </div>
           </div>
         </Link>
-        <nav aria-label="ניווט ראשי" className="hidden md:flex items-center gap-7 text-[15px] text-[#2a1414]">
-          {NAV.map((n) => (
-            <Link key={n.to} to={n.to} className="relative py-1 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-[#5E1D1D] after:origin-right after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300">
-              {n.label}
-            </Link>
-          ))}
+
+        <nav aria-label="ניווט ראשי" className="hidden md:flex items-center gap-8 text-[14px] text-[#5E1D1D]/80">
+          {NAV.map((n) => {
+            const active = pathname === n.to;
+            return (
+              <Link
+                key={n.to}
+                to={n.to}
+                aria-current={active ? 'page' : undefined}
+                className={`relative py-1 transition-colors hover:text-[#5E1D1D] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-[#A86A78] after:origin-right after:transition-transform after:duration-300 ${
+                  active ? 'text-[#5E1D1D] after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'
+                }`}
+              >
+                {n.label}
+              </Link>
+            );
+          })}
         </nav>
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-label={open ? 'סגירת התפריט' : 'פתיחת התפריט'}
-          className="md:hidden h-10 w-10 -ml-2 grid place-items-center rounded-md text-[#5E1D1D]"
-        >
-          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+
+        <div className="flex items-center gap-4">
+          <span className="text-[10px] leading-none text-[#5E1D1D]/45">בס״ד</span>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-label={open ? 'סגירת התפריט' : 'פתיחת התפריט'}
+            className="md:hidden h-10 -ml-1 flex items-center gap-2.5 text-[13px] text-[#5E1D1D]"
+          >
+            <span>{open ? 'סגירה' : 'תפריט'}</span>
+            <span className="relative block w-5 h-2.5" aria-hidden="true">
+              <span className={`absolute right-0 h-px bg-[#5E1D1D] transition-all duration-300 ${open ? 'top-[5px] w-5 rotate-45' : 'top-0 w-5'}`} />
+              <span className={`absolute right-0 h-px bg-[#5E1D1D] transition-all duration-300 ${open ? 'top-[5px] w-5 -rotate-45' : 'top-[9px] w-3'}`} />
+            </span>
+          </button>
+        </div>
       </div>
+
       <AnimatePresence>
         {open && (
           <motion.nav
             aria-label="ניווט ראשי"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden overflow-hidden border-t border-[#4A6355]/15"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="md:hidden absolute inset-x-0 top-full h-[calc(100dvh-3.5rem)] bg-[#FAF6F1] px-6 pt-8 pb-10 flex flex-col overflow-y-auto"
           >
-            <ul className="px-5 py-3">
-              {NAV.map((n) => (
-                <li key={n.to}>
-                  <Link to={n.to} className="block py-3 font-heading text-[22px] text-[#5E1D1D]">{n.label}</Link>
-                </li>
+            <ul className="space-y-1">
+              {NAV.map((n, i) => (
+                <motion.li
+                  key={n.to}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.05 + i * 0.05, ease: EASE }}
+                  className="border-b border-[#5E1D1D]/10"
+                >
+                  <Link
+                    to={n.to}
+                    onClick={() => setOpen(false)}
+                    className="flex items-baseline justify-between py-4 font-heading font-light text-[30px] text-[#5E1D1D]"
+                  >
+                    {n.label}
+                    <span className="text-[12px] font-body text-[#A86A78]">0{i + 1}</span>
+                  </Link>
+                </motion.li>
               ))}
             </ul>
+            <p className="mt-auto text-[13px] leading-relaxed text-[#5E1D1D]/60">
+              רעיונות שהופכים למערכות שעובדות.
+            </p>
           </motion.nav>
         )}
       </AnimatePresence>

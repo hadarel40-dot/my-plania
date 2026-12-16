@@ -7,7 +7,7 @@ export default function SignupFloatingCta() {
       style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
     >
       <div className="mx-auto w-full max-w-[420px]">
-        <SignupCta label="להרשמה לקורס" />
+        <SignupCta label="לרשימת המתעניינות" />
       </div>
     </div>
   );

@@ -4,7 +4,7 @@ import Doodle from '@/components/scrap/Doodle';
 import Polaroid from './Polaroid';
 
 // Hadarel's own photo: working on the laptop at home.
-const LAPTOP_PHOTO = 'https://media.base44.com/images/public/6ac284b25278ab1689bc08f5/d50e8e6a137182646bc6cf984ad51ebc_hadarel-business.jpg';
+const COFFEE_PHOTO = 'https://media.base44.com/images/public/6ac284b25278ab1689bc08f5/4088b2b61eaa5c4b9be52c04b3185404_hadarel-coffee.jpg';
 const STEPS = [
   'אני לא רוצה שתצאי עם רשימת כלים ותחושה של "יום אחד אלמד את זה".',
   'אנחנו עובדות באמת, צעד אחרי צעד, על העסק שלך.',
@@ -38,7 +38,7 @@ export default function CPractical() {
           </p>
         </div>
         <div className="relative">
-          <Polaroid src={LAPTOP_PHOTO} alt="יד על מחשב נייד פתוח, על כרית בבית" caption="ככה זה נראה אצלי" focalPointY={0.4} />
+          <Polaroid src={COFFEE_PHOTO} alt="כוס קפה ביד, בגינה באור של בוקר" caption="הקפה של לפני שמתחילים" focalPointY={0.55} />
           <Doodle name="pen" className="absolute -bottom-6 right-2 w-16 text-[#A86A78]" delay={0.6} />
         </div>
       </div>

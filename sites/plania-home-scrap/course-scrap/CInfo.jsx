@@ -5,9 +5,9 @@ import Doodle from '@/components/scrap/Doodle';
 
 const ROWS = [
   { label: 'שם הקורס', value: 'קורס AI לבעלות עסקים' },
-  { label: 'מתי?', value: 'יום שלישי, 15.12, ויום שלישי, 22.12' },
-  { label: 'שעות', value: '18:00 עד 21:00' },
-  { label: 'איפה?', value: 'קליקה, איתמר' },
+  { label: 'מתי?', value: 'המחזור הבא, בקרוב' },
+  { label: 'מבנה', value: 'שני ערבים, 3 שעות כל אחד' },
+  { label: 'איפה?', value: 'איתמר, או אצלכן' },
 ];
 
 // The course details as an admission ticket with a tear-off stub.
@@ -52,8 +52,6 @@ export default function CInfo() {
           </div>
         </div>
         <p className="mt-12 text-[14px] leading-relaxed text-[#5E1D1D]/70 px-5 py-4 border border-dashed border-[#5E1D1D]/25 rounded-md">
-          ההרשמה סופית, אין ביטולים או החזרים. הקורס מתארגן לפי מספר המשתתפות: אני שוכרת את המקום ומזמינה אוכל מראש, ולכן לא אוכל להחזיר תשלום אחרי ההרשמה.
-          <br />
           חשוב לדעת: במהלך הקורס נעבוד עם Claude, Claude Code ו-GitHub. לעבודה עם Claude Code נדרש מנוי בתשלום של Claude, והתשלום מתבצע ישירות מול החברה ואינו כלול במחיר הקורס. את שאר הכלים אפשר להתחיל בגרסאות החינמיות.
         </p>
       </div>
