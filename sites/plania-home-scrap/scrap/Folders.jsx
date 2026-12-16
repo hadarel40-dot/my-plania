@@ -4,6 +4,7 @@ import { Image } from '@/components/ui/image';
 import { getProduct } from '@/lib/products';
 import { COURSE_PHOTO_CREATE } from '@/lib/course';
 import Doodle from './Doodle';
+import Heading from './Heading';
 
 const EASE = [0.22, 1, 0.36, 1];
 const plania = getProduct('plania');
@@ -11,10 +12,10 @@ const business = getProduct('business');
 const travel = getProduct('travel');
 
 const FOLDERS = [
-  { to: plania.path, kicker: '(בבית)', title: 'Plania', text: plania.home.text, image: plania.home.image, fit: 'fit', body: '#DCE5DE', doodle: 'bow', ink: '#3E5449' },
-  { to: business.path, kicker: '(בעסק)', title: 'אתרים ואפליקציות', text: business.home.text, image: business.home.image, body: '#E8DCCB', doodle: 'clip', ink: '#5E1D1D' },
+  { to: plania.path, kicker: '(בבית)', title: 'Plania', text: 'התפריט של השבוע מוכן, ורשימת הקניות כבר בטלפון. בלי לשבור את הראש כל ערב מחדש.', image: plania.home.image, fit: 'fit', body: '#DCE5DE', doodle: 'bow', ink: '#3E5449' },
+  { to: business.path, kicker: '(בעסק)', title: 'אתרים ואפליקציות', text: 'אתר, דף נחיתה או אפליקציה שנראים כמו העסק שלך, ועובדים בשבילך.', image: business.home.image, body: '#ECE2D4', doodle: 'clip', ink: '#5E1D1D' },
   { to: travel.path, kicker: '(בטיול)', title: 'תכנון טיול אישי', text: travel.home.text, image: travel.home.image, body: '#EEDADC', doodle: 'plane', ink: '#5E1D1D' },
-  { to: '/course', kicker: '(חדש)', title: 'קורס AI לבעלות עסקים', text: 'אתר, עיצובים לרשתות, סרטונים ותהליכים אוטומטיים. דברים שאפשר ליצור לבד, בעזרת AI.', image: COURSE_PHOTO_CREATE, body: '#F2E4BD', doodle: 'pen', ink: '#5E1D1D' },
+  { to: '/course', kicker: '(חדש)', title: 'קורס AI לבעלות עסקים', text: 'שני ערבים שבהם את בונה לבד, עם AI: תוכן, אתר ותהליך שחוסך לך זמן.', image: COURSE_PHOTO_CREATE, body: '#F2E4BD', doodle: 'pen', ink: '#5E1D1D' },
 ];
 
 function Folder({ f, i }) {
@@ -62,17 +63,9 @@ function Folder({ f, i }) {
 
 export default function Folders() {
   return (
-    <section className="bg-[#faf6f1] px-5 md:px-8 py-20 md:py-28">
+    <section className="bg-[#FAF6F1] px-5 md:px-8 py-20 md:py-28">
       <div className="mx-auto max-w-[920px]">
-        <motion.h2
-          className="text-center font-heading text-[40px] md:text-[56px] text-[#5E1D1D] leading-tight"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9, ease: EASE }}
-        >
-          מה אני <span className="text-[#A86A78]">עושה</span>
-        </motion.h2>
+        <Heading center kicker="מה אני עושה" lines={['קצת ממה', { t: 'שאני *בונה*', pad: 2 }]} size="text-[40px] md:text-[56px]" />
         <div className="mt-14 md:mt-20 grid md:grid-cols-2 gap-x-10 gap-y-16">
           {FOLDERS.map((f, i) => <Folder key={f.to} f={f} i={i} />)}
         </div>

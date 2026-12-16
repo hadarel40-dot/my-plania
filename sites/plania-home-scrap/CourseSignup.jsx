@@ -22,7 +22,7 @@ const MARQUEE = ['עיצוב פוסטים וקרוסלות', 'בניית אתר 
 export default function CourseSignup() {
   return (
     <div
-      className="relative min-h-[100dvh] bg-[#faf6f1] text-[#5E1D1D] overflow-x-clip [&_.font-heading]:font-light"
+      className="relative min-h-[100dvh] bg-[#FAF6F1] text-[#5E1D1D] overflow-x-clip [&_.font-heading]:font-light"
       style={{ '--font-heading': '"Frank Ruhl Libre", "Assistant", serif' }}
     >
       <a href="#main" className="skip-link">דלגו לתוכן הראשי</a>
@@ -30,13 +30,13 @@ export default function CourseSignup() {
       <main id="main" tabIndex={-1} className="relative outline-none pb-24 md:pb-28">
         <CHero />
         <Marquee items={MARQUEE} />
-        <div className="pt-16 md:pt-20 bg-[#faf6f1]" />
+        <div className="pt-16 md:pt-20 bg-[#FAF6F1]" />
         <CNumbers />
         <CProblem />
         <CTurn />
         <CCreate />
         <CEvenings />
-        <section className="bg-[#faf6f1] pt-4 pb-16 md:pb-24">
+        <section className="bg-[#FAF6F1] pt-4 pb-16 md:pb-24">
           <div className="mx-auto w-full max-w-[860px] px-5">
             <SignupExamples />
           </div>

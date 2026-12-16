@@ -5,13 +5,13 @@ const NUMBERS = [
   { value: '2', label: 'מפגשים מעשיים', bg: '#DCE5DE', ink: '#3E5449', r: -4 },
   { value: '3', label: 'שעות בכל מפגש', bg: '#EEDADC', ink: '#5E1D1D', r: 3 },
   { value: '6', label: 'משתתפות בלבד', bg: '#F2E4BD', ink: '#5E1D1D', r: -2 },
-  { value: 'חודש', label: 'של ליווי בוואטסאפ אחרי הקורס', bg: '#E8DCCB', ink: '#5E1D1D', r: 4 },
+  { value: 'חודש', label: 'של ליווי בוואטסאפ אחרי הקורס', bg: '#ECE2D4', ink: '#5E1D1D', r: 4 },
 ];
 
 export default function CNumbers() {
   const reduce = useReducedMotion();
   return (
-    <section className="bg-[#faf6f1] px-5 pb-20 md:pb-28">
+    <section className="bg-[#FAF6F1] px-5 pb-20 md:pb-28">
       <ul className="mx-auto max-w-[980px] grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
         {NUMBERS.map((n, i) => (
           <motion.li

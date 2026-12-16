@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Image } from '@/components/ui/image';
 import Doodle from './Doodle';
+import Title from './Title';
 
 const EASE = [0.22, 1, 0.36, 1];
 // Hadarel's own photo: working on the laptop at home.
@@ -24,17 +25,13 @@ export default function CourseBlock() {
           transition={{ duration: 0.9, ease: EASE }}
         >
           <p className="text-[11px] tracking-[0.08em] text-[#5E1D1D]/65">(חדש · קורס AI לבעלות עסקים)</p>
-          <h2 className="mt-4 font-heading text-[40px] md:text-[58px] leading-[1.08] text-[#5E1D1D]">
-            לבנות לבד,
-            <br />
-            <span className="text-[#A86A78]">בלי לחכות לאף אחד.</span>
-          </h2>
+          <Title lines={['לבנות לבד,', { t: '*בלי לחכות*', pad: 1.5 }, 'לאף אחד.']} className="mt-4 text-[40px] md:text-[58px]" />
           <p className="mt-6 max-w-[440px] text-[17px] leading-relaxed text-[#2a1414]/75">
-            קורס מעשי שבו את בונה בעצמך אתר, עיצובים לרשתות, סרטונים ותהליכים אוטומטיים לעסק שלך, בעזרת AI. צעד אחר צעד, גם אם לא השתמשת בזה אף פעם.
+            שני ערבים מעשיים בקבוצה קטנה. את יוצאת עם אתר ראשון, תוכן בקול שלך ותהליך אחד שחוסך לך זמן. גם אם אף פעם לא ניסית.
           </p>
           <Link
             to="/course"
-            className="mt-9 inline-flex h-12 px-8 items-center rounded-md bg-[#5E1D1D] text-[#faf6f1] text-[15px] font-semibold transition-colors hover:bg-[#4a1616]"
+            className="mt-9 inline-flex h-12 px-8 items-center rounded-md bg-[#5E1D1D] text-[#FAF6F1] text-[15px] font-semibold transition-colors hover:bg-[#4a1616]"
           >
             לפרטים על הקורס
           </Link>
@@ -52,7 +49,7 @@ export default function CourseBlock() {
             <span className="absolute -top-3 right-8 w-24 h-6 bg-[#DCE5DE]/85 rotate-[6deg]" />
             <span className="absolute -top-3 left-8 w-20 h-6 bg-[#F2E4BD]/85 rotate-[-5deg]" />
           </motion.div>
-          <Doodle name="pen" className="absolute -bottom-6 -right-4 w-16 text-[#8E3B46]" delay={0.6} />
+          <Doodle name="pen" className="absolute -bottom-6 -right-4 w-16 text-[#A86A78]" delay={0.6} />
         </motion.div>
       </div>
     </section>

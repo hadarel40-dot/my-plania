@@ -2,13 +2,14 @@ import { motion, useReducedMotion } from 'framer-motion';
 import Stamp from '@/components/scrap/Stamp';
 import Doodle from '@/components/scrap/Doodle';
 import Heading from '@/components/scrap/Heading';
+import Title from '@/components/scrap/Title';
 
 const ITEMS = [
-  'שני מפגשים מעשיים בני שלוש שעות כל אחד.',
-  'עבודה על העסק שלך תוך כדי הלמידה.',
-  'מדריך כתוב ומפורט עם כל מה שנלמד, צעד אחרי צעד. גם אם משהו לא יתיישב בערב, תצאי עם הכול כתוב ותוכלי לחזור אליו בבית, בקצב שלך.',
-  'קבוצת וואטסאפ של משתתפות המחזור, שבה אני עונה לשאלות מתחילת הקורס ועד חודש לאחר סיומו. אפשר גם להתייעץ ולשתף בין המשתתפות.',
-  'קבוצה קטנה ואינטימית, כדי שיהיה זמן להתייחס לכל אחת ולעסק שלה.',
+  'שני מפגשים מעשיים, שלוש שעות כל אחד.',
+  'עבודה על העסק שלך, תוך כדי הלמידה.',
+  'מדריך כתוב, צעד אחרי צעד. מה שלא התיישב בערב מחכה לך בבית, בקצב שלך.',
+  'קבוצת וואטסאפ של המחזור. אני עונה לשאלות מהיום הראשון ועד חודש אחרי הקורס.',
+  'קבוצה קטנה, כדי שיהיה זמן לכל אחת ולעסק שלה.',
   'ארוחת ערב בשני המפגשים.',
 ];
 
@@ -35,19 +36,19 @@ export default function CAbout() {
         >
           <Stamp innerClassName="bg-[#fffdf9] px-7 py-10 md:px-10 md:py-12">
             <p className="text-[11px] tracking-[0.08em] text-[#5E1D1D]/65">(מי מלמדת)</p>
-            <h2 className="mt-3 font-heading text-[34px] md:text-[44px] text-[#5E1D1D]">קצת <span className="text-[#A86A78]">עליי</span></h2>
+            <Title lines={['קצת', { t: '*עליי*', pad: 1.4 }]} className="mt-3 text-[34px] md:text-[44px]" />
             <p className="mt-5 text-[16px] leading-relaxed text-[#2a1414]/80">
-              אני הדראל. בניתי בעצמי, בעזרת AI ובלי מפתח, את Plania, אפליקציה לתכנון ארוחות וניהול הבית, את האתר שאת קוראת עכשיו, ומערכות ואתרים לעסקים קטנים.
+              אני הדראל. בניתי לבד, עם AI ובלי מפתח, את Plania, את האתר שאת קוראת עכשיו ומערכות לעסקים קטנים.
             </p>
             <p className="mt-4 text-[16px] leading-relaxed text-[#2a1414]/80">
-              אני עובדת עם הכלים האלה כל יום, בעסק שלי ובעסקים של אחרות, ולכן אני מלמדת רק את מה שאני באמת משתמשת בו.
+              אני עובדת עם הכלים האלה כל יום. אז אני מלמדת רק מה שאני באמת משתמשת בו.
             </p>
             <p className="mt-6 font-heading text-[20px] text-[#5E1D1D]">הדראל</p>
           </Stamp>
-          <Doodle name="bow" className="absolute -bottom-8 -left-2 w-16 text-[#8E3B46]" delay={0.8} />
+          <Doodle name="bow" className="absolute -bottom-8 -left-2 w-16 text-[#A86A78]" delay={0.8} />
         </motion.div>
         <div className="bg-[#fffdf9] px-7 py-10 md:px-10 md:py-12 shadow-[0_18px_40px_rgba(60,20,20,0.10)] rotate-[0.8deg]">
-          <Heading kicker="מה כלול" title="מה תקבלי" accent="במסגרת הקורס?" />
+          <Heading kicker="מה כלול" lines={['מה מקבלים', { t: 'ב*קורס?*', pad: 1.2 }]} />
           <ul className="mt-7">
             {ITEMS.map((item, i) => (
               <motion.li

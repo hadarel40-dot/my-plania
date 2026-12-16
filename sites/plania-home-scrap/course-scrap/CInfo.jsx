@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import Heading from '@/components/scrap/Heading';
+import Title from '@/components/scrap/Title';
 import Doodle from '@/components/scrap/Doodle';
 
 const ROWS = [
@@ -13,9 +14,9 @@ const ROWS = [
 export default function CInfo() {
   const reduce = useReducedMotion();
   return (
-    <section className="bg-[#faf6f1] px-5 md:px-8 py-20 md:py-28 overflow-hidden">
+    <section className="bg-[#FAF6F1] px-5 md:px-8 py-20 md:py-28 overflow-hidden">
       <div className="mx-auto max-w-[1000px]">
-        <Heading center kicker="הפרטים" title="פרטי" accent="הקורס" />
+        <Heading center kicker="הפרטים" lines={['כל *הפרטים*']} />
         <motion.div
           className="relative mt-12 md:mt-14 grid md:grid-cols-[1fr_200px] bg-[#F2E4BD] shadow-[0_18px_40px_rgba(60,20,20,0.12)]"
           initial={reduce ? false : { opacity: 0, y: 40, rotate: 2 }}
@@ -37,17 +38,17 @@ export default function CInfo() {
               <p className="font-heading text-[26px] leading-none">6 מקומות</p>
               <p className="mt-1 text-[12px] text-[#5E1D1D]/70">קבוצה קטנה ואינטימית</p>
             </div>
-            <span className="hidden md:block absolute -top-3 -right-3 w-6 h-6 rounded-full bg-[#faf6f1]" />
-            <span className="hidden md:block absolute -bottom-3 -right-3 w-6 h-6 rounded-full bg-[#faf6f1]" />
-            <span className="md:hidden absolute -top-3 -right-3 w-6 h-6 rounded-full bg-[#faf6f1]" />
-            <span className="md:hidden absolute -top-3 -left-3 w-6 h-6 rounded-full bg-[#faf6f1]" />
+            <span className="hidden md:block absolute -top-3 -right-3 w-6 h-6 rounded-full bg-[#FAF6F1]" />
+            <span className="hidden md:block absolute -bottom-3 -right-3 w-6 h-6 rounded-full bg-[#FAF6F1]" />
+            <span className="md:hidden absolute -top-3 -right-3 w-6 h-6 rounded-full bg-[#FAF6F1]" />
+            <span className="md:hidden absolute -top-3 -left-3 w-6 h-6 rounded-full bg-[#FAF6F1]" />
           </div>
         </motion.div>
         <div className="mt-16 grid md:grid-cols-[0.6fr_1fr] gap-6 md:gap-14">
-          <h3 className="font-heading text-[30px] md:text-[42px] leading-tight text-[#5E1D1D]">למי הקורס <span className="text-[#A86A78]">מתאים?</span></h3>
+          <Title as="h3" lines={['למי זה', { t: '*מתאים?*', pad: 1.5 }]} className="text-[30px] md:text-[42px]" />
           <div className="space-y-4 text-[16px] md:text-[17px] leading-relaxed text-[#2a1414]/80">
-            <p>לבעלות עסקים שרוצות ללמוד להשתמש בכלי AI כדי ליצור תוכן, לבנות נכסים דיגיטליים ולייעל את העבודה שלהן.</p>
-            <p>הקורס מתאים גם למי שעדיין לא התנסתה בכלים האלה, וגם למי שכבר התחילה לשחק איתם ורוצה להבין איך להפוך אותם לכלים מעשיים בעסק.</p>
+            <p>לבעלות עסקים שרוצות ליצור תוכן, לבנות נכסים דיגיטליים ולעבוד חכם יותר, עם AI.</p>
+            <p>גם אם עוד לא ניסית אף פעם, וגם אם כבר שיחקת קצת ורוצה להפוך את זה לכלי אמיתי בעסק.</p>
           </div>
         </div>
         <p className="mt-12 text-[14px] leading-relaxed text-[#5E1D1D]/70 px-5 py-4 border border-dashed border-[#5E1D1D]/25 rounded-md">

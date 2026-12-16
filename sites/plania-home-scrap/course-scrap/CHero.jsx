@@ -4,19 +4,9 @@ import { Image } from '@/components/ui/image';
 import { COURSE_DATES, COURSE_TIME_PLACE, COURSE_PHOTO_CREATE } from '@/lib/course';
 import Stamp from '@/components/scrap/Stamp';
 import Doodle from '@/components/scrap/Doodle';
+import Title from '@/components/scrap/Title';
 
 const EASE = [0.22, 1, 0.36, 1];
-
-function Line({ children, delay }) {
-  const reduce = useReducedMotion();
-  return (
-    <span className="block overflow-hidden pb-[0.12em]">
-      <motion.span className="block" initial={reduce ? false : { y: '108%' }} animate={{ y: '0%' }} transition={{ duration: 1, delay, ease: EASE }}>
-        {children}
-      </motion.span>
-    </span>
-  );
-}
 
 function Collage() {
   const reduce = useReducedMotion();
@@ -73,7 +63,7 @@ function Collage() {
           </Stamp>
         </motion.div>
       </motion.div>
-      <Doodle name="pen" className="absolute bottom-[10%] left-[6%] w-14 md:w-16 text-[#8E3B46]" delay={1.8} />
+      <Doodle name="pen" className="absolute bottom-[10%] left-[6%] w-14 md:w-16 text-[#A86A78]" delay={1.8} />
     </div>
   );
 }
@@ -86,23 +76,21 @@ export default function CHero() {
     transition: { duration: 0.8, delay, ease: EASE },
   });
   return (
-    <section className="relative overflow-hidden bg-[#faf6f1]">
+    <section className="relative overflow-hidden bg-[#FAF6F1]">
       <div className="mx-auto max-w-[1200px] px-5 md:px-8 pt-12 pb-16 md:pt-20 md:pb-24 grid md:grid-cols-[1fr_1.05fr] gap-10 md:gap-12 items-center">
         <div>
           <motion.p {...fade(0)} className="text-[12px] tracking-[0.06em] text-[#5E1D1D]/70">(קורס AI לבעלות עסקים)</motion.p>
-          <h1 className="mt-5 font-heading text-[#5E1D1D] text-[40px] leading-[1.08] md:text-[58px] lg:text-[68px]">
-            <Line delay={0.12}>העסק שלך יכול</Line>
-            <Line delay={0.24}>לעשות הרבה יותר.</Line>
-            <Line delay={0.36}><span className="text-[#A86A78]">ואת לא צריכה</span></Line>
-            <Line delay={0.48}><span className="text-[#A86A78]">לעשות הכול לבד.</span></Line>
-          </h1>
-          <motion.p {...fade(0.7)} className="mt-6 max-w-[440px] text-[16px] md:text-[17px] leading-relaxed text-[#2a1414]/75">
+          <Title as="h1" onLoad delay={0.1} lines={['העסק שלך', { t: 'יכול *יותר.*', pad: 1.6 }, '_ואת לא צריכה_', { t: '_לעשות הכול לבד._', pad: 0.8 }]} className="mt-5 text-[42px] md:text-[60px] lg:text-[70px]" />
+          <motion.p {...fade(0.7)} className="mt-6 max-w-[440px] text-[17px] md:text-[18px] leading-relaxed text-[#2a1414]/80">
+            שני ערבים מעשיים שבהם את בונה לעסק שלך, עם AI.
+          </motion.p>
+          <motion.p {...fade(0.8)} className="mt-3 max-w-[440px] text-[14px] md:text-[15px] leading-relaxed text-[#2a1414]/60">
             {COURSE_DATES}
             <br />
             {COURSE_TIME_PLACE}
           </motion.p>
           <motion.div {...fade(0.85)} className="mt-9 flex flex-wrap items-center gap-3">
-            <a href="#signup" className="h-12 px-7 inline-flex items-center rounded-md bg-[#5E1D1D] text-[#faf6f1] text-[15px] font-semibold transition-colors hover:bg-[#4a1616]">
+            <a href="#signup" className="h-12 px-7 inline-flex items-center rounded-md bg-[#5E1D1D] text-[#FAF6F1] text-[15px] font-semibold transition-colors hover:bg-[#4a1616]">
               להרשמה לקורס
             </a>
             <a href="#program" className="h-12 px-7 inline-flex items-center rounded-md border border-[#5E1D1D]/40 text-[#5E1D1D] text-[15px] font-semibold transition-colors hover:bg-[#5E1D1D]/5">

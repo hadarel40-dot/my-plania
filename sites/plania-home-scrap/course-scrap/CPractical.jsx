@@ -6,9 +6,9 @@ import Polaroid from './Polaroid';
 // Hadarel's own photo: working on the laptop at home.
 const LAPTOP_PHOTO = 'https://media.base44.com/images/public/6ac284b25278ab1689bc08f5/d50e8e6a137182646bc6cf984ad51ebc_hadarel-business.jpg';
 const STEPS = [
-  'אני לא רוצה שתצאי מהקורס עם רשימה של כלים חדשים ותחושה שיום אחד תצטרכי למצוא זמן ללמוד אותם.',
-  'במהלך המפגשים נעבוד באופן מעשי, צעד אחר צעד, וניישם את מה שאנחנו לומדות על העסק שלך.',
-  'נתחיל מהבסיס, גם אם עוד לא השתמשת ב-Claude או בכלי AI אחרים, ונבנה בהדרגה את היכולת שלך ליצור ולעבוד באופן עצמאי יותר.',
+  'אני לא רוצה שתצאי עם רשימת כלים ותחושה של "יום אחד אלמד את זה".',
+  'אנחנו עובדות באמת, צעד אחרי צעד, על העסק שלך.',
+  'מתחילות מהבסיס, גם אם אף פעם לא פתחת את Claude.',
 ];
 
 export default function CPractical() {
@@ -17,7 +17,7 @@ export default function CPractical() {
     <section className="bg-[#F6EDEE] px-5 md:px-8 py-20 md:py-28 overflow-hidden">
       <div className="mx-auto max-w-[1100px] grid md:grid-cols-[1fr_0.85fr] gap-14 md:gap-16 items-center">
         <div>
-          <Heading kicker="איך זה נראה בפועל" title="לא רק לומדות." accent="יוצרות." />
+          <Heading kicker="איך זה נראה בפועל" lines={['לא רק לומדות.', { t: '*יוצרות.*', pad: 2 }]} />
           <ol className="mt-8 space-y-5">
             {STEPS.map((s, i) => (
               <motion.li
@@ -34,12 +34,12 @@ export default function CPractical() {
             ))}
           </ol>
           <p className="mt-9 pt-6 border-t border-[#5E1D1D]/15 font-heading text-[20px] md:text-[23px] leading-snug text-[#5E1D1D]">
-            המטרה היא שתצאי עם ידע מעשי, תוצרים ראשונים לעסק שלך (למשל פוסט או קרוסלה, אתר ראשון ותהליך אוטומטי אחד) ויכולת להמשיך להתנסות ולבנות גם בהמשך.
+            את יוצאת עם דברים אמיתיים ביד: פוסט או קרוסלה, אתר ראשון ותהליך אוטומטי אחד. ועם הביטחון להמשיך לבד.
           </p>
         </div>
         <div className="relative">
           <Polaroid src={LAPTOP_PHOTO} alt="יד על מחשב נייד פתוח, על כרית בבית" caption="ככה זה נראה אצלי" focalPointY={0.4} />
-          <Doodle name="pen" className="absolute -bottom-6 right-2 w-16 text-[#8E3B46]" delay={0.6} />
+          <Doodle name="pen" className="absolute -bottom-6 right-2 w-16 text-[#A86A78]" delay={0.6} />
         </div>
       </div>
     </section>

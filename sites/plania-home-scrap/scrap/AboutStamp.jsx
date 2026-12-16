@@ -19,9 +19,9 @@ export default function AboutStamp() {
         transition={{ duration: 1.1, ease: EASE }}
       >
         <Stamp bg="#fffdf9" innerClassName="bg-[#fffdf9] px-7 py-12 md:px-14 md:py-16 text-center">
-          <p className="text-[11px] tracking-[0.08em] text-[#5E1D1D]/65">(קצת עליי)</p>
+          <p className="text-[11px] tracking-[0.08em] text-[#5E1D1D]/65">(איך זה התחיל)</p>
           <p className="mt-5 font-heading text-[22px] md:text-[27px] leading-[1.45] text-[#5E1D1D]">
-            &quot;התחתנתי צעירה, ולנהל בית, לעבוד ולשלב הכול ביחד התברר כמורכב. אז התחלתי לבנות לעצמי מערכות קטנות שעושות סדר. היום אני בונה אותן גם בשבילך.&quot;
+            &quot;התחתנתי צעירה, ופתאום היה צריך לנהל בית, לעבוד ולשלב הכול ביחד. היו לי <span className="text-[#A86A78] text-[1.15em]">מיליון דברים בראש</span>, אז התחלתי בקטן: דף, פתקים, אקסלים. וככה, לאט לאט, נולדה Plania.&quot;
           </p>
           <p className="mt-6 text-[14px] text-[#2a1414]/60">הדראל, Plania's</p>
         </Stamp>

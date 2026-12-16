@@ -36,9 +36,9 @@ const PAPER = {
 export default function CEvenings() {
   const reduce = useReducedMotion();
   return (
-    <section className="bg-[#EFE5D8] px-5 md:px-8 py-20 md:py-28 overflow-hidden">
+    <section className="bg-[#ECE2D4] px-5 md:px-8 py-20 md:py-28 overflow-hidden">
       <div className="mx-auto max-w-[1080px]">
-        <Heading center kicker="התכנית" title="מה קורה" accent="בכל ערב?" />
+        <Heading center kicker="התכנית" lines={['מה קורה', { t: 'בכל *ערב?*', pad: 2 }]} />
         <div className="mt-14 md:mt-16 grid md:grid-cols-2 gap-10 md:gap-12">
           {EVENINGS.map((e, i) => (
             <motion.article
@@ -51,7 +51,7 @@ export default function CEvenings() {
               transition={{ duration: 1.1, delay: i * 0.15, ease: EASE }}
             >
               <span className="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-7 rotate-[-3deg]" style={{ background: e.tape, opacity: 0.9 }} />
-              <span className="absolute top-0 bottom-0 right-12 w-px bg-[#B5848E]/45" aria-hidden="true" />
+              <span className="absolute top-0 bottom-0 right-12 w-px bg-[#A86A78]/45" aria-hidden="true" />
               <div className="pr-8">
                 <p className="text-[12px] text-[#A86A78]">ערב {e.n} · {e.date} · 18:00 עד 21:00</p>
                 <h3 className="mt-1 font-heading text-[30px] md:text-[36px] leading-tight text-[#5E1D1D]">{e.title}</h3>

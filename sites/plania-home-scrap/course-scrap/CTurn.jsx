@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import Stamp from '@/components/scrap/Stamp';
 import Doodle from '@/components/scrap/Doodle';
+import Title from '@/components/scrap/Title';
 
 export default function CTurn() {
   const reduce = useReducedMotion();
@@ -14,15 +15,13 @@ export default function CTurn() {
         transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
       >
         <Stamp innerClassName="bg-[#fffdf9] px-7 py-12 md:px-16 md:py-16 text-center">
-          <Doodle name="sparkle" className="mx-auto w-9 text-[#B5848E]" delay={0.5} />
-          <p className="mt-4 font-heading text-[34px] md:text-[54px] leading-[1.1] text-[#5E1D1D]">
-            כאן AI יכול <span className="text-[#A86A78]">לשנות את התמונה.</span>
-          </p>
+          <Doodle name="sparkle" className="mx-auto w-9 text-[#A86A78]" delay={0.5} />
+          <Title center lines={['כאן AI יכול', { t: '*לשנות*', pad: 2 }, 'את התמונה.']} className="mt-4 text-[34px] md:text-[54px]" />
           <div className="mt-8 grid md:grid-cols-2 gap-5 md:gap-10 text-right text-[16px] md:text-[17px] leading-relaxed text-[#2a1414]/75">
-            <p>לא כי הוא הולך לנהל את העסק במקומך, ולא כי הוא יכול להחליף את הניסיון, היצירתיות וההיכרות שלך עם הלקוחות שלך.</p>
-            <p>אלא כי כשאת יודעת לעבוד איתו נכון, יש לך יותר אפשרויות. את יכולה ליצור, לבנות, להתנסות ולפתור בעיות שבעבר דרשו ממך הרבה יותר זמן, כסף או עזרה מבחוץ.</p>
+            <p>לא כי הוא ינהל את העסק במקומך. הניסיון, היצירתיות וההיכרות עם הלקוחות נשארים שלך.</p>
+            <p>אלא כי כשיודעים לעבוד איתו נכון, פתאום יש יותר אפשרויות. דברים שדרשו זמן, כסף או עזרה מבחוץ, את עושה לבד.</p>
           </div>
-          <p className="mt-9 pt-7 border-t border-[#5E1D1D]/15 font-heading text-[22px] md:text-[28px] text-[#5E1D1D]">וזה בדיוק מה שנלמד לעשות בקורס.</p>
+          <p className="mt-9 pt-7 border-t border-[#5E1D1D]/15 font-heading text-[22px] md:text-[28px] text-[#5E1D1D]">וזה בדיוק מה שנלמד בקורס.</p>
         </Stamp>
       </motion.div>
     </section>

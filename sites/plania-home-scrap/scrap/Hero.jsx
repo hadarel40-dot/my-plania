@@ -5,24 +5,9 @@ import { Image } from '@/components/ui/image';
 import { COURSE_PHOTO } from '@/lib/course';
 import Stamp from './Stamp';
 import Doodle from './Doodle';
+import Title from './Title';
 
 const EASE = [0.22, 1, 0.36, 1];
-
-function Line({ children, delay }) {
-  const reduce = useReducedMotion();
-  return (
-    <span className="block overflow-hidden pb-[0.12em]">
-      <motion.span
-        className="block"
-        initial={reduce ? false : { y: '108%' }}
-        animate={{ y: '0%' }}
-        transition={{ duration: 1, delay, ease: EASE }}
-      >
-        {children}
-      </motion.span>
-    </span>
-  );
-}
 
 function Envelope() {
   return (
@@ -30,8 +15,8 @@ function Envelope() {
       <rect x="2" y="2" width="196" height="136" rx="4" fill="#fbf7f0" stroke="#e4d8c8" />
       <path d="M2 6 L100 78 L198 6" fill="#f3ebdf" stroke="#e4d8c8" />
       <path d="M2 138 L82 66 M198 138 L118 66" stroke="#eadfcf" fill="none" />
-      <circle cx="100" cy="76" r="19" fill="#8E3B46" />
-      <circle cx="100" cy="76" r="14" fill="none" stroke="#B0596A" strokeWidth="1.5" />
+      <circle cx="100" cy="76" r="19" fill="#5E1D1D" />
+      <circle cx="100" cy="76" r="14" fill="none" stroke="#C99AA4" strokeWidth="1.5" />
       <text x="100" y="83" textAnchor="middle" fontFamily="Bellefair, serif" fontSize="20" fill="#f3dfe2">P</text>
     </svg>
   );
@@ -90,8 +75,8 @@ function Collage() {
           </Stamp>
         </motion.div>
       </motion.div>
-      <Doodle name="sparkle" className="absolute top-[38%] right-[0%] w-8 md:w-10 text-[#B5848E]" delay={1.6} />
-      <Doodle name="bow" className="absolute bottom-[8%] left-[8%] w-14 md:w-16 text-[#8E3B46]" delay={1.8} />
+      <Doodle name="sparkle" className="absolute top-[38%] right-[0%] w-8 md:w-10 text-[#A86A78]" delay={1.6} />
+      <Doodle name="bow" className="absolute bottom-[8%] left-[8%] w-14 md:w-16 text-[#A86A78]" delay={1.8} />
     </div>
   );
 }
@@ -105,35 +90,15 @@ export default function Hero() {
   });
 
   return (
-    <section className="relative overflow-hidden bg-[#faf6f1]">
+    <section className="relative overflow-hidden bg-[#FAF6F1]">
       <div className="mx-auto max-w-[1200px] px-5 md:px-8 pt-12 pb-16 md:pt-20 md:pb-24 grid md:grid-cols-[1fr_1.05fr] gap-10 md:gap-12 items-center">
         <div>
           <motion.p {...fade(0)} className="text-[12px] tracking-[0.06em] text-[#5E1D1D]/70">
-            (מערכות חכמות לבית, לעסק ולטיול)
+            (בבית, בעסק ובטיול)
           </motion.p>
-          <h1 className="mt-5 font-heading text-[#5E1D1D] text-[44px] leading-[1.06] md:text-[64px] lg:text-[76px]">
-            <Line delay={0.12}>רעיונות שהופכים</Line>
-            <Line delay={0.26}>
-              למערכות{' '}
-              <span className="relative inline-block text-[#A86A78]">
-                שעובדות.
-                <svg viewBox="0 0 120 12" preserveAspectRatio="none" className="absolute -bottom-1 right-0 w-full h-3" aria-hidden="true">
-                  <motion.path
-                    d="M118 7 C 90 2, 50 3, 2 8"
-                    fill="none"
-                    stroke="#B5848E"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    initial={reduce ? false : { pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 0.9, delay: 1.1, ease: 'easeInOut' }}
-                  />
-                </svg>
-              </span>
-            </Line>
-          </h1>
+          <Title as="h1" onLoad delay={0.1} lines={['רעיונות', { t: 'שהופכים *למערכות*', pad: 1.2 }, { t: '_שעובדות._', pad: 3 }]} className="mt-5 text-[46px] md:text-[64px] lg:text-[76px]" />
           <motion.p {...fade(0.55)} className="mt-6 max-w-[440px] text-[17px] md:text-[18px] leading-relaxed text-[#2a1414]/75">
-            אני הדראל. אני בונה אפליקציות, אתרים ותכנוני טיול שעושים סדר בחיים, ומלמדת בעלות עסקים לבנות לבד עם AI.
+            אני הדראל. היו לי מיליון דברים בראש, אז התחלתי לבנות לעצמי סדר. היום אני בונה אותו גם בשבילך, ומלמדת איך לבנות לבד עם AI.
           </motion.p>
           <motion.div {...fade(0.7)} className="mt-9 flex flex-wrap items-center gap-3">
             <Link
@@ -144,7 +109,7 @@ export default function Hero() {
             </Link>
             <Link
               to="/course"
-              className="h-12 px-7 inline-flex items-center rounded-md bg-[#5E1D1D] text-[#faf6f1] text-[15px] font-semibold transition-colors hover:bg-[#4a1616]"
+              className="h-12 px-7 inline-flex items-center rounded-md bg-[#5E1D1D] text-[#FAF6F1] text-[15px] font-semibold transition-colors hover:bg-[#4a1616]"
             >
               לקורס AI
             </Link>
