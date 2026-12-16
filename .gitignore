@@ -4,3 +4,4 @@ plania-dashboard-code.zip
 
 # reel-editor work folders: raw footage and renders stay out of git
 reels/
+__pycache__/
