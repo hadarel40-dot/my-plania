@@ -13,3 +13,10 @@ the repo copy directly). Write any voice updates back to the repo copy, and do t
 `swipe.md` and other files the skills keep under `~/.claude/instagram/`.
 
 All Instagram output is in Hebrew.
+
+## Reel editor (reel-editor)
+
+The skill `.claude/skills/reel-editor/` edits reels from raw footage (brand, style, cleanup,
+storyboard, edit). Its memory lives in the repo under `.claude/reel-editor/` (brand, styles,
+learned fixes, history): update it there and commit it after every reel. Raw footage and renders
+go in `reels/` (git-ignored).
