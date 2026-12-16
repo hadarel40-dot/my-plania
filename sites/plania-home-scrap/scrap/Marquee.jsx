@@ -1,0 +1,27 @@
+const ITEMS = ['רעיונות שהופכים למערכות שעובדות', 'בבית', 'בעסק', 'בטיול', 'בונות לבד עם AI'];
+
+function Row({ hidden }) {
+  return (
+    <div className="flex shrink-0" aria-hidden={hidden || undefined}>
+      {[...ITEMS, ...ITEMS].map((t, i) => (
+        <span key={i} dir="rtl" className="flex items-center gap-7 px-7 font-heading text-[17px] md:text-[19px] text-[#5E1D1D]/85 whitespace-nowrap">
+          {t}
+          <svg viewBox="0 0 48 48" className="w-3.5 h-3.5 text-[#B5848E]" aria-hidden="true">
+            <path d="M24 6c1 10 4 15 14 18-10 3-13 8-14 18-1-10-4-15-14-18 10-3 13-8 14-18z" fill="currentColor" />
+          </svg>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+export default function Marquee() {
+  return (
+    <div className="relative overflow-hidden bg-[#EFE5D8] border-y border-[#5E1D1D]/10 py-3.5" dir="ltr">
+      <div className="flex w-max animate-[plania-marquee_45s_linear_infinite] motion-reduce:animate-none">
+        <Row />
+        <Row hidden />
+      </div>
+    </div>
+  );
+}
