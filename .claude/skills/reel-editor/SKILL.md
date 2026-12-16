@@ -188,6 +188,13 @@ After the reel is approved:
 1. Append to `.claude/reel-editor/history.md`: date, account, topic, style, length, what she fixed.
 2. Commit memory (brand, styles, learned, history; never the raw video) and push to the branch.
 
+## Nightly run from Drive
+
+A scheduled task edits whatever she drops into the Drive folder "עורך ריילים / 1 צילומים לעריכה" and
+leaves the finished reel, storyboard and notes in "2 ריילים מוכנים". The playbook, folder IDs and rules
+are in `.claude/reel-editor/nightly.md`; what was already edited is in `drive-processed.json`. When she
+approves or fixes a nightly reel in chat, update its line in `history.md` and save lasting fixes as usual.
+
 ## Notes
 
 - Captions are drawn with Pillow (right to left, correct Hebrew order, mixed English) and laid over
