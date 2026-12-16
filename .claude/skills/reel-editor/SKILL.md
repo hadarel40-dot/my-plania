@@ -135,6 +135,7 @@ script cannot judge content:
 - Add on-screen texts: `"texts": [{"text": "...", "start": 0, "end": 2.5}]` (seconds on the
   final timeline). The first one is the hook, written for the eye, max ~7 words.
 - Optional: per segment `"zoom": 1.15` to force a punch-in, `1.0` to block one.
+- B-roll with no talking: `"mute_source": true` in the edl (or `"mute": true` per segment) drops the clips' own sound; add music.
 - Music: `"music": {"file": "video-editor/public/music/chill-lofi.mp3", "volume": 0.12}`.
 
 Target length: what she asked for; otherwise what the style says; otherwise 20-45 seconds.
@@ -162,7 +163,13 @@ python3 $R render edl.json -s <style.json> -b .claude/reel-editor/brand.json -o 
 Output is Instagram-ready: 1080x1920, 30fps, H.264 high, AAC 48k, loudness -14 LUFS, faststart.
 Before sending, check `check.jpg` for: captions not over the face, not cut at the edges, logo not
 over captions, hook readable. Then send `reel.mp4` with SendUserFile (display: attach) and tell
-her in one or two lines what she got. If the file is over ~30MB, upload it to her Drive too.
+her in one or two lines what she got.
+
+**Drive limits (the Google Drive connector):** it downloads files only up to 10MB and uploads only up to
+about 7MB. To put a reel in her Drive, make a copy that fits: `python3 $R shrink reel.mp4 -o reel_drive.mp4`
+(two-pass, ~6.3MB; fine for reels up to ~30s). A raw file over 10MB cannot be fetched from Drive: ask her
+to send it in the chat (up to 30MB), or to share that one file by link, then fetch it from
+`drive.usercontent.google.com/download?id=<id>&export=download&confirm=t`, and remind her to unshare it.
 
 **Fixes in words.** "הכתוביות גדולות מדי" means change only that: `captions.size` in the style
 (e.g. 88 to 72), re-render, nothing else. Common mappings:

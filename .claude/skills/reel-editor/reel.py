@@ -423,8 +423,17 @@ def hex_rgba(h, a=255):
 
 def rtl_units(words):
     """Group consecutive non-Hebrew words (e.g. 'Claude Code') so they keep their own order."""
-    units = []
-    for w in words:
+    units, split = [], []
+    for w in words:  # trailing punctuation of an English word belongs to the RTL flow
+        m = re.match(r"^(.*[A-Za-z0-9])([.,!?:;]+)$", w["w"])
+        if m and not HEB.search(w["w"]):
+            split += [{**w, "w": m.group(1)}, {**w, "w": m.group(2), "punct": True}]
+        else:
+            split.append(w)
+    for w in split:
+        if w.get("punct"):
+            units.append({"text": w["w"], "idx": [w["i"]], "latin": False, "glue": True})
+            continue
         latin = not HEB.search(w["w"]) and re.search(r"[A-Za-z]", w["w"])
         if latin and units and units[-1]["latin"]:
             units[-1]["idx"].append(w["i"]); units[-1]["text"] += " " + w["w"]
@@ -438,7 +447,7 @@ def draw_line_rtl(d, words, font, cx, cy, colors, stroke, stroke_fill, box=None,
     space = d.textlength(" ", font=font)
     units = rtl_units(words)
     widths = [d.textlength(u["text"], font=font, direction="ltr" if u["latin"] else "rtl") for u in units]
-    total = sum(widths) + space * (len(units) - 1)
+    total = sum(widths) + space * (len(units) - 1 - sum(1 for u in units if u.get("glue")))
     asc, desc = font.getmetrics()
     top = cy - (asc + desc) / 2
     if box:
@@ -446,6 +455,8 @@ def draw_line_rtl(d, words, font, cx, cy, colors, stroke, stroke_fill, box=None,
                             radius=pad, fill=box)
     x = cx + total / 2
     for u, wdt in zip(units, widths):
+        if u.get("glue"):
+            x += space
         x -= wdt
         d.text((x, top), u["text"], font=font, fill=colors[u["idx"][0]],
                direction="ltr" if u["latin"] else "rtl", stroke_width=stroke, stroke_fill=stroke_fill)
@@ -454,6 +465,19 @@ def draw_line_rtl(d, words, font, cx, cy, colors, stroke, stroke_fill, box=None,
 
 
 def wrap_words(d, words, font, max_w):
+    """Greedy wrap, then narrow the width as far as the line count allows (no lonely last word)."""
+    lines = _greedy(d, words, font, max_w)
+    lo, hi = max_w * 0.4, max_w
+    for _ in range(12):
+        mid = (lo + hi) / 2
+        if len(_greedy(d, words, font, mid)) == len(lines):
+            hi = mid
+        else:
+            lo = mid
+    return _greedy(d, words, font, hi)
+
+
+def _greedy(d, words, font, max_w):
     lines, cur = [], []
     for w in words:
         test = cur + [w]
@@ -475,8 +499,13 @@ def render_state(state, style, brand, path, size):
     cap_font_file = cs.get("font") if cs.get("font") and os.path.exists(cs["font"]) else font_file
     for hook in state["hooks"]:
         f = pil_font(hs["size"], font_file)
-        ws = [{"w": w, "i": i} for i, w in enumerate(hook["text"].split())]
-        lines = wrap_words(d, ws, f, W * 0.82)
+        lines, i = [], 0
+        for para in hook["text"].split("\n"):  # "\n" in the text forces a line break
+            ws = []
+            for w in para.split():
+                ws.append({"w": w, "i": i}); i += 1
+            if ws:
+                lines += wrap_words(d, ws, f, W * 0.82)
         y0 = H * hook.get("y", hs["y"]) - (len(lines) - 1) * f.size * 0.62
         for n, ln in enumerate(lines):
             draw_line_rtl(d, ln, f, W / 2, y0 + n * f.size * 1.25, {w["i"]: hex_rgba(hs["color"]) for w in ln},
@@ -579,7 +608,7 @@ def cmd_render(a):
         zw, zh = int(W * z) // 2 * 2, int(H * z) // 2 * 2
         fc.append(f"[{i}:v]scale={zw}:{zh}:force_original_aspect_ratio=increase,crop={W}:{H},"
                   f"setsar=1,fps={fps},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
-        if probe(s["src"])["has_audio"]:
+        if probe(s["src"])["has_audio"] and not (edl.get("mute_source") or s.get("mute")):
             fd = min(0.02, dur / 4)
             fc.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,asetpts=PTS-STARTPTS,"
                       f"afade=t=in:d={fd},afade=t=out:st={max(0, dur - fd):.3f}:d={fd}[a{i}]")
@@ -649,6 +678,23 @@ def cmd_frames(a):
     print(contact_sheet(a.file, times, a.out, cols=4))
 
 
+def cmd_shrink(a):
+    """Two-pass re-encode to fit a size limit (the Drive connector uploads only ~7MB)."""
+    dur = probe(a.file)["duration"]
+    vb = int(a.mb * 8 * 1024 * 1024 / dur - 160000)
+    if vb < 600000:
+        raise SystemExit(f"{dur:.0f}s cannot fit in {a.mb}MB at a watchable quality")
+    work = tempfile.mkdtemp()
+    log = os.path.join(work, "pass")
+    run(["ffmpeg", "-v", "error", "-y", "-i", a.file, "-c:v", "libx264", "-b:v", str(vb), "-pass", "1",
+         "-passlogfile", log, "-preset", "medium", "-an", "-f", "mp4", os.devnull])
+    run(["ffmpeg", "-v", "error", "-y", "-i", a.file, "-c:v", "libx264", "-b:v", str(vb), "-pass", "2",
+         "-passlogfile", log, "-preset", "medium", "-profile:v", "high", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", a.out])
+    shutil.rmtree(work, ignore_errors=True)
+    print(f"{a.out}  {os.path.getsize(a.out) / 1048576:.1f}MB")
+
+
 def cmd_probe(a):
     for f in a.files:
         print(json.dumps(probe(f), ensure_ascii=False))
@@ -684,6 +730,9 @@ def main():
     x.add_argument("--music"); x.add_argument("--preview", action="store_true", help="540x960, fast")
     x.add_argument("--no-logo", action="store_true"); x.add_argument("--keep-work", action="store_true")
     x.add_argument("-o", "--out", default="reel.mp4"); x.set_defaults(fn=cmd_render)
+
+    x = sp.add_parser("shrink"); x.add_argument("file"); x.add_argument("--mb", type=float, default=6.3)
+    x.add_argument("-o", "--out", default="reel_drive.mp4"); x.set_defaults(fn=cmd_shrink)
 
     x = sp.add_parser("frames"); x.add_argument("file"); x.add_argument("-n", type=int, default=12)
     x.add_argument("-o", "--out", default="frames.jpg"); x.set_defaults(fn=cmd_frames)
