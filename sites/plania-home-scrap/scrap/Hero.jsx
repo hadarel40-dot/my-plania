@@ -71,7 +71,7 @@ function Collage() {
           <Stamp bg="#fffdf9" innerClassName="bg-[#DCE5DE] aspect-[4/5] flex flex-col items-center justify-center gap-1 text-[#3E5449]">
             <Doodle name="plane" className="w-[42%] h-auto" delay={1.5} />
             <span className="font-heading text-[clamp(14px,2vw,20px)] leading-none">Plania's</span>
-            <span className="text-[clamp(8px,0.9vw,10px)] tracking-[0.08em]">בית · עסק · טיול</span>
+            <span className="text-[clamp(8px,0.9vw,10px)] tracking-[0.08em]">מערכות · AI</span>
           </Stamp>
         </motion.div>
       </motion.div>
@@ -94,18 +94,18 @@ export default function Hero() {
       <div className="mx-auto max-w-[1200px] px-5 md:px-8 pt-12 pb-16 md:pt-20 md:pb-24 grid md:grid-cols-[1fr_1.05fr] gap-10 md:gap-12 items-center">
         <div>
           <motion.p {...fade(0)} className="text-[12px] tracking-[0.06em] text-[#5E1D1D]/70">
-            (בבית, בעסק ובטיול)
+            (מערכות לעסקים · קורס AI)
           </motion.p>
           <Title as="h1" onLoad delay={0.1} lines={['רעיונות', { t: 'שהופכים *למערכות*', pad: 1.2 }, { t: '_שעובדות._', pad: 3 }]} className="mt-5 text-[46px] md:text-[64px] lg:text-[76px]" />
           <motion.p {...fade(0.55)} className="mt-6 max-w-[440px] text-[17px] md:text-[18px] leading-relaxed text-[#2a1414]/75">
-            אני הדראל. היו לי מיליון דברים בראש, אז התחלתי לבנות לעצמי סדר. היום אני בונה אותו גם בשבילך, ומלמדת איך לבנות לבד עם AI.
+            אני הדראל. אני בונה לעסקים מערכות שעושות סדר: אתרים, אפליקציות ותהליכים שחוסכים זמן. ומלמדת בעלות עסקים לבנות לבד, עם AI.
           </motion.p>
           <motion.div {...fade(0.7)} className="mt-9 flex flex-wrap items-center gap-3">
             <Link
-              to="/plania"
+              to="/business"
               className="h-12 px-7 inline-flex items-center rounded-md border border-[#5E1D1D]/40 text-[#5E1D1D] text-[15px] font-semibold transition-colors hover:bg-[#5E1D1D]/5"
             >
-              להכיר את Plania
+              מערכות לעסק
             </Link>
             <Link
               to="/course"

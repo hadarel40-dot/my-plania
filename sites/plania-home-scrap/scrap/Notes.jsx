@@ -6,11 +6,11 @@ import Heading from './Heading';
 
 const EASE = [0.22, 1, 0.36, 1];
 const NOTES = [
-  { text: 'חמש בערב, ואין לי מושג מה מבשלים.', bg: '#ECE2D4', doodle: 'clip', r: -4 },
+  { text: 'כל פוסט לוקח לי ערב שלם.', bg: '#ECE2D4', doodle: 'clip', r: -4 },
   { text: 'פתקים, אקסלים, תזכורות. ושום דבר לא מחובר.', bg: '#DCE5DE', doodle: 'glass', r: 3 },
   { text: 'רוצה אתר לעסק, בלי תקציב של חברת פיתוח.', bg: '#F2E4BD', doodle: 'pen', r: -2 },
   { text: 'הלקוחות שלי מחפשות מידע בין עשרות הודעות בוואטסאפ.', bg: '#EEDADC', doodle: 'bow', r: 4 },
-  { text: 'רוצה לטייל, בלי לבזבז שבוע על תכנון.', bg: '#FAF6F1', doodle: 'plane', r: -3 },
+  { text: 'אותן משימות חוזרות, שוב ושוב, כל שבוע.', bg: '#FAF6F1', doodle: 'pen', r: -3 },
   { text: 'שומעת על AI כל הזמן, ולא יודעת מאיפה מתחילים.', bg: '#DCE5DE', doodle: 'sparkle', r: 2 },
 ];
 

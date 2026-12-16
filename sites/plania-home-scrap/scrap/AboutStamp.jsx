@@ -1,43 +1,52 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import Stamp from './Stamp';
 import Doodle from './Doodle';
+import Heading from './Heading';
 
 const EASE = [0.22, 1, 0.36, 1];
 
+const STEPS = [
+  { n: '01', title: 'מדברות', text: 'את מספרת לי מה תוקע אותך ביום יום של העסק, ואני מקשיבה איפה הולך לך הזמן.', bg: '#EEDADC', doodle: 'glass', r: -3 },
+  { n: '02', title: 'אני בונה', text: 'אתר, אפליקציה או תהליך אוטומטי, בדיוק לפי איך שהעסק שלך עובד. בלי תבניות.', bg: '#F2E4BD', doodle: 'pen', r: 2 },
+  { n: '03', title: 'זה עובד', text: 'את מקבלת מערכת מוכנה, ויודעת להשתמש בה בעצמך. פחות בלגן, יותר זמן.', bg: '#DCE5DE', doodle: 'sparkle', r: -1.5 },
+];
+
+// How working together looks, as three stamped steps on the striped paper.
 export default function AboutStamp() {
   const reduce = useReducedMotion();
   return (
     <section
-      className="px-5 py-24 md:py-32 overflow-hidden"
+      className="px-5 md:px-8 py-20 md:py-28 overflow-hidden"
       style={{ background: 'repeating-linear-gradient(90deg, #DCE5DE 0 28px, #E9EFEA 28px 56px)' }}
     >
-      <motion.div
-        className="relative mx-auto max-w-[600px]"
-        initial={reduce ? false : { opacity: 0, y: 50, rotate: -5 }}
-        whileInView={{ opacity: 1, y: 0, rotate: -1 }}
-        viewport={{ once: true, margin: '0px 0px -15% 0px' }}
-        transition={{ duration: 1.1, ease: EASE }}
-      >
-        <Stamp bg="#fffdf9" innerClassName="bg-[#fffdf9] px-7 py-12 md:px-14 md:py-16 text-center">
-          <p className="text-[11px] tracking-[0.08em] text-[#5E1D1D]/65">(איך זה התחיל)</p>
-          <p className="mt-5 font-heading text-[22px] md:text-[27px] leading-[1.45] text-[#5E1D1D]">
-            &quot;התחתנתי צעירה, ופתאום היה צריך לנהל בית, לעבוד ולשלב הכול ביחד. היו לי <span className="text-[#A86A78] text-[1.15em]">מיליון דברים בראש</span>, אז התחלתי בקטן: דף, פתקים, אקסלים. וככה, לאט לאט, נולדה Plania.&quot;
-          </p>
-          <p className="mt-6 text-[14px] text-[#2a1414]/60">הדראל, Plania's</p>
-        </Stamp>
-        <motion.div
-          className="absolute -bottom-8 -left-4 md:-left-10 w-[104px] md:w-[122px]"
-          initial={reduce ? false : { opacity: 0, scale: 1.45, rotate: -18 }}
-          whileInView={{ opacity: 1, scale: 1, rotate: -8 }}
-          viewport={{ once: true, margin: '0px 0px -15% 0px' }}
-          transition={{ duration: 0.45, delay: 0.7, ease: [0.3, 1.4, 0.5, 1] }}
-        >
-          <Stamp bg="#fffdf9" innerClassName="bg-[#EEDADC] aspect-[4/5] flex flex-col items-center justify-center gap-1 text-[#5E1D1D]">
-            <Doodle name="bow" className="w-12 h-12" delay={1} />
-            <span className="font-heading text-[16px] leading-none">P's</span>
-          </Stamp>
-        </motion.div>
-      </motion.div>
+      <div className="mx-auto max-w-[1040px]">
+        <div className="mx-auto w-fit bg-[#FAF6F1]/85 px-8 py-6 md:px-12">
+          <Heading center kicker="איך זה עובד" lines={['שלושה צעדים,', { t: '*וזהו.*', pad: 0 }]} size="text-[36px] md:text-[52px]" />
+        </div>
+        <div className="mt-12 md:mt-16 grid md:grid-cols-3 gap-8 md:gap-7">
+          {STEPS.map((s, i) => (
+            <motion.div
+              key={s.n}
+              initial={reduce ? false : { opacity: 0, y: 50, rotate: 0 }}
+              whileInView={{ opacity: 1, y: 0, rotate: s.r }}
+              viewport={{ once: true, margin: '0px 0px -12% 0px' }}
+              transition={{ duration: 0.9, delay: i * 0.12, ease: EASE }}
+              className="mx-auto w-full max-w-[330px]"
+            >
+              <Stamp bg="#fffdf9" innerClassName="bg-[#fffdf9] px-7 py-9 md:py-10 text-right">
+                <div className="flex items-center justify-between">
+                  <span className="font-heading text-[40px] leading-none text-[#A86A78]">{s.n}</span>
+                  <span className="grid place-items-center w-12 h-12 rounded-full" style={{ background: s.bg }}>
+                    <Doodle name={s.doodle} className="w-7 h-7 text-[#5E1D1D]" delay={0.5 + i * 0.12} />
+                  </span>
+                </div>
+                <h3 className="mt-6 font-heading text-[28px] leading-tight text-[#5E1D1D]">{s.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-[#2a1414]/75">{s.text}</p>
+              </Stamp>
+            </motion.div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

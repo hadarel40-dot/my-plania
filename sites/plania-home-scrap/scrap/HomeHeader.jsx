@@ -6,9 +6,7 @@ import { LOGO_URL } from '@/lib/brand';
 import { isSplashRunning, onSplashDone } from '@/lib/splashIntro';
 
 const NAV = [
-  { to: '/plania', label: 'Plania' },
   { to: '/business', label: 'לעסקים' },
-  { to: '/travel', label: 'טיולים' },
   { to: '/course', label: 'קורס AI' },
   { to: '/social', label: 'מנהלת סושיאל' },
 ];
