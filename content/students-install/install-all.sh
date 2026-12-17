@@ -52,6 +52,9 @@ add JuliusBrussee/caveman
 add thedotmack/claude-mem
 add ayghri/i-have-adhd
 
+# בונוס: מוצא ומתקין סקילים חדשים לפי בקשה
+add vercel-labs/skills --skill find-skills
+
 # GSD: פקודות /gsd, סוכנים ובדיקות אוטומטיות
 echo; echo "▶ GSD"
 if npx -y get-shit-done-cc@latest --claude --global < /dev/null; then ok+=("GSD"); else failed+=("GSD"); fi
