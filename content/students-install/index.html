@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30 כלים לקלוד קוד</title>
+<meta name="claude:search" content="Hebrew step-by-step guide for installing a kit of 30 Claude Code skills and tools in one go. The reader copies a ready prompt into Claude Code or a script into Terminal, then sees the tools grouped into five teams. Ruled table layout on a stone background with brick accents, like an installation handout or cheat sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Schibsted+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#eeeae4);--panel:light-dark(#fff,#211e1b);--line:light-dark(#111,#4a453f);--soft:light-dark(#5b5650,#aaa39a);--brick:#c8371e;--code:light-dark(#f4f2ee,#12100e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Rubik","Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:800;margin:0 0 14px}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1;font-weight:700;margin:0 0 12px}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--brick)}
+.en{font-family:"Schibsted Grotesk",system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
+.lead{font-size:19px;color:var(--soft)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--panel);border:1.5px solid var(--line);padding:14px}
+.steps b{display:grid;place-items:center;width:44px;height:44px;background:var(--brick);color:#fff;font-size:20px}
+.teams{background:var(--panel);border:2px solid var(--line)}
+.team{display:grid;grid-template-columns:140px minmax(0,1fr);border-top:1.5px solid var(--line)}
+.team:first-child{border-top:0}
+.tname{padding:12px;font-weight:700;border-inline-end:1.5px solid var(--line);background:light-dark(#f4f2ee,#1b1916)}
+.tname small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tool{padding:10px 12px;border-inline-start:1px dashed light-dark(#ccc6bd,#3a3632);border-top:1px dashed light-dark(#ccc6bd,#3a3632);font-size:15px;line-height:1.35}
+.tool:nth-child(-n+3){border-top:0}.tool:nth-child(3n+1){border-inline-start:0}
+.tool .en{font-weight:700;display:block;font-size:15px}
+.tool span{color:var(--soft);font-size:14px}
+@media(max-width:640px){.team{grid-template-columns:minmax(0,1fr)}.tname{border-inline-end:0;border-bottom:1.5px solid var(--line)}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tool:nth-child(n){border-top:1px dashed light-dark(#ccc6bd,#3a3632);border-inline-start:1px dashed light-dark(#ccc6bd,#3a3632)}.tool:nth-child(-n+2){border-top:0}.tool:nth-child(2n+1){border-inline-start:0}}
+.opt{background:var(--panel);border:2px solid var(--line);padding:clamp(16px,3vw,28px);margin-bottom:22px}
+.tag{display:inline-block;background:var(--brick);color:#fff;font-size:14px;padding:2px 10px;margin-bottom:10px}
+.codebox{position:relative;margin-top:12px}
+pre{direction:ltr;text-align:left;background:var(--code);border:1.5px solid var(--line);padding:16px;margin:0;max-height:340px;overflow:auto;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;background:var(--ink);color:var(--bg);border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+button.ok{background:var(--brick);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.bar span{color:var(--soft);font-size:15px}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.notes{grid-template-columns:minmax(0,1fr)}}
+.note{background:var(--panel);border:1.5px solid var(--line);padding:16px}
+.note p{font-size:16px;margin:0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--code);padding:1px 5px;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:16px}
+footer{color:var(--soft);font-size:15px}
+</style>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap hero">
+  <div>
+    <h1>30 כלים לקלוד קוד, בהתקנה אחת</h1>
+    <p class="lead">חמישה צוותים של כלים שהופכים את Claude Code לסטודיו שלם: בנייה, עיצוב, מחקר, תוכן ותפעול. מעתיקים פקודה אחת, מחכים כמה דקות, ומפעילים מחדש.</p>
+    <ol class="steps">
+      <li><b>1</b><div><h3>מוודאים שיש את מה שצריך</h3>Claude Code מותקן, ו-<a href="https://nodejs.org" class="en">Node.js</a> (גרסה 18 ומעלה) ו-<a href="https://git-scm.com" class="en">git</a> במחשב.</div></li>
+      <li><b>2</b><div><h3>מעתיקות את ההוראה ל-Claude Code</h3>לוחצות על "העתקה" באפשרות א' למטה, מדביקות בצ'אט של Claude Code, ומאשרות לו להריץ את הפקודות.</div></li>
+      <li><b>3</b><div><h3>סוגרות ופותחות מחדש</h3>אחרי ההתקנה סוגרים את Claude Code ופותחים אותו שוב, וכל הכלים זמינים בכל פרויקט.</div></li>
+    </ol>
+    <nav class="nav"><a href="#install">איך מתקינים</a><a href="#teams">מה מקבלים</a><a href="#notes">חשוב לדעת</a></nav>
+  </div>
+  <div class="teams" id="teams" aria-label="חמשת הצוותים"></div>
+</div>
+</section>
+
+<section class="band" id="install" style="background:light-dark(#dcd8d1,#1d1a17)">
+<div class="wrap">
+  <h2>איך מתקינים</h2>
+  <p>שתי דרכים, אותה תוצאה. מי שלא רגילה לטרמינל: אפשרות א'.</p>
+
+  <div class="opt">
+    <span class="tag">אפשרות א' · הכי פשוט</span>
+    <h3>מדביקים ל-Claude Code והוא מתקין לבד</h3>
+    <p>פותחים את Claude Code (באפליקציה או בטרמינל), מדביקים את כל הטקסט, ומאשרים כשהוא מבקש להריץ פקודות. עובד גם במק וגם בווינדוס.</p>
+    <div class="codebox"><pre id="prompt"></pre></div>
+    <div class="bar"><button id="cp1" type="button">העתקה</button><span>ההתקנה לוקחת בערך 5 עד 10 דקות.</span></div>
+  </div>
+
+  <div class="opt">
+    <span class="tag">אפשרות ב' · בטרמינל</span>
+    <h3>מריצים את הסקריפט בעצמכן</h3>
+    <p>במק: פותחים את האפליקציה Terminal, מדביקים ולוחצים Enter. בווינדוס: מריצים ב-Git Bash או ב-WSL.</p>
+    <div class="codebox"><pre id="script"></pre></div>
+    <div class="bar"><button id="cp2" type="button">העתקה</button><span>בסוף מופיע סיכום: כמה הותקנו ומה נכשל, אם בכלל.</span></div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="notes">
+<div class="wrap">
+  <h2>חשוב לדעת</h2>
+  <div class="notes">
+    <div class="note"><h3>איך משתמשים</h3><p>פשוט מבקשים מ-Claude מה שרוצים ("תעצב לי דף נחיתה", "תחקור מה מדברים על X ברדיט"), והוא בוחר את הכלי המתאים. אפשר גם לקרוא לכלי בשם, למשל <code>/humanizer</code> או <code>/caveman</code>.</p></div>
+    <div class="note"><h3>עדכון לגרסאות חדשות</h3><p>מדי פעם מריצים בטרמינל <code>npx skills update -g</code>. ל-GSD: <code>/gsd:update</code> ול-GStack: <code>/gstack-upgrade</code>.</p></div>
+    <div class="note"><h3>שני כלים שמתקינים בנפרד</h3><p><b class="en">OpenMontage</b> הוא אולפן וידאו שלם שעובדים בתוכו כפרויקט נפרד: <a class="en" href="https://github.com/OpenMontageInc/OpenMontage">github.com/OpenMontageInc/OpenMontage</a>. <b class="en">Agent Skills</b> הוא מדריך קריאה על פורמט הסקילים, ואין מה להתקין: <a class="en" href="https://github.com/agentskills/agentskills">github.com/agentskills/agentskills</a>.</p></div>
+    <div class="note"><h3>Claude-Mem ו-GStack</h3><p>של Claude-Mem מותקנים הסקילים. מנוע הזיכרון שלו מותקן בנפרד, לפי ההוראות <a href="https://github.com/thedotmack/claude-mem">בעמוד שלו</a>. GStack דורש מחשב מק או לינוקס (בווינדוס: WSL), והוא מוריד לבד את מה שחסר לו.</p></div>
+    <div class="note"><h3>הרבה כלים, בחירה אחת</h3><p>אחרי ההתקנה יש בערך 300 סקילים. אם Claude בוחר כלי לא מתאים, פשוט אומרים לו באיזה להשתמש.</p></div>
+    <div class="note"><h3>משהו נכשל?</h3><p>מריצים שוב: הסקריפט מדלג על מה שכבר הותקן ומשלים את השאר. אם עדיין נכשל, שולחות לי צילום מסך של הסיכום בסוף.</p></div>
+  </div>
+</div>
+</section>
+
+<footer class="band"><div class="wrap">כל הכלים הם קוד פתוח מ-GitHub ושייכים ליוצרים שלהם.</div></footer>
+
+<script>
+{
+const teams=[
+ ["צוות הבנייה","מתכנן, ואז בונה",[["Superpowers","שיטת עבודה שלמה"],["Matt Pocock Skills","סקילים להנדסה"],["Ponytail","קוד מינימלי"],["GStack","ביקורת, בדיקות והגנה"],["GSD","פיתוח לפי מפרט"],["BMAD Method","פיתוח אג'ילי"]]],
+ ["צוות העיצוב","דואג שזה ייראה טוב",[["Taste","כיוון אמנותי"],["UI UX Pro Max","ידע עיצובי מקצועי"],["Impeccable","ביקורת עיצוב"],["Archify","מרעיון לשרטוט"],["Understand Anything","הופך קוד למפת ידע"],["Diagram Design","דיאגרמות נקיות"]]],
+ ["צוות המחקר","מוצא את התשובות",[["REA","הנדסה לאחור"],["Graphify","ממסמכים למפה"],["Agent Reach","קורא טוויטר, רדיט ויוטיוב"],["Career Ops","חיפוש עבודה"],["Headroom","דחיסת קבצים"],["Last 30 Days","חקר נושא ב-30 יום"]]],
+ ["צוות התוכן","סרטונים, מצגות ומילים",[["Anthropic Skills","וורד, אקסל, PDF ומצגות"],["HyperFrames","קוד לסרטון"],["OpenMontage","הפקת וידאו"],["PPT Master","מסמך למצגת"],["Humanizer","מסיר סימני AI"],["Marketing Skills","שיווק וצמיחה"]]],
+ ["צוות התפעול","שומר על קלוד חד",[["ECC","סקילים, זיכרון ואבטחה"],["Karpathy Skills","קובץ כללים אחד"],["Caveman","חיסכון בטוקנים"],["Claude-Mem","זיכרון בין שיחות"],["I Have ADHD","התשובה קודם"],["Agent Skills","מדריך פורמט הסקילים"]]]
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('teams').innerHTML=teams.map(([n,s,t])=>`<div class="team"><div class="tname">${esc(n)}<small>${esc(s)}</small></div><div class="tools">${t.map(([a,b])=>`<div class="tool"><b class="en">${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></div>`).join('');
+
+const script="#!/usr/bin/env bash\n# Installs the \"30 tools for Claude Code\" kit for the whole computer (~/.claude).\n# Run in Terminal on Mac or Linux:  bash install-all.sh\n# Requires Node.js 18+ and git.\n\nset -u\nok=(); failed=()\n\nneed() { command -v \"$1\" >/dev/null 2>&1 || { echo \"חסר $1. התקינו אותו ונסו שוב.\"; exit 1; }; }\nneed node; need npx; need git\n\nadd() { # add <source> [extra args...]\n  echo; echo \"▶ $1\"\n  if npx -y skills add \"$@\" -g -a claude-code -y < /dev/null; then ok+=(\"$1\"); else failed+=(\"$1\"); fi\n}\n\n# צוות 1: הבנייה\nadd obra/superpowers\nadd mattpocock/skills\nadd DietrichGebert/ponytail\nadd bmad-code-org/BMAD-METHOD/skills/core-tools --skill '*'\nadd bmad-code-org/BMAD-METHOD/skills/method --skill '*'\n\n# צוות 2: העיצוב\nadd Leonxlnx/taste-skill\nadd nextlevelbuilder/ui-ux-pro-max-skill\nadd pbakaus/impeccable\nadd tt-a1i/archify\nadd KnowifyLab/Understand-Anything\nadd cathrynlavery/diagram-design\n\n# צוות 3: המחקר\nadd morluto/rea --skill reverse-engineer-anything\nadd Graphify-Labs/graphify\nadd Panniantong/Agent-Reach\nadd career-ops-hq/career-ops\nadd headroomlabs-ai/headroom\nadd mvanhorn/last30days-skill\n\n# צוות 4: התוכן\nadd anthropics/skills\nadd heygen-com/hyperframes\nadd hugohe3/ppt-master\nadd blader/humanizer\nadd coreyhaines31/marketingskills\n\n# צוות 5: התפעול\nadd affaan-m/ECC/.agents/skills --skill '*'\nadd affaan-m/ECC/skills/search-first\nadd multica-ai/andrej-karpathy-skills\nadd JuliusBrussee/caveman\nadd thedotmack/claude-mem\nadd ayghri/i-have-adhd\n\n# GSD: פקודות /gsd, סוכנים ובדיקות אוטומטיות\necho; echo \"▶ GSD\"\nif npx -y get-shit-done-cc@latest --claude --global < /dev/null; then ok+=(\"GSD\"); else failed+=(\"GSD\"); fi\n\n# GStack: התקנה רשמית (מורידה גם את Bun אם חסר)\necho; echo \"▶ GStack\"\nif [ -d \"$HOME/.claude/skills/gstack/.git\" ]; then\n  git -C \"$HOME/.claude/skills/gstack\" pull -q --ff-only || true\nelse\n  git clone -q --single-branch --depth 1 https://github.com/garrytan/gstack.git \"$HOME/.claude/skills/gstack\"\nfi\nif (cd \"$HOME/.claude/skills/gstack\" && ./setup --yes < /dev/null); then ok+=(\"GStack\"); else failed+=(\"GStack\"); fi\n\necho\necho \"════════════════════════════════\"\necho \"הותקנו בהצלחה: ${#ok[@]}\"\nif [ ${#failed[@]} -gt 0 ]; then\n  echo \"נכשלו (אפשר להריץ את הסקריפט שוב):\"\n  printf '  - %s\\n' \"${failed[@]}\"\nfi\necho \"סגרו ופתחו מחדש את Claude Code כדי שהכלים ייטענו.\"\n";
+const prompt="תתקין לי את ערכת 30 הכלים לקלוד קוד, ברמת המחשב כולו (global).\nהרץ את הסקריפט הבא כמו שהוא. אם חסר Node.js או git, תגיד לי איך להתקין ועצור.\nבסוף תכתוב לי בעברית מה הותקן ומה נכשל.\n\n```bash\n"+script+"```\n";
+document.getElementById('script').textContent=script;
+document.getElementById('prompt').textContent=prompt;
+const copy=(id,text)=>{const b=document.getElementById(id);b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);b.textContent='הועתק';b.classList.add('ok')}catch(e){const r=document.createRange();r.selectNodeContents(b.closest('.opt').querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='סמנתי, העתיקו ידנית'}setTimeout(()=>{b.textContent='העתקה';b.classList.remove('ok')},2500)})};
+copy('cp1',prompt);copy('cp2',script);
+}
+</script>
+</body>
+</html>
