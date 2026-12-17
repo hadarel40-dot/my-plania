@@ -100,5 +100,23 @@
         ]
       }
     ]
+  },
+  "extraKnownMarketplaces": {
+    "codeburn": {
+      "source": {
+        "source": "github",
+        "repo": "getagentseal/codeburn"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "codeburn@codeburn": true,
+    "ponytail@ponytail": true
   }
 }
