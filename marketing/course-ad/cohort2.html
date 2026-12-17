@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Assistant:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#E5D9CF;--wine:#5D1519;--rose:#C9A0A4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Assistant',sans-serif}
+#flyer{width:1080px;height:1350px;background:var(--wine);color:var(--cream);position:relative;overflow:hidden;text-align:center}
+b{font-weight:800}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.photo{position:absolute;inset:0;background:url(tea-photo.jpg) 40% 45%/cover no-repeat;opacity:.2;filter:grayscale(.3)}
+.photo:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(93,21,25,.2),rgba(93,21,25,.92) 72%)}
+.z{position:relative}
+.head{display:flex;justify-content:space-between;align-items:center;padding:36px 70px 0}
+.bsd{font-size:22px;font-weight:700}
+.logo{width:170px}
+.tag{display:inline-block;margin-top:14px;border:3px solid var(--cream);padding:5px 20px;font-weight:800;font-size:25px;border-radius:6px}
+.start{display:inline-block;margin-top:30px;background:var(--cream);color:var(--wine);font-weight:800;font-size:28px;padding:8px 26px;border-radius:40px;transform:rotate(-3deg)}
+h1{font-family:'Suez One',serif;font-weight:400;font-size:84px;line-height:1.05;margin-top:22px;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+.hl{display:inline-block;background:var(--cream);color:var(--wine);font-size:130px;padding:0 44px 22px;margin:14px 0 6px;border-radius:14px;transform:rotate(-2deg);text-shadow:none;box-shadow:10px 12px 0 rgba(0,0,0,.25)}
+.sw{display:block;width:480px;height:38px;margin:10px auto 0}
+.note{font-size:31px;font-weight:600;line-height:1.4;margin-top:12px}
+
+.opts{position:absolute;left:70px;right:70px;bottom:175px;display:flex;gap:26px}
+.opt{flex:1;background:var(--cream);color:var(--wine);border-radius:18px;padding:22px 26px 24px;position:relative}
+.opt .k{font-size:21px;font-weight:800;letter-spacing:.5px;color:#9a5a60}
+.opt h3{font-family:'Suez One',serif;font-weight:400;font-size:42px;line-height:1.1;margin-top:2px}
+.opt p{font-size:26px;font-weight:600;line-height:1.38;margin-top:8px}
+.opt.b{transform:rotate(1.5deg)}.opt.a{transform:rotate(-1.5deg)}
+
+.foot{position:absolute;left:0;right:0;bottom:48px}
+.foot .reg{font-family:'Suez One',serif;font-size:34px}
+.foot .sep{opacity:.5;margin:0 12px}
+</style>
+</head>
+<body>
+<section id="flyer">
+  <div class="photo"></div>
+  <div class="z">
+    <div class="head"><span class="bsd">בס"ד</span><img class="logo" src="logo-cream.png" alt="Plania's"></div>
+    <span class="tag">קורס AI לבעלות עסקים</span><br>
+    <span class="start">מחזור 1 כבר יצא לדרך</span>
+    <h1>רשימת ההתעניינות<br><span class="hl">למחזור 2</span><br>נפתחה</h1>
+    <svg class="sw" viewBox="0 0 560 46"><path d="M6 34 C140 18 320 10 552 14 M60 40 C210 28 380 24 520 26" fill="none" stroke="#E5D9CF" stroke-width="5" stroke-linecap="round"/></svg>
+    <p class="note">הצטרפי לרשימה ותהיי הראשונה לשמוע על התאריכים.<br>הפרטים יפורסמו בהמשך.</p>
+  </div>
+
+  <div class="opts">
+    <div class="opt a">
+      <span class="k">אפשרות 1</span>
+      <h3>להצטרף למחזור 2</h3>
+      <p>2 ערבים מעשיים, קבוצה קטנה וארוחת ערב. נרשמות לרשימה ומקבלות את הפרטים ראשונות.</p>
+    </div>
+    <div class="opt b">
+      <span class="k">אפשרות 2</span>
+      <h3>יש לך קבוצה?</h3>
+      <p>מתארגנות כמה חברות או בעלות עסקים? הזמינו אותי, ואעביר את הקורס לקבוצה שלכן.</p>
+    </div>
+  </div>
+
+  <div class="foot"><div class="reg">לפרטים: <span class="ltr">053-9306048</span><span class="sep">|</span>ההצטרפות לרשימה בקישור המצורף</div></div>
+</section>
+</body>
+</html>
