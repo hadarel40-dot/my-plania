@@ -1,0 +1,6 @@
+# קבצי וידאו ותמונות לא נשמרים ב-git
+*
+!.gitignore
+!*/
+!.gitkeep
+!edit-style.md
