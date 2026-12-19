@@ -217,3 +217,67 @@ Link in bio.
 
 #romancebooks #booktok #newrelease
 ```
+
+---
+
+## סצנות מהספרים (Canva, דמויות מדברות) + כתוביות + NOW ON AMAZON KINDLE
+
+נבנה עם `python3 scene_finish.py` מתוך `scenes/*-raw.mp4`. כל סרטון: 15 שניות סצנה + 3.5 שניות כרטיס סיום.
+
+### scenes/dihi-diner.mp4 (Don't Invite Him In, הדיינר ב-2 בלילה)
+
+```
+"A man who tells a woman she's too much means he's too little."
+
+2AM. An empty diner. A stranger in a leather jacket who orders water, no ice.
+And a waitress who just learned something about herself.
+
+Don't Invite Him In is now on Amazon Kindle 🕯️
+Link in bio.
+
+#thrillerbooks #darkromance #kindlebooks
+```
+
+### scenes/dihi-nottonight.mp4 (Don't Invite Him In, "Not tonight")
+
+```
+He asked. She said yes. And he stopped.
+
+"When I kiss you, I want you to remember it. Every second."
+
+Slow burn, small town, a fog that hides what happened four years ago.
+Don't Invite Him In is now on Amazon Kindle 🕯️
+Link in bio.
+
+#slowburn #darkromance #kindlebooks
+```
+
+### scenes/fitb-porch.mp4 (Flowers in the Barrel, "Who.")
+
+```
+"Vivi. Who."
+"Me."
+"Okay."
+
+Three words, and he closed the door without slamming it.
+
+Flowers in the Barrel, a forbidden love story in 1969 Los Angeles, is now on Amazon Kindle 🌼
+Link in bio.
+
+#historicalromance #bookstagram #kindlebooks
+```
+
+### scenes/fitb-kiss.mp4 (Flowers in the Barrel, הנשיקה מאחורי שלט הוליווד)
+
+```
+Half an inch. He stopped and waited.
+She was the one who closed it.
+
+1969. A TV star with a morals clause. A boy the FBI is watching.
+And a kiss behind the Hollywood sign that nobody saw.
+
+Flowers in the Barrel is now on Amazon Kindle 🌼
+Link in bio.
+
+#forbiddenlove #historicalromance #kindlebooks
+```
