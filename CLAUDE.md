@@ -13,3 +13,8 @@ the repo copy directly). Write any voice updates back to the repo copy, and do t
 `swipe.md` and other files the skills keep under `~/.claude/instagram/`.
 
 All Instagram output is in Hebrew.
+
+## Publishing to Instagram (Muse / בוס)
+
+Claude never posts. Boss (Muse) publishes to hadarelifergan from Drive, only with Hadarel's explicit approval of
+the specific post. Read `.claude/instagram/publishing.md` before any "publish"/"schedule" request.
