@@ -5,3 +5,6 @@ plania-dashboard-code.zip
 # gstack test fixtures (not needed at runtime)
 .claude/skills/gstack/test/
 .claude/gsd-migration-journal/
+
+# קבצי וידאו ערוכים לא נשמרים ב-git
+content/series-30/*.mp4
