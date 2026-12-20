@@ -1,4 +1,4 @@
-# 31 סקילים לקלוד קוד, כל אחד בנפרד
+# 32 סקילים לקלוד קוד, כל אחד בנפרד
 
 מעתיקות את ההודעה של הסקיל, מדביקות בצ'אט של Claude Code (לשונית Code באפליקציה) ומאשרות. בסוף סוגרות ופותחות את האפליקציה מחדש.
 
@@ -262,6 +262,14 @@ npx skills add vercel-labs/skills --skill find-skills -g -a claude-code -y
 ```
 תתקין לי את RTL Hebrew Docs לכל המחשב. תריץ:
 npx skills add hadarel40-dot/my-plania --skill rtl-hebrew-docs -g -a claude-code -y
+בסוף תגיד לי אם זה הצליח.
+```
+
+**Content Score**: ציון שיווקי לכל פוסט, רילס או סטורי ש-Claude כותב: מה עובד, מה לשפר וכמה זה יעבוד ברשתות
+
+```
+תתקין לי את Content Score לכל המחשב. תריץ:
+npx skills add hadarel40-dot/my-plania --skill content-score -g -a claude-code -y
 בסוף תגיד לי אם זה הצליח.
 ```
 

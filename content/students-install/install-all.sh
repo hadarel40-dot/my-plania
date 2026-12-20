@@ -66,6 +66,9 @@ add vercel-labs/skills --skill find-skills
 # בונוס: מסמכים בעברית מימין לשמאל (PDF, Word, מצגות)
 add hadarel40-dot/my-plania --skill rtl-hebrew-docs
 
+# בונוס: ציון שיווקי לכל פוסט, רילס וסטורי ש-Claude כותב
+add hadarel40-dot/my-plania --skill content-score
+
 # בונוס: CodeBurn, לראות לאן הטוקנים הולכים (npx codeburn)
 plugin getagentseal/codeburn codeburn@codeburn
 
