@@ -14,3 +14,5 @@
 | 2026-12-20 | רותם אשת המכירות | קריאה לפעולה ותשובת DM לשני פוסטי הקורס ולפוסט ה-trust של Plania. הציעה 3 מילות קוד לקורס (לבד, קורס, מתחילה). | |
 | 2026-12-20 | הסוכנת הראשית | 7 טיוטות בסטודיו (21-25.12), משימות השבוע ב-studio_week, 2 שורות ל-@hadarelifergan בגיליון "תור פוסטים לאינסטגרם" בסטטוס "ממתין לאישור". כל ההוקים עברו את בדיקת הציון (85 עד 100). | |
 | 2026-12-20 | לירון הספרנית | סגירת הידע של "שבוע בכפר" (21-25.12): שורות יומן, 4 שאלות פתוחות לקורס, השערה על ציון ההוקים | `knowledge/log.md`, `knowledge/open-questions.md`, `knowledge/learnings.md` |
+| 2026-12-20 | לירון הספרנית | רשמתי משוב: התוכן רובוטי, רק עמוד אישי, Plania בהמתנה | `content/weekly/feedback.md`, `knowledge/learnings.md`, `knowledge/business.md`, `knowledge/log.md` |
+| 2026-12-20 | לירון הספרנית | שמרתי את אסטרטגיית התוכן של @hadarelifergan שהדראל הדביקה (מילה במילה, מקור אמת לעמוד האישי), קישרתי מ-README ומ-voice.md, הוספתי כללי קול ופורמטים ל-voice.md, ומה עובד ומה לא ל-learnings | `knowledge/strategy-hadarelifergan.md`, `knowledge/README.md`, `.claude/instagram/voice.md`, `knowledge/learnings.md`, `knowledge/log.md` |
