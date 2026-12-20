@@ -1,62 +1,15 @@
-import json,subprocess
-tr=json.load(open('tr.json'))
-words=[[a,b,t.strip()] for s in tr for (a,b,t) in s['w']]
-drop=[(5.95,12.4),(16.7,17.45),(20.7,21.4),(29.2,33.0),(34.65,36.15),(66.1,67.18),(68.5,69.4),(72.8,73.82),(51.25,51.70),(94.7,96.15),(97.3,103.7),(105.0,105.68)]
-words=[w for w in words if not any(d0<=w[0]<d1 for d0,d1 in drop)]
-# merge "ה" + "-AI"
-m=[]
-for w in words:
-    if m and w[2].startswith('-'):
-        m[-1][1]=w[1]; m[-1][2]+=w[2]
-    else: m.append(w)
-words=m
-fix={'מדלקת':'נדלקת','הפיט':'הפיד','אבטאר':'אוואטר','ולאבטאר':'ולאוואטר','אבטארים':'אוואטרים'}
-for w in words:
-    w[2]=fix.get(w[2],w[2])
-    if abs(w[0]-50.64)<0.01: w[1]=51.23
-    if abs(w[0]-51.72)<0.01: w[0]=51.80; w[2]='שום עניין'
-sil=[tuple(map(float,l.split())) for l in open('silpairs3.txt')]
-# keep intervals
-iv=[]
-for a,b,_ in words:
-    a=max(0,a-0.05); b=b+0.08
-    if iv and a-iv[-1][1]<0.15: iv[-1][1]=max(iv[-1][1],b)
-    else: iv.append([a,b])
-# subtract inner silences
-out=[]
-for a,b in iv:
-    cur=[[a,b]]
-    for s0,s1 in sil:
-        s0+=0.06; s1-=0.06
-        if s1-s0<0.15: continue
-        nc=[]
-        for x,y in cur:
-            if s0>x and s1<y: nc+= [[x,s0],[s1,y]]
-            else: nc.append([x,y])
-        cur=nc
-    out+=cur
-iv=[x for x in out if x[1]-x[0]>0.12]
-total=sum(b-a for a,b in iv)
-print(len(iv),'segments, out duration %.1f'%total)
-def mapt(t):
-    acc=0
-    for a,b in iv:
-        if t<a: return acc
-        if t<=b: return acc+t-a
-        acc+=b-a
-    return acc
-
-
+import sys, math
+exec(open('base6.py').read())
 from PIL import ImageFont
-def ts(x):
-    h=int(x//3600);mi=int(x%3600//60);sec=x%60
-    return f"{h}:{mi:02d}:{sec:05.2f}"
-TITLE="\u200fAI כן, אוואטר לא"
-F900="/root/.fonts/Rubik-900.ttf"; F800="/root/.fonts/Rubik-800.ttf"
-tw=ImageFont.truetype(F800,68).getlength(TITLE.replace('\u200f',''))
-bw=tw+72; L_=540-bw/2; R_=540+bw/2; T_=403; B_=403+68*1.2+44
+END=float(sys.argv[1]) if len(sys.argv)>1 else total
+OUT=sys.argv[2] if len(sys.argv)>2 else 'subs_A2.ass'
+def ts(x): return f"{int(x//3600)}:{int(x%3600//60):02d}:{x%60:05.2f}"
+RLM='\u200f'; TW=["AI","כן,","אוואטר","לא"]
 WINE="&H00241D6B&"; RUST="&H002E33B5&"; CREAM="&H00D3E6F3&"
-H=["""[Script Info]
+FN='Fredoka Light'; FF='/root/.fonts/Fredoka-700.ttf'
+BS=70; tw=ImageFont.truetype(FF,BS).getlength(' '.join(TW))
+bw=int(tw+80); bh=int(BS*1.25+40); L_=540-bw//2; T_=410; DY=250
+H=[f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
@@ -65,55 +18,92 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Day,Rubik Light Black,180,&H00FFFFFF,&H00FFFFFF,&H90000000,&HFF000000,0,0,0,0,100,100,0,0,1,6,0,8,0,0,0,-1
-Style: BoxT,Rubik Light ExtraBold,68,&H00FFFFFF,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,8,0,0,0,-1
-Style: Shape,Rubik Light ExtraBold,20,&H00241D6B,&H00241D6B,&HFF000000,&H80000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,-1
-Style: Cap,Rubik Light ExtraBold,78,&H00FFFFFF,&H00FFFFFF,&H261A1A1A,&HFF000000,0,0,0,0,100,100,0,0,1,4,0,5,0,0,0,-1
+Style: Day,{FN},190,&H00FFFFFF,&H00FFFFFF,&H70000000,&HFF000000,0,0,0,0,100,100,0,0,1,6,0,5,0,0,0,-1
+Style: BoxT,{FN},{BS},&H00FFFFFF,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,-1
+Style: Shape,Arial,20,&H00241D6B,&H00241D6B,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,-1
+Style: Cap,{FN},86,&H00FFFFFF,&H00FFFFFF,&H261A1A1A,&H90000000,0,0,0,0,100,100,0,0,1,5,4,5,0,0,0,-1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"""]
-E=4.0
-# day number: pop in, hold, exit up
-H.append(f"Dialogue: 3,{ts(0)},{ts(3.3)},Day,,0,0,0,,{{\\move(540,240,540,210,2900,3200)\\blur12\\fscx60\\fscy60\\alpha&HFF&\\t(0,300,\\fscx108\\fscy108\\alpha&H00&)\\t(300,450,\\fscx100\\fscy100)\\t(2900,3200,\\fscx90\\fscy90\\alpha&HFF&)}}יום 4")
-# box shape with right-to-left reveal and close to the right
-w=int(bw); hgt=int(B_-T_)
-clip0=f"\\clip({int(R_)},{int(T_)-30},{int(R_)},{int(B_)+30})"
-clip1=f"\\clip({int(L_)},{int(T_)-30},{int(R_)},{int(B_)+30})"
-# shadow under box
-H.append(f"Dialogue: 1,{ts(0)},{ts(3.3)},Shape,,0,0,0,,{{\\pos({L_:.0f},{T_+8:.0f})\\c&H000000&\\alpha&HB0&\\blur14{clip0}\\t(250,600,0.5,{clip1})\\t(2800,3100,2,{clip0})\\p1}}m 0 0 l {w} 0 {w} {hgt} 0 {hgt}{{\\p0}}")
-H.append(f"Dialogue: 2,{ts(0)},{ts(3.3)},Shape,,0,0,0,,{{\\pos({L_:.0f},{T_:.0f}){clip0}\\t(250,600,0.5,{clip1})\\t(2800,3100,2,{clip0})\\p1}}m 0 0 l {w} 0 {w} {hgt} 0 {hgt}{{\\p0}}")
-ty=T_+20
-H.append(f"Dialogue: 4,{ts(0.45)},{ts(3.3)},BoxT,,0,0,0,,{{\\move(540,{ty+20:.0f},540,{ty:.0f},0,300)\\alpha&HFF&\\t(0,300,\\alpha&H00&){clip1}\\t(2350,2650,2,{clip0})}}{TITLE}")
-# captions
+def ev(l,a,b,st,txt): H.append(f"Dialogue: {l},{ts(a)},{ts(b)},{st},,0,0,0,,{txt}")
+def rect(w,h,r,ox=0,oy=0):
+    P=lambda x,y:f"{x+ox} {y+oy}"
+    return (f"m {P(r,0)} l {P(w-r,0)} b {P(w,0)} {P(w,0)} {P(w,r)} l {P(w,h-r)} b {P(w,h)} {P(w,h)} {P(w-r,h)} "
+            f"l {P(r,h)} b {P(0,h)} {P(0,h)} {P(0,h-r)} l {P(0,r)} b {P(0,0)} {P(0,0)} {P(r,0)}")
+def circ(r):
+    k=r*0.552
+    return f"m 0 {-r} b {k} {-r} {r} {-k} {r} 0 b {r} {k} {k} {r} 0 {r} b {-k} {r} {-r} {k} {-r} 0 b {-r} {-k} {-k} {-r} 0 {-r}"
+IN_END=3.45
+# ---- "יום 4": drop, squash & stretch, soft shadow, pop-out exit
+anim="\\fscx75\\fscy125\\t(380,470,\\fscx122\\fscy80)\\t(470,600,\\fscx94\\fscy108)\\t(600,700,\\fscx100\\fscy100)\\t(2900,3020,\\fscx112\\fscy112)\\t(3020,3250,\\fscx0\\fscy0\\alpha&HFF&)"
+ev(2,0,IN_END,'Day',f"{{\\move(540,40,540,{DY+14},0,380)\\c&H000000&\\3a&HFF&\\alpha&HA0&\\blur14{anim}}}יום 4")
+ev(3,0,IN_END,'Day',f"{{\\move(540,30,540,{DY},0,380)\\blur1{anim}}}יום 4")
+# landing burst: ring + confetti
+LT=0.38
+ev(1,LT,LT+0.55,'Shape',f"{{\\an7\\pos(540,{DY})\\1a&HFF&\\3c{CREAM}\\bord7\\fscx35\\fscy35\\blur1\\t(0,500,0.6,\\fscx150\\fscy150\\bord1\\3a&HFF&)\\p1}}{circ(140)}{{\\p0}}")
+cols=[CREAM,RUST,"&H00FFFFFF&",WINE]
+for i in range(10):
+    a=math.radians(i*36+12); r=250+40*(i%2)
+    x2=540+r*math.cos(a); y2=DY+r*0.75*math.sin(a)
+    ev(1,LT+0.02,LT+0.62,'Shape',f"{{\\an7\\move(540,{DY},{x2:.0f},{y2:.0f},0,420)\\1c{cols[i%4]}\\blur0.6\\t(250,600,\\fscx10\\fscy10\\alpha&HFF&)\\p1}}{circ(9 if i%2 else 13)}{{\\p0}}")
+# ---- wine pill: slide in with motion stretch, elastic overshoot, squeeze-out exit
+P0=0.55; P1=P0+0.26; P2=P1+0.16
+shp=rect(bw,bh,bh//2)
+cx=L_+bw//2; cy=T_+bh//2
+ev(4,P0,P1,'Shape',f"{{\\an5\\move({1150+bw//2},{cy},{cx-46},{cy},0,260)\\blur5\\fscx125\\t(0,260,\\fscx100\\blur1)\\p1}}{shp}{{\\p0}}")
+cx=L_+bw//2; cy=T_+bh//2
+ex=(IN_END-0.65-P1)*1000
+X0=IN_END-0.62
+ev(4,P1,X0,'Shape',f"{{\\an5\\move({cx-46},{cy},{cx},{cy},0,160)\\blur1\\p1}}{shp}{{\\p0}}")
+ev(4,X0,X0+0.32,'Shape',f"{{\\an5\\move({cx},{cy},{-bw//2-80},{cy},60,320)\\blur1\\t(0,90,\\fscx92)\\t(90,320,\\fscx135\\blur5)\\p1}}{shp}{{\\p0}}")
+# pill shadow
+ev(3,P1,X0+0.1,'Shape',f"{{\\an5\\pos({cx},{cy+12})\\1c&H000000&\\alpha&HFF&\\blur16\\t(0,200,\\alpha&HB0&)\\t({(X0-P1)*1000-150:.0f},{(X0-P1)*1000+50:.0f},\\alpha&HFF&)\\p1}}{shp}{{\\p0}}")
+# title words: staggered vertical pop (no reflow), then drop away before the pill closes
+T0=P1+0.08; xo=(X0-0.2-T0)*1000
+parts=[]
+for i,w in enumerate(TW):
+    d=i*85
+    parts.append(f"{{\\alpha&HFF&\\fscy0\\t({d},{d+60},\\alpha&H00&)\\t({d},{d+150},\\fscy125)\\t({d+150},{d+260},\\fscy100)\\t({xo+i*40:.0f},{xo+i*40+180:.0f},\\fscy0\\alpha&HFF&)}}{w}")
+ev(5,T0,X0+0.1,'BoxT',f"{{\\pos({cx},{cy})\\blur0.6}}{RLM}"+' '.join(parts))
+# shine sweep across the pill, clipped to its shape
+S0=T0+0.55
+ev(6,S0,S0+0.6,'Shape',f"{{\\an7\\move({L_-140},{T_-10},{L_+bw+40},{T_-10},0,520)\\1c&HFFFFFF&\\1a&H90&\\blur6\\clip({rect(bw,bh,bh//2,L_,T_)})\\p1}}m 40 0 l 90 0 l 50 {bh+20} l 0 {bh+20}{{\\p0}}")
+# ---- captions: word-by-word, vertical pop with blur, chunk rises in, key word color-pulse
 STOP=set("את של עם זה זו לא כל גם אז אני הוא היא אם מה לי יש וזה שאני שזה אבל ה ב ל ו ש כי עכשיו ככה פשוט אותו דבר ממש יחסית כבר ישר מלא פה מספר מתוך שלי שלך שלכם בהם באמת".split())
 ch=[];cur=[]
 for w_ in words:
+    if mapt(w_[0])>END: break
     cur.append(w_)
     if w_[2][-1] in ',.?' or len(cur)>=3: ch.append(cur);cur=[]
 if cur: ch.append(cur)
 def key(c):
     best=None;bl=0
     for k,x in enumerate(c):
-        t=x[2].rstrip(',.?')
-        core=t.split('-')[-1]
+        t=x[2].rstrip(',.?'); core=t.split('-')[-1]
         if t in STOP or core in STOP or len(core)<3: continue
         if len(core)>bl: best,bl=k,len(core)
-    return best
+    return best if len(c)>1 else None
 for ci,c in enumerate(ch):
-    st=mapt(c[0][0])
     nxt=mapt(ch[ci+1][0][0]) if ci+1<len(ch) else total
     en=min(nxt, mapt(c[-1][1])+0.3)
-    if en-st<0.06: continue
-    k=key(c) if len(c)>1 else None
-    txt=lambda hl: ' '.join(('{\\c'+RUST+'\\3c'+CREAM+'\\3a&H00&\\bord6\\blur0'+(f'\\fscx100\\fscy100\\t(0,120,\\fscx115\\fscy115)\\t(120,240,\\fscx108\\fscy108)' if hl=='bounce' else '\\fscx108\\fscy108')+'}'+x[2].rstrip(',.')+'{\\r}') if (hl and i==k) else x[2].rstrip(',.') for i,x in enumerate(c))
-    ent='{\\pos(540,1306)\\blur1.5\\bord5\\fscx85\\fscy85\\alpha&HFF&\\t(0,120,\\fscx100\\fscy100\\alpha&H00&)}'
-    if k is None:
-        H.append(f"Dialogue: 0,{ts(st)},{ts(en)},Cap,,0,0,0,,{ent}{txt(None)}")
-    else:
-        ks=max(st,mapt(c[k][0]))
-        if ks-st>0.05: H.append(f"Dialogue: 0,{ts(st)},{ts(ks)},Cap,,0,0,0,,{ent}{txt(None)}")
-        else: ks=st
-        pre='{\\pos(540,1306)\\blur1.5\\bord5}' if ks>st else ent
-        H.append(f"Dialogue: 0,{ts(ks)},{ts(en)},Cap,,0,0,0,,{pre}{txt('bounce')}")
-open('subs6.ass','w').write('\n'.join(H)+'\n')
-print('ok',len(H),'box',L_,R_,T_,B_)
+    k=key(c); c0=mapt(c[0][0])
+    for wi in range(len(c)):
+        st=mapt(c[wi][0]); e2=mapt(c[wi+1][0]) if wi+1<len(c) else en
+        if e2-st<0.04: continue
+        parts=[]
+        for i,x in enumerate(c):
+            t=x[2].rstrip(',.')
+            if i>wi: parts.append('{\\alpha&HFF&}'+t+'{\\alpha&H00&}'); continue
+            new=(i==wi)
+            if i==k:
+                tag='{\\c'+RUST+'\\3c'+CREAM+'\\3a&H00&\\bord6\\blur0.8\\fscx108'
+                tag+=('\\fscy0\\c&HFFFFFF&\\t(0,140,\\fscy132)\\t(140,250,\\fscy108)\\t(70,230,\\c'+RUST+')' if new else '\\fscy108')+'}'
+                parts.append(tag+t+'{\\r\\blur1.5}')
+            elif new:
+                parts.append('{\\alpha&HFF&\\fscy30\\blur8\\t(0,80,\\alpha&H00&)\\t(0,130,\\fscy114\\blur1.5)\\t(130,220,\\fscy100)}'+t+'{\\r\\blur1.5}')
+            else: parts.append(t)
+        pos='\\move(540,1336,540,1306,0,160)' if wi==0 else '\\pos(540,1306)'
+        out=f'\\t({(e2-st)*1000-90:.0f},{(e2-st)*1000:.0f},\\alpha&HFF&)' if wi==len(c)-1 and e2-st>0.25 else ''
+        ev(0,st,e2,'Cap',f"{{{pos}\\blur1.5{out}}}{' '.join(parts)}")
+open(OUT,'w').write('\n'.join(H)+'\n')
+print('events',len(H))
