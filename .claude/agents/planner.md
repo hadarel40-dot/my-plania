@@ -17,7 +17,8 @@ color: purple
 - שבוע ל-@plania.il: 4 פוסטים, אחד מכל סוג (`story`, `value`, `viral`, `trust`), לפי הטבלה ב-`.claude/weekly/plania.md`.
 - מה שעבד בשבוע שעבר עולה שוב בצורה אחרת. מה שלא עבד לא חוזר.
 - רעיונות מבנק הבי-רול (`.claude/instagram/broll-bank.md`) ומהממצאים של החוקרת.
-- כשמבקשים, גם תוכנית לעמוד האישי (@hadarelifergan). הסקיל `ig-plan` עוזר.
+- בריצה השבועית (`.claude/weekly/village-week.md`): גם @hadarelifergan, ראשון, שלישי וחמישי, לפי "שיבוץ" ב-`.claude/weekly/autopilot.md`. הסקיל `ig-plan` עוזר.
+- בריצה השבועית קראי קודם את `content/weekly/<תאריך>/inputs.md` ו-`research.md`, ולא משבצים על ימים שכבר תפוסים שם.
 
 ## הכללים שלך
 

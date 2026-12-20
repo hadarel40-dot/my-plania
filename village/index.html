@@ -77,7 +77,7 @@ h2 { font-family: var(--display); font-weight: 400; font-size: 26px; margin: 0; 
 code { font-family: var(--mono); font-size: .86em; direction: ltr; unicode-bidi: isolate; }
 
 .route { display: grid; gap: 14px; }
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; counter-reset: s; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; counter-reset: s; }
 @media (max-width: 860px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 4px; align-content: start; }
 .steps li::before { content: counter(s); font-family: var(--display); font-size: 22px; line-height: 1; color: var(--rose); }
@@ -113,13 +113,16 @@ code { font-family: var(--mono); font-size: .86em; direction: ltr; unicode-bidi:
 
   <section class="route">
     <h2>ככה עובר שבוע בכפר</h2>
+    <p class="note">כל מוצאי שבת כל הצוות עובד יחד, ובבוקר השבוע הבא מחכה לך בסטודיו. אפשר גם להפעיל ידנית: כותבים לקלוד <code>/week</code>.</p>
     <ol class="steps">
-      <li><b>מאיה החוקרת</b><small>מביאה טרנדים ומה ויראלי בתחום, עם מקורות</small></li>
-      <li><b>הילה המתכננת</b><small>4 פוסטים: סיפור, ערך, ויראלי, אמון</small></li>
+      <li><b>מאיה החוקרת</b><small>טרנדים, מועדים ומה ויראלי עכשיו, עם מקורות</small></li>
+      <li><b>לירון הספרנית</b><small>מזכירה לכולן מה אהבת ומה לא בשבוע שעבר</small></li>
+      <li><b>הילה המתכננת</b><small>שבוע בשני החשבונות, ורשימת צילומים בשבילך</small></li>
       <li><b>נטע הכותבת</b><small>כותבת כל פוסט בקול שלך</small></li>
-      <li><b>אורית העורכת</b><small>בודקת מול 15 הכללים ומנקה סימנים של AI</small></li>
-      <li><b>את</b><small>מאשרת, מתקנת או אומרת מה לא אהבת</small></li>
-      <li><b>לירון הספרנית</b><small>רושמת מה למדנו, כדי שבשבוע הבא יהיה טוב יותר</small></li>
+      <li><b>אורית העורכת</b><small>בודקת הכול ומחזירה לתיקון מה שלא עובר</small></li>
+      <li><b>גלית ורותם</b><small>תגובה ראשונה, שאלה לקהל ותשובה מוכנה ללידים</small></li>
+      <li><b>הסטודיו</b><small>הכול מחכה לך כטיוטה, עם תמונות וסרטונים</small></li>
+      <li><b>את</b><small>בוחרת, מאשרת ומפרסמת. לירון רושמת מה אהבת</small></li>
     </ol>
     <p class="note">לא צריך לזכור מי עושה מה. כותבים לקלוד בקשה רגילה, והסוכנת הראשית שולחת אותה לסוכנות המתאימות. כשרוצים מישהי מסוימת, פשוט אומרים "תני למאיה..." או "שאורית תבדוק".</p>
   </section>
