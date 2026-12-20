@@ -5,3 +5,4 @@ plania-dashboard-code.zip
 # gstack test fixtures (not needed at runtime)
 .claude/skills/gstack/test/
 .claude/gsd-migration-journal/
+out/
