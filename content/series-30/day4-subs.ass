@@ -2,204 +2,124 @@
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
-WrapStyle: 0
+WrapStyle: 2
+ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Day,Heebo ExtraBold,180,&H00FFFFFF,&H00FFFFFF,&H50000000,&H90000000,1,0,0,0,100,100,0,0,1,2,7,8,60,60,250,-1
-Style: Box,Heebo,70,&H00FFFFFF,&H00FFFFFF,&H00201E7A,&H00201E7A,1,0,0,0,100,100,0,0,3,24,0,8,60,60,500,-1
-Style: Cap,Heebo ExtraBold,86,&H00FFFFFF,&H00FFFFFF,&H60000000,&H90000000,1,0,0,0,100,100,0,0,1,3,5,2,80,80,520,-1
+Style: Day,Rubik Light Black,180,&H00FFFFFF,&H00FFFFFF,&H90000000,&HFF000000,0,0,0,0,100,100,0,0,1,6,0,8,0,0,0,-1
+Style: BoxT,Rubik Light ExtraBold,68,&H00FFFFFF,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,8,0,0,0,-1
+Style: Shape,Rubik Light ExtraBold,20,&H00241D6B,&H00241D6B,&HFF000000,&H80000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,-1
+Style: Cap,Rubik Light ExtraBold,78,&H00FFFFFF,&H00FFFFFF,&H261A1A1A,&HFF000000,0,0,0,0,100,100,0,0,1,4,0,5,0,0,0,-1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 1,0:00:00.00,0:01:09.38,Day,,0,0,0,,{\an8\move(540,250,880,40,2800,3400)\t(2800,3400,\fscx40\fscy40\shad3)}יום 4
-Dialogue: 1,0:00:00.00,0:01:09.38,Box,,0,0,0,,{\an8\move(540,500,880,128,2800,3400)\t(2800,3400,\fscx50\fscy50\bord12)}למה אני לא עושה אוואטר AI
-Dialogue: 0,0:00:00.00,0:00:00.42,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}יום{\r} מספר 4
-Dialogue: 0,0:00:00.42,0:00:00.80,Cap,,0,0,0,,יום {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}מספר{\r} 4
-Dialogue: 0,0:00:00.80,0:00:01.16,Cap,,0,0,0,,יום מספר {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}4{\r}
-Dialogue: 0,0:00:01.16,0:00:01.50,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}מתוך{\r} 30 שאני
-Dialogue: 0,0:00:01.50,0:00:01.76,Cap,,0,0,0,,מתוך {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}30{\r} שאני
-Dialogue: 0,0:00:01.76,0:00:02.36,Cap,,0,0,0,,מתוך 30 {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}שאני{\r}
-Dialogue: 0,0:00:02.36,0:00:03.06,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}מדברת{\r} למצלמה ומנסה
-Dialogue: 0,0:00:03.06,0:00:03.50,Cap,,0,0,0,,מדברת {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}למצלמה{\r} ומנסה
-Dialogue: 0,0:00:03.50,0:00:03.94,Cap,,0,0,0,,מדברת למצלמה {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}ומנסה{\r}
-Dialogue: 0,0:00:03.94,0:00:04.32,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}לנתח{\r} את השיווק
-Dialogue: 0,0:00:04.32,0:00:04.52,Cap,,0,0,0,,לנתח {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}את{\r} השיווק
-Dialogue: 0,0:00:04.52,0:00:05.20,Cap,,0,0,0,,לנתח את {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}השיווק{\r}
-Dialogue: 0,0:00:05.20,0:00:05.34,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}של{\r} העסק שלי
-Dialogue: 0,0:00:05.34,0:00:05.68,Cap,,0,0,0,,של {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}העסק{\r} שלי
-Dialogue: 0,0:00:05.68,0:00:06.01,Cap,,0,0,0,,של העסק {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}שלי{\r}
-Dialogue: 0,0:00:06.01,0:00:06.36,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}מלא{\r} שאלו אותי
-Dialogue: 0,0:00:06.36,0:00:06.68,Cap,,0,0,0,,מלא {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}שאלו{\r} אותי
-Dialogue: 0,0:00:06.68,0:00:06.84,Cap,,0,0,0,,מלא שאלו {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אותי{\r}
-Dialogue: 0,0:00:06.84,0:00:06.90,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}את{\r} מתעסקת עם
-Dialogue: 0,0:00:06.90,0:00:07.32,Cap,,0,0,0,,את {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}מתעסקת{\r} עם
-Dialogue: 0,0:00:07.32,0:00:07.44,Cap,,0,0,0,,את מתעסקת {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}עם{\r}
-Dialogue: 0,0:00:07.44,0:00:07.62,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}כל{\r} ה-AI וכל
-Dialogue: 0,0:00:07.62,0:00:07.96,Cap,,0,0,0,,כל {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}ה-AI{\r} וכל
-Dialogue: 0,0:00:07.96,0:00:08.44,Cap,,0,0,0,,כל ה-AI {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}וכל{\r}
-Dialogue: 0,0:00:08.44,0:00:08.62,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}זה{\r}
-Dialogue: 0,0:00:08.62,0:00:08.80,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}למה{\r} את לא
-Dialogue: 0,0:00:08.80,0:00:09.03,Cap,,0,0,0,,למה {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}את{\r} לא
-Dialogue: 0,0:00:09.03,0:00:09.35,Cap,,0,0,0,,למה את {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}לא{\r}
-Dialogue: 0,0:00:09.35,0:00:09.73,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}משתמשת{\r} ב-AI?
-Dialogue: 0,0:00:09.73,0:00:10.27,Cap,,0,0,0,,משתמשת {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}ב-AI?{\r}
-Dialogue: 0,0:00:10.27,0:00:10.69,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אז{\r} אני ממש
-Dialogue: 0,0:00:10.69,0:00:10.83,Cap,,0,0,0,,אז {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אני{\r} ממש
-Dialogue: 0,0:00:10.83,0:00:11.15,Cap,,0,0,0,,אז אני {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}ממש{\r}
-Dialogue: 0,0:00:11.15,0:00:11.71,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}משתמשת{\r} ב-AI
-Dialogue: 0,0:00:11.71,0:00:12.18,Cap,,0,0,0,,משתמשת {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}ב-AI{\r}
-Dialogue: 0,0:00:12.18,0:00:12.74,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אני{\r} לא חושבת
-Dialogue: 0,0:00:12.74,0:00:13.00,Cap,,0,0,0,,אני {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}לא{\r} חושבת
-Dialogue: 0,0:00:13.00,0:00:13.52,Cap,,0,0,0,,אני לא {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}חושבת{\r}
-Dialogue: 0,0:00:13.52,0:00:14.26,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}שזה{\r} נכון לתת
-Dialogue: 0,0:00:14.26,0:00:14.72,Cap,,0,0,0,,שזה {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}נכון{\r} לתת
-Dialogue: 0,0:00:14.72,0:00:15.55,Cap,,0,0,0,,שזה נכון {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}לתת{\r}
-Dialogue: 0,0:00:15.55,0:00:15.95,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}ל-AI{\r} את כל
-Dialogue: 0,0:00:15.95,0:00:16.32,Cap,,0,0,0,,ל-AI {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}את{\r} כל
-Dialogue: 0,0:00:16.32,0:00:16.48,Cap,,0,0,0,,ל-AI את {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}כל{\r}
-Dialogue: 0,0:00:16.48,0:00:16.86,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}השיווק{\r} שלך
-Dialogue: 0,0:00:16.86,0:00:17.29,Cap,,0,0,0,,השיווק {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}שלך{\r}
-Dialogue: 0,0:00:17.29,0:00:17.61,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}יש{\r} מלא שיטות
-Dialogue: 0,0:00:17.61,0:00:17.83,Cap,,0,0,0,,יש {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}מלא{\r} שיטות
-Dialogue: 0,0:00:17.83,0:00:18.13,Cap,,0,0,0,,יש מלא {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}שיטות{\r}
-Dialogue: 0,0:00:18.13,0:00:18.45,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}להשתמש{\r} ב-AI בשביל
-Dialogue: 0,0:00:18.45,0:00:18.98,Cap,,0,0,0,,להשתמש {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}ב-AI{\r} בשביל
-Dialogue: 0,0:00:18.98,0:00:19.22,Cap,,0,0,0,,להשתמש ב-AI {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}בשביל{\r}
-Dialogue: 0,0:00:19.22,0:00:19.56,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}השיווק{\r} של העסק
-Dialogue: 0,0:00:19.56,0:00:19.70,Cap,,0,0,0,,השיווק {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}של{\r} העסק
-Dialogue: 0,0:00:19.70,0:00:20.04,Cap,,0,0,0,,השיווק של {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}העסק{\r}
-Dialogue: 0,0:00:20.04,0:00:20.30,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}זה{\r} לעשות אוואטר
-Dialogue: 0,0:00:20.30,0:00:20.70,Cap,,0,0,0,,זה {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}לעשות{\r} אוואטר
-Dialogue: 0,0:00:20.70,0:00:21.22,Cap,,0,0,0,,זה לעשות {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אוואטר{\r}
-Dialogue: 0,0:00:21.22,0:00:21.54,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}של{\r} עצמך
-Dialogue: 0,0:00:21.54,0:00:22.06,Cap,,0,0,0,,של {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}עצמך{\r}
-Dialogue: 0,0:00:22.06,0:00:22.52,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}ואני{\r} פשוט לא
-Dialogue: 0,0:00:22.52,0:00:22.82,Cap,,0,0,0,,ואני {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}פשוט{\r} לא
-Dialogue: 0,0:00:22.82,0:00:22.94,Cap,,0,0,0,,ואני פשוט {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}לא{\r}
-Dialogue: 0,0:00:22.94,0:00:23.38,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}מאמינה{\r} בזה
-Dialogue: 0,0:00:23.38,0:00:23.78,Cap,,0,0,0,,מאמינה {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}בזה{\r}
-Dialogue: 0,0:00:23.78,0:00:24.32,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}כי{\r} אני חושבת
-Dialogue: 0,0:00:24.32,0:00:24.38,Cap,,0,0,0,,כי {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אני{\r} חושבת
-Dialogue: 0,0:00:24.38,0:00:24.70,Cap,,0,0,0,,כי אני {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}חושבת{\r}
-Dialogue: 0,0:00:24.70,0:00:25.38,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}שבסופו{\r} של דבר
-Dialogue: 0,0:00:25.38,0:00:25.50,Cap,,0,0,0,,שבסופו {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}של{\r} דבר
-Dialogue: 0,0:00:25.50,0:00:25.78,Cap,,0,0,0,,שבסופו של {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}דבר{\r}
-Dialogue: 0,0:00:25.78,0:00:26.10,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}בן{\r} אדם זה
-Dialogue: 0,0:00:26.10,0:00:26.34,Cap,,0,0,0,,בן {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אדם{\r} זה
-Dialogue: 0,0:00:26.34,0:00:26.48,Cap,,0,0,0,,בן אדם {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}זה{\r}
-Dialogue: 0,0:00:26.48,0:00:27.11,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אנרגיה{\r}
-Dialogue: 0,0:00:27.11,0:00:27.75,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}ולאוואטר{\r} AI אין
-Dialogue: 0,0:00:27.75,0:00:27.87,Cap,,0,0,0,,ולאוואטר {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}AI{\r} אין
-Dialogue: 0,0:00:27.87,0:00:28.29,Cap,,0,0,0,,ולאוואטר AI {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אין{\r}
-Dialogue: 0,0:00:28.29,0:00:28.53,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}שום{\r} אנרגיה
-Dialogue: 0,0:00:28.53,0:00:29.05,Cap,,0,0,0,,שום {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אנרגיה{\r}
-Dialogue: 0,0:00:29.05,0:00:29.25,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}הוא{\r} לא יכול
-Dialogue: 0,0:00:29.25,0:00:29.37,Cap,,0,0,0,,הוא {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}לא{\r} יכול
-Dialogue: 0,0:00:29.37,0:00:29.86,Cap,,0,0,0,,הוא לא {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}יכול{\r}
-Dialogue: 0,0:00:29.86,0:00:30.50,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}להעביר{\r} שום רגשות
-Dialogue: 0,0:00:30.50,0:00:30.88,Cap,,0,0,0,,להעביר {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}שום{\r} רגשות
-Dialogue: 0,0:00:30.88,0:00:31.60,Cap,,0,0,0,,להעביר שום {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}רגשות{\r}
-Dialogue: 0,0:00:31.60,0:00:32.59,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}שום עניין{\r} באמת
-Dialogue: 0,0:00:32.59,0:00:32.93,Cap,,0,0,0,,שום עניין {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}באמת{\r}
-Dialogue: 0,0:00:32.93,0:00:33.41,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}עכשיו{\r} זה מגניב
-Dialogue: 0,0:00:33.41,0:00:33.53,Cap,,0,0,0,,עכשיו {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}זה{\r} מגניב
-Dialogue: 0,0:00:33.53,0:00:33.91,Cap,,0,0,0,,עכשיו זה {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}מגניב{\r}
-Dialogue: 0,0:00:33.91,0:00:34.35,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אנשים{\r} וזה יחסית
-Dialogue: 0,0:00:34.35,0:00:35.39,Cap,,0,0,0,,אנשים {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}וזה{\r} יחסית
-Dialogue: 0,0:00:35.39,0:00:35.99,Cap,,0,0,0,,אנשים וזה {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}יחסית{\r}
-Dialogue: 0,0:00:35.99,0:00:36.33,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}חדש{\r}
-Dialogue: 0,0:00:36.33,0:00:36.63,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}למרות{\r} שכבר זה
-Dialogue: 0,0:00:36.63,0:00:36.93,Cap,,0,0,0,,למרות {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}שכבר{\r} זה
-Dialogue: 0,0:00:36.93,0:00:37.07,Cap,,0,0,0,,למרות שכבר {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}זה{\r}
-Dialogue: 0,0:00:37.07,0:00:37.39,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}מתחיל{\r} להימאס
-Dialogue: 0,0:00:37.39,0:00:37.99,Cap,,0,0,0,,מתחיל {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}להימאס{\r}
-Dialogue: 0,0:00:37.99,0:00:38.45,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אבל{\r} בסופו של
-Dialogue: 0,0:00:38.45,0:00:38.69,Cap,,0,0,0,,אבל {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}בסופו{\r} של
-Dialogue: 0,0:00:38.69,0:00:38.79,Cap,,0,0,0,,אבל בסופו {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}של{\r}
-Dialogue: 0,0:00:38.79,0:00:39.03,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}דבר{\r}
-Dialogue: 0,0:00:39.03,0:00:39.27,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}שכל{\r} הפיד שלכם
-Dialogue: 0,0:00:39.27,0:00:39.49,Cap,,0,0,0,,שכל {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}הפיד{\r} שלכם
-Dialogue: 0,0:00:39.49,0:00:39.81,Cap,,0,0,0,,שכל הפיד {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}שלכם{\r}
-Dialogue: 0,0:00:39.81,0:00:40.30,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}יהיה{\r} בדמויות של
-Dialogue: 0,0:00:40.30,0:00:40.72,Cap,,0,0,0,,יהיה {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}בדמויות{\r} של
-Dialogue: 0,0:00:40.72,0:00:41.04,Cap,,0,0,0,,יהיה בדמויות {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}של{\r}
-Dialogue: 0,0:00:41.04,0:00:41.62,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אוואטרים{\r} של AI
-Dialogue: 0,0:00:41.62,0:00:41.80,Cap,,0,0,0,,אוואטרים {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}של{\r} AI
-Dialogue: 0,0:00:41.80,0:00:42.32,Cap,,0,0,0,,אוואטרים של {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}AI{\r}
-Dialogue: 0,0:00:42.32,0:00:42.66,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}זה{\r} לא יעניין
-Dialogue: 0,0:00:42.66,0:00:43.04,Cap,,0,0,0,,זה {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}לא{\r} יעניין
-Dialogue: 0,0:00:43.04,0:00:43.36,Cap,,0,0,0,,זה לא {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}יעניין{\r}
-Dialogue: 0,0:00:43.36,0:00:43.56,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אף{\r} אחד
-Dialogue: 0,0:00:43.56,0:00:44.01,Cap,,0,0,0,,אף {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אחד{\r}
-Dialogue: 0,0:00:44.01,0:00:44.23,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}העין{\r} שלי ישר
-Dialogue: 0,0:00:44.23,0:00:44.37,Cap,,0,0,0,,העין {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}שלי{\r} ישר
-Dialogue: 0,0:00:44.37,0:00:44.65,Cap,,0,0,0,,העין שלי {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}ישר{\r}
-Dialogue: 0,0:00:44.65,0:00:45.09,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}נדלקת{\r} על זה
-Dialogue: 0,0:00:45.09,0:00:45.17,Cap,,0,0,0,,נדלקת {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}על{\r} זה
-Dialogue: 0,0:00:45.17,0:00:45.38,Cap,,0,0,0,,נדלקת על {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}זה{\r}
-Dialogue: 0,0:00:45.38,0:00:45.94,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}ואני{\r} לא חושבת
-Dialogue: 0,0:00:45.94,0:00:46.04,Cap,,0,0,0,,ואני {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}לא{\r} חושבת
-Dialogue: 0,0:00:46.04,0:00:46.48,Cap,,0,0,0,,ואני לא {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}חושבת{\r}
-Dialogue: 0,0:00:46.48,0:00:46.72,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}שזה{\r} נכון לשווק
-Dialogue: 0,0:00:46.72,0:00:47.00,Cap,,0,0,0,,שזה {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}נכון{\r} לשווק
-Dialogue: 0,0:00:47.00,0:00:47.34,Cap,,0,0,0,,שזה נכון {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}לשווק{\r}
-Dialogue: 0,0:00:47.34,0:00:47.58,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}ככה{\r} עסק
-Dialogue: 0,0:00:47.58,0:00:48.01,Cap,,0,0,0,,ככה {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}עסק{\r}
-Dialogue: 0,0:00:48.01,0:00:48.50,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}לעמוד{\r} מאחורי דמות
-Dialogue: 0,0:00:48.50,0:00:49.02,Cap,,0,0,0,,לעמוד {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}מאחורי{\r} דמות
-Dialogue: 0,0:00:49.02,0:00:49.30,Cap,,0,0,0,,לעמוד מאחורי {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}דמות{\r}
-Dialogue: 0,0:00:49.30,0:00:49.68,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}כזאת{\r}
-Dialogue: 0,0:00:49.68,0:00:49.99,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}בדרך{\r} כלל
-Dialogue: 0,0:00:49.99,0:00:50.42,Cap,,0,0,0,,בדרך {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}כלל{\r}
-Dialogue: 0,0:00:50.42,0:00:50.98,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}לסרטונים{\r} כאלה שאני
-Dialogue: 0,0:00:50.98,0:00:51.50,Cap,,0,0,0,,לסרטונים {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}כאלה{\r} שאני
-Dialogue: 0,0:00:51.50,0:00:51.70,Cap,,0,0,0,,לסרטונים כאלה {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}שאני{\r}
-Dialogue: 0,0:00:51.70,0:00:52.10,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}נשארת{\r} בהם
-Dialogue: 0,0:00:52.10,0:00:52.40,Cap,,0,0,0,,נשארת {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}בהם{\r}
-Dialogue: 0,0:00:52.40,0:00:52.50,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}זה{\r} סרטונים של
-Dialogue: 0,0:00:52.50,0:00:52.96,Cap,,0,0,0,,זה {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}סרטונים{\r} של
-Dialogue: 0,0:00:52.96,0:00:53.14,Cap,,0,0,0,,זה סרטונים {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}של{\r}
-Dialogue: 0,0:00:53.14,0:00:53.54,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אנשים{\r} שמעבירים לי
-Dialogue: 0,0:00:53.54,0:00:54.04,Cap,,0,0,0,,אנשים {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}שמעבירים{\r} לי
-Dialogue: 0,0:00:54.04,0:00:54.12,Cap,,0,0,0,,אנשים שמעבירים {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}לי{\r}
-Dialogue: 0,0:00:54.12,0:00:54.42,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}מידע{\r} שאני רוצה
-Dialogue: 0,0:00:54.42,0:00:54.66,Cap,,0,0,0,,מידע {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}שאני{\r} רוצה
-Dialogue: 0,0:00:54.66,0:00:55.15,Cap,,0,0,0,,מידע שאני {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}רוצה{\r}
-Dialogue: 0,0:00:55.15,0:00:55.63,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אותו{\r} דבר גם
-Dialogue: 0,0:00:55.63,0:00:56.03,Cap,,0,0,0,,אותו {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}דבר{\r} גם
-Dialogue: 0,0:00:56.03,0:00:56.45,Cap,,0,0,0,,אותו דבר {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}גם{\r}
-Dialogue: 0,0:00:56.45,0:00:57.81,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}לתוכן{\r} ש-AI כותב
-Dialogue: 0,0:00:57.81,0:00:58.98,Cap,,0,0,0,,לתוכן {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}ש-AI{\r} כותב
-Dialogue: 0,0:00:58.98,0:00:59.61,Cap,,0,0,0,,לתוכן ש-AI {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}כותב{\r}
-Dialogue: 0,0:00:59.61,0:01:00.25,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}AI{\r}
-Dialogue: 0,0:01:00.25,0:01:00.61,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אפשר{\r} לאמן אותו
-Dialogue: 0,0:01:00.61,0:01:00.99,Cap,,0,0,0,,אפשר {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}לאמן{\r} אותו
-Dialogue: 0,0:01:00.99,0:01:01.25,Cap,,0,0,0,,אפשר לאמן {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אותו{\r}
-Dialogue: 0,0:01:01.25,0:01:02.03,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}לרשום{\r} כמוך
-Dialogue: 0,0:01:02.03,0:01:02.59,Cap,,0,0,0,,לרשום {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}כמוך{\r}
-Dialogue: 0,0:01:02.59,0:01:02.95,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אבל{\r} בסופו של
-Dialogue: 0,0:01:02.95,0:01:03.23,Cap,,0,0,0,,אבל {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}בסופו{\r} של
-Dialogue: 0,0:01:03.23,0:01:03.31,Cap,,0,0,0,,אבל בסופו {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}של{\r}
-Dialogue: 0,0:01:03.31,0:01:03.51,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}דבר{\r}
-Dialogue: 0,0:01:03.51,0:01:03.75,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אם{\r} אתה לא
-Dialogue: 0,0:01:03.75,0:01:03.97,Cap,,0,0,0,,אם {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אתה{\r} לא
-Dialogue: 0,0:01:03.97,0:01:04.13,Cap,,0,0,0,,אם אתה {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}לא{\r}
-Dialogue: 0,0:01:04.13,0:01:04.31,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}יודע{\r} מה אתה
-Dialogue: 0,0:01:04.31,0:01:04.53,Cap,,0,0,0,,יודע {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}מה{\r} אתה
-Dialogue: 0,0:01:04.53,0:01:04.71,Cap,,0,0,0,,יודע מה {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אתה{\r}
-Dialogue: 0,0:01:04.71,0:01:04.99,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}רוצה{\r} להעביר
-Dialogue: 0,0:01:04.99,0:01:05.44,Cap,,0,0,0,,רוצה {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}להעביר{\r}
-Dialogue: 0,0:01:05.44,0:01:05.66,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}ה-AI{\r} לא יעזור
-Dialogue: 0,0:01:05.66,0:01:05.86,Cap,,0,0,0,,ה-AI {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}לא{\r} יעזור
-Dialogue: 0,0:01:05.86,0:01:06.16,Cap,,0,0,0,,ה-AI לא {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}יעזור{\r}
-Dialogue: 0,0:01:06.16,0:01:06.47,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}פה{\r}
-Dialogue: 0,0:01:06.47,0:01:06.59,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}אז{\r} זה מה
-Dialogue: 0,0:01:06.59,0:01:06.65,Cap,,0,0,0,,אז {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}זה{\r} מה
-Dialogue: 0,0:01:06.65,0:01:06.77,Cap,,0,0,0,,אז זה {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}מה{\r}
-Dialogue: 0,0:01:06.77,0:01:07.17,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}שרציתי{\r} להגיד להיום
-Dialogue: 0,0:01:07.17,0:01:07.59,Cap,,0,0,0,,שרציתי {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}להגיד{\r} להיום
-Dialogue: 0,0:01:07.59,0:01:08.32,Cap,,0,0,0,,שרציתי להגיד {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}להיום{\r}
-Dialogue: 0,0:01:08.32,0:01:08.80,Cap,,0,0,0,,{\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}ותעקבו{\r} לחלק הבא
-Dialogue: 0,0:01:08.80,0:01:09.04,Cap,,0,0,0,,ותעקבו {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}לחלק{\r} הבא
-Dialogue: 0,0:01:09.04,0:01:09.38,Cap,,0,0,0,,ותעקבו לחלק {\c&H00201E7A&\3c&H00FFFFFF&\bord4\fs104}הבא{\r}
+Dialogue: 3,0:00:00.00,0:00:03.30,Day,,0,0,0,,{\move(540,240,540,210,2900,3200)\blur12\fscx60\fscy60\alpha&HFF&\t(0,300,\fscx108\fscy108\alpha&H00&)\t(300,450,\fscx100\fscy100)\t(2900,3200,\fscx90\fscy90\alpha&HFF&)}יום 4
+Dialogue: 1,0:00:00.00,0:00:03.30,Shape,,0,0,0,,{\pos(261,411)\c&H000000&\alpha&HB0&\blur14\clip(818,373,818,558)\t(250,600,0.5,\clip(261,373,818,558))\t(2800,3100,2,\clip(818,373,818,558))\p1}m 0 0 l 557 0 557 125 0 125{\p0}
+Dialogue: 2,0:00:00.00,0:00:03.30,Shape,,0,0,0,,{\pos(261,403)\clip(818,373,818,558)\t(250,600,0.5,\clip(261,373,818,558))\t(2800,3100,2,\clip(818,373,818,558))\p1}m 0 0 l 557 0 557 125 0 125{\p0}
+Dialogue: 4,0:00:00.45,0:00:03.30,BoxT,,0,0,0,,{\move(540,443,540,423,0,300)\alpha&HFF&\t(0,300,\alpha&H00&)\clip(261,373,818,558)\t(2350,2650,2,\clip(818,373,818,558))}‏AI כן, אוואטר לא
+Dialogue: 0,0:00:00.00,0:00:01.16,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}יום{\r} מספר 4
+Dialogue: 0,0:00:01.16,0:00:02.36,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}מתוך 30 שאני
+Dialogue: 0,0:00:02.36,0:00:03.06,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}מדברת למצלמה ומנסה
+Dialogue: 0,0:00:03.06,0:00:03.94,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}מדברת {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}למצלמה{\r} ומנסה
+Dialogue: 0,0:00:03.94,0:00:04.52,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}לנתח את השיווק
+Dialogue: 0,0:00:04.52,0:00:05.20,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}לנתח את {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}השיווק{\r}
+Dialogue: 0,0:00:05.20,0:00:05.34,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}של העסק שלי
+Dialogue: 0,0:00:05.34,0:00:06.01,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}של {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}העסק{\r} שלי
+Dialogue: 0,0:00:06.01,0:00:06.36,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}מלא שאלו אותי
+Dialogue: 0,0:00:06.36,0:00:06.84,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}מלא {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}שאלו{\r} אותי
+Dialogue: 0,0:00:06.84,0:00:06.90,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}את מתעסקת עם
+Dialogue: 0,0:00:06.90,0:00:07.44,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}את {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}מתעסקת{\r} עם
+Dialogue: 0,0:00:07.44,0:00:07.96,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}כל ה-AI וכל
+Dialogue: 0,0:00:07.96,0:00:08.44,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}כל ה-AI {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}וכל{\r}
+Dialogue: 0,0:00:08.44,0:00:08.62,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}זה
+Dialogue: 0,0:00:08.62,0:00:09.35,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}למה{\r} את לא
+Dialogue: 0,0:00:09.35,0:00:10.27,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}משתמשת{\r} ב-AI?
+Dialogue: 0,0:00:10.27,0:00:11.15,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}אז אני ממש
+Dialogue: 0,0:00:11.15,0:00:12.18,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}משתמשת{\r} ב-AI
+Dialogue: 0,0:00:12.18,0:00:13.00,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}אני לא חושבת
+Dialogue: 0,0:00:13.00,0:00:13.52,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}אני לא {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}חושבת{\r}
+Dialogue: 0,0:00:13.52,0:00:14.26,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}שזה נכון לתת
+Dialogue: 0,0:00:14.26,0:00:15.55,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}שזה {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}נכון{\r} לתת
+Dialogue: 0,0:00:15.55,0:00:16.48,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}ל-AI את כל
+Dialogue: 0,0:00:16.48,0:00:17.29,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}השיווק{\r} שלך
+Dialogue: 0,0:00:17.29,0:00:17.83,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}יש מלא שיטות
+Dialogue: 0,0:00:17.83,0:00:18.13,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}יש מלא {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}שיטות{\r}
+Dialogue: 0,0:00:18.13,0:00:19.22,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}להשתמש{\r} ב-AI בשביל
+Dialogue: 0,0:00:19.22,0:00:20.04,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}השיווק{\r} של העסק
+Dialogue: 0,0:00:20.04,0:00:20.70,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}זה לעשות אוואטר
+Dialogue: 0,0:00:20.70,0:00:21.22,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}זה לעשות {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}אוואטר{\r}
+Dialogue: 0,0:00:21.22,0:00:21.54,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}של עצמך
+Dialogue: 0,0:00:21.54,0:00:22.06,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}של {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}עצמך{\r}
+Dialogue: 0,0:00:22.06,0:00:22.94,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}ואני{\r} פשוט לא
+Dialogue: 0,0:00:22.94,0:00:23.78,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}מאמינה{\r} בזה
+Dialogue: 0,0:00:23.78,0:00:24.38,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}כי אני חושבת
+Dialogue: 0,0:00:24.38,0:00:24.70,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}כי אני {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}חושבת{\r}
+Dialogue: 0,0:00:24.70,0:00:25.78,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}שבסופו{\r} של דבר
+Dialogue: 0,0:00:25.78,0:00:26.10,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}בן אדם זה
+Dialogue: 0,0:00:26.10,0:00:26.48,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}בן {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}אדם{\r} זה
+Dialogue: 0,0:00:26.48,0:00:27.11,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}אנרגיה
+Dialogue: 0,0:00:27.11,0:00:28.29,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}ולאוואטר{\r} AI אין
+Dialogue: 0,0:00:28.29,0:00:28.53,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}שום אנרגיה
+Dialogue: 0,0:00:28.53,0:00:29.05,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}שום {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}אנרגיה{\r}
+Dialogue: 0,0:00:29.05,0:00:29.37,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}הוא לא יכול
+Dialogue: 0,0:00:29.37,0:00:29.86,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}הוא לא {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}יכול{\r}
+Dialogue: 0,0:00:29.86,0:00:31.60,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}להעביר{\r} שום רגשות
+Dialogue: 0,0:00:31.60,0:00:32.93,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}שום עניין{\r} באמת
+Dialogue: 0,0:00:32.93,0:00:33.53,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}עכשיו זה מגניב
+Dialogue: 0,0:00:33.53,0:00:33.91,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}עכשיו זה {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}מגניב{\r}
+Dialogue: 0,0:00:33.91,0:00:35.99,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}אנשים{\r} וזה יחסית
+Dialogue: 0,0:00:35.99,0:00:36.33,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}חדש
+Dialogue: 0,0:00:36.33,0:00:37.07,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}למרות{\r} שכבר זה
+Dialogue: 0,0:00:37.07,0:00:37.39,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}מתחיל להימאס
+Dialogue: 0,0:00:37.39,0:00:37.99,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}מתחיל {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}להימאס{\r}
+Dialogue: 0,0:00:37.99,0:00:38.45,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}אבל בסופו של
+Dialogue: 0,0:00:38.45,0:00:38.79,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}אבל {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}בסופו{\r} של
+Dialogue: 0,0:00:38.79,0:00:39.03,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}דבר
+Dialogue: 0,0:00:39.03,0:00:39.27,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}שכל הפיד שלכם
+Dialogue: 0,0:00:39.27,0:00:39.81,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}שכל {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}הפיד{\r} שלכם
+Dialogue: 0,0:00:39.81,0:00:40.30,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}יהיה בדמויות של
+Dialogue: 0,0:00:40.30,0:00:41.04,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}יהיה {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}בדמויות{\r} של
+Dialogue: 0,0:00:41.04,0:00:42.32,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}אוואטרים{\r} של AI
+Dialogue: 0,0:00:42.32,0:00:43.04,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}זה לא יעניין
+Dialogue: 0,0:00:43.04,0:00:43.36,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}זה לא {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}יעניין{\r}
+Dialogue: 0,0:00:43.36,0:00:43.56,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}אף אחד
+Dialogue: 0,0:00:43.56,0:00:44.01,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}אף {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}אחד{\r}
+Dialogue: 0,0:00:44.01,0:00:44.65,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}העין{\r} שלי ישר
+Dialogue: 0,0:00:44.65,0:00:45.38,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}נדלקת{\r} על זה
+Dialogue: 0,0:00:45.38,0:00:46.04,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}ואני לא חושבת
+Dialogue: 0,0:00:46.04,0:00:46.48,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}ואני לא {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}חושבת{\r}
+Dialogue: 0,0:00:46.48,0:00:47.00,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}שזה נכון לשווק
+Dialogue: 0,0:00:47.00,0:00:47.34,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}שזה נכון {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}לשווק{\r}
+Dialogue: 0,0:00:47.34,0:00:47.58,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}ככה עסק
+Dialogue: 0,0:00:47.58,0:00:48.01,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}ככה {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}עסק{\r}
+Dialogue: 0,0:00:48.01,0:00:48.50,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}לעמוד מאחורי דמות
+Dialogue: 0,0:00:48.50,0:00:49.30,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}לעמוד {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}מאחורי{\r} דמות
+Dialogue: 0,0:00:49.30,0:00:49.68,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}כזאת
+Dialogue: 0,0:00:49.68,0:00:50.42,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}בדרך{\r} כלל
+Dialogue: 0,0:00:50.42,0:00:51.70,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}לסרטונים{\r} כאלה שאני
+Dialogue: 0,0:00:51.70,0:00:52.40,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}נשארת{\r} בהם
+Dialogue: 0,0:00:52.40,0:00:52.50,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}זה סרטונים של
+Dialogue: 0,0:00:52.50,0:00:53.14,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}זה {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}סרטונים{\r} של
+Dialogue: 0,0:00:53.14,0:00:53.54,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}אנשים שמעבירים לי
+Dialogue: 0,0:00:53.54,0:00:54.12,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}אנשים {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}שמעבירים{\r} לי
+Dialogue: 0,0:00:54.12,0:00:55.15,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}מידע{\r} שאני רוצה
+Dialogue: 0,0:00:55.15,0:00:56.45,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}אותו דבר גם
+Dialogue: 0,0:00:56.45,0:00:59.61,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}לתוכן{\r} ש-AI כותב
+Dialogue: 0,0:00:59.61,0:01:00.25,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}AI
+Dialogue: 0,0:01:00.25,0:01:01.25,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}אפשר{\r} לאמן אותו
+Dialogue: 0,0:01:01.25,0:01:02.59,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}לרשום{\r} כמוך
+Dialogue: 0,0:01:02.59,0:01:02.95,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}אבל בסופו של
+Dialogue: 0,0:01:02.95,0:01:03.31,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}אבל {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}בסופו{\r} של
+Dialogue: 0,0:01:03.31,0:01:03.51,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}דבר
+Dialogue: 0,0:01:03.51,0:01:03.75,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}אם אתה לא
+Dialogue: 0,0:01:03.75,0:01:04.13,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}אם {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}אתה{\r} לא
+Dialogue: 0,0:01:04.13,0:01:04.71,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}יודע{\r} מה אתה
+Dialogue: 0,0:01:04.71,0:01:04.99,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}רוצה להעביר
+Dialogue: 0,0:01:04.99,0:01:05.44,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}רוצה {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}להעביר{\r}
+Dialogue: 0,0:01:05.44,0:01:05.86,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}ה-AI לא יעזור
+Dialogue: 0,0:01:05.86,0:01:06.16,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5}ה-AI לא {\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}יעזור{\r}
+Dialogue: 0,0:01:06.16,0:01:06.47,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}פה
+Dialogue: 0,0:01:06.47,0:01:06.77,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}אז זה מה
+Dialogue: 0,0:01:06.77,0:01:08.32,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}שרציתי{\r} להגיד להיום
+Dialogue: 0,0:01:08.32,0:01:09.38,Cap,,0,0,0,,{\pos(540,1306)\blur1.5\bord5\fscx85\fscy85\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}{\c&H002E33B5&\3c&H00D3E6F3&\3a&H00&\bord6\blur0\fscx100\fscy100\t(0,120,\fscx115\fscy115)\t(120,240,\fscx108\fscy108)}ותעקבו{\r} לחלק הבא
