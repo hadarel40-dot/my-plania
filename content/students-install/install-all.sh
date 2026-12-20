@@ -63,6 +63,9 @@ add ayghri/i-have-adhd
 # בונוס: מוצא ומתקין סקילים חדשים לפי בקשה
 add vercel-labs/skills --skill find-skills
 
+# בונוס: מסמכים בעברית מימין לשמאל (PDF, Word, מצגות)
+add hadarel40-dot/my-plania --skill rtl-hebrew-docs
+
 # בונוס: CodeBurn, לראות לאן הטוקנים הולכים (npx codeburn)
 plugin getagentseal/codeburn codeburn@codeburn
 
