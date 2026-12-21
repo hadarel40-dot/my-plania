@@ -14,6 +14,8 @@ the repo copy directly). Write any voice updates back to the repo copy, and do t
 
 All Instagram output is in Hebrew.
 
+Carousels: always show Hadarel 4 different design versions first (cover + one inner slide each) and build the full carousel only after she picks one. Avoid boxy layouts (photo on top, color band below). See `content/weekly/feedback.md`.
+
 ## Publishing to Instagram (Muse / בוס)
 
 Claude never posts. Boss (Muse) publishes to hadarelifergan from Drive, only with Hadarel's explicit approval of
