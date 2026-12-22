@@ -1,6 +1,6 @@
 # רילס לספרים, 22.12.2026
 
-- `dihi-then-watch.mp4`, `fitb-what-do-you-sing.mp4`: סצנות עם דמויות מדברות (Canva), נבנות עם `scene_finish.py`
+- `dihi-then-watch.mp4`, `fitb-what-do-you-sing.mp4`, `dihi-play-a-game.mp4`, `fitb-i-have-a-name.mp4`: סצנות עם דמויות מדברות (Canva), נבנות עם `scene_finish.py`
 - `dihi-piece-of-truth.mp4`, `fitb-nobody-looking.mp4`: ציטוט מילה אחרי מילה, נבנים עם `word_quotes.py`. בלי סאונד, מוסיפים מוזיקה באינסטגרם
 
 ## Captions
@@ -25,6 +25,30 @@ He was bleeding. She gave him her mother's handkerchief.
 And then he asked her something nobody in Los Angeles ever had.
 
 What do you sing when nobody's paying you?
+
+Sunset Strip, 1966. Flowers in the Barrel is now on Amazon Kindle 🌼
+Link in bio.
+
+#historicalromance #1960s #kindlebooks
+```
+
+### dihi-play-a-game
+```
+One question a night. Only the truth.
+She asked how he knew her name. She wasn't ready for the answer.
+
+Would you have asked a second question?
+
+Don't Invite Him In, a slow burn small-town thriller, is now on Amazon Kindle 🕯️
+Link in bio.
+
+#slowburn #romanticsuspense #kindlebooks
+```
+
+### fitb-i-have-a-name
+```
+He called her Bakersfield. She didn't tell him her name.
+He left her his.
 
 Sunset Strip, 1966. Flowers in the Barrel is now on Amazon Kindle 🌼
 Link in bio.

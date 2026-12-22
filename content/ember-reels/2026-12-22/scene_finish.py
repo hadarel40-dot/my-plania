@@ -14,6 +14,13 @@ SCENES = {
     'fitb-what-do-you-sing': ('cover-fitb.jpg', [
         (0.0, 0.95, "You're bleeding."), (1.0, 1.66, "I know."), (2.25, 3.45, "It'll get dirty."),
         (3.8, 5.3, "Then it'll get dirty."), (7.7, 8.95, "What do you sing,"), (9.1, 10.5, "when nobody's paying you?")]),
+    'dihi-play-a-game': ('cover-dihi.jpg', [
+        (1.05, 2.35, "I want to play a game."), (3.0, 4.05, "I don't play games."), (4.25, 5.4, "One question."),
+        (5.65, 6.9, "Only the truth."), (7.3, 8.75, "How did you know my name?"), (9.4, 11.1, "I saw a picture of you once."),
+        (11.9, 13.05, "A long time ago.")]),
+    'fitb-i-have-a-name': ('cover-fitb.jpg', [
+        (1.15, 2.8, "Take care of yourself,\nBakersfield."), (3.5, 4.6, "I have a name."), (5.35, 6.35, "I'm sure you do."),
+        (7.1, 8.6, "But you didn't tell me\nwhat it is."), (9.3, 10.95, "You didn't tell me yours either."), (12.75, 13.6, "Eli.")]),
 }
 
 
