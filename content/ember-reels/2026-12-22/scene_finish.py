@@ -1,0 +1,48 @@
+"""Finish the Canva scenes: burned-in subtitles + Amazon Kindle end card.
+Input: <name>-raw.mp4. Output: <name>.mp4 (1080x1920). Run: python3 scene_finish.py [name ...]
+"""
+import os, sys, subprocess, tempfile
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+from word_quotes import HERE, W, H, font, end_card
+END = 3.8
+
+SCENES = {
+    'dihi-then-watch': ('cover-dihi.jpg', [
+        (0.4, 1.9, "You don't dance."), (1.9, 3.4, "I don't dance."), (3.6, 5.4, "Then watch."),
+        (8.1, 9.6, "Nora. Stop."), (9.6, 10.4, "Why?"), (10.4, 12.2, "Because I'm not a saint.")]),
+    'fitb-what-do-you-sing': ('cover-fitb.jpg', [
+        (0.4, 2.0, "You're bleeding."), (2.0, 3.3, "I know."), (3.6, 5.4, "It'll get dirty."),
+        (5.4, 7.4, "Then it'll get dirty."), (8.2, 11.8, "What do you sing,\nwhen nobody's paying you?")]),
+}
+
+
+def sub_png(text, path):
+    f = font('PlayfairDisplay', 62, 600); lay = Image.new('RGBA', (W, H)); sh = lay.copy()
+    d, ds = ImageDraw.Draw(lay), ImageDraw.Draw(sh); lines = text.replace("'", '’').split('\n'); y = int(H * .70) - 41 * len(lines)
+    for ln in lines:
+        x = W / 2 - f.getlength(ln) / 2
+        ds.text((x, y + 4), ln, font=f, fill=(0, 0, 0, 255), stroke_width=7, stroke_fill=(0, 0, 0, 255))
+        d.text((x, y), ln, font=f, fill=(255, 255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0, 255)); y += 82
+    sh = sh.filter(ImageFilter.GaussianBlur(9)); sh.alpha_composite(lay); sh.save(path)
+
+
+def finish(name):
+    cover, subs = SCENES[name]; raw = f'{HERE}/{name}-raw.mp4'; out = f'{HERE}/{name}.mp4'; tmp = tempfile.mkdtemp()
+    dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=duration', '-of', 'csv=p=0', raw]).decode().strip().strip(','))
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(dur - .15), '-i', raw, '-frames:v', '1', '-vf', f'scale={W}:{H}', f'{tmp}/last.png'], check=True)
+    Image.fromarray(end_card(np.asarray(Image.open(f'{tmp}/last.png').convert('RGB')), cover)).save(f'{tmp}/end.png')
+    inp = ['-i', raw, '-loop', '1', '-t', str(END), '-i', f'{tmp}/end.png']
+    ch = f'[0:v]scale={W}:{H}:flags=lanczos,setsar=1,fps=30[v0]'
+    for i, (a, b, t) in enumerate(subs):
+        sub_png(t, f'{tmp}/s{i}.png'); inp += ['-loop', '1', '-framerate', '30', '-t', str(dur), '-i', f'{tmp}/s{i}.png']
+        ch += f";[{i+2}:v]format=rgba,fade=t=in:st={a}:d=0.12:alpha=1,fade=t=out:st={b-.12}:d=0.12:alpha=1[o{i}];[v{i}][o{i}]overlay=0:0:enable='between(t,{a},{b})'[v{i+1}]"
+    ch += (f';[1:v]setsar=1,fps=30,format=yuv420p,fade=t=in:st=0:d=0.5[ec];[v{len(subs)}]format=yuv420p[vm];[vm][ec]concat=n=2:v=1:a=0[vo]'
+           f';[0:a]apad=pad_dur={END},afade=t=out:st={dur-.3}:d={END-1}[ao]')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *inp, '-filter_complex', ch, '-map', '[vo]', '-map', '[ao]', '-c:v', 'libx264', '-crf', '19',
+                    '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-t', str(dur + END), '-movflags', '+faststart', out], check=True)
+    print('ok', out)
+
+
+if __name__ == '__main__':
+    for n in sys.argv[1:] or SCENES: finish(n)
