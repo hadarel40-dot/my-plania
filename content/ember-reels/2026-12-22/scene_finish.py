@@ -9,11 +9,11 @@ END = 3.8
 
 SCENES = {
     'dihi-then-watch': ('cover-dihi.jpg', [
-        (0.4, 1.9, "You don't dance."), (1.9, 3.4, "I don't dance."), (3.6, 5.4, "Then watch."),
-        (8.1, 9.6, "Nora. Stop."), (9.6, 10.4, "Why?"), (10.4, 12.2, "Because I'm not a saint.")]),
+        (0.25, 1.5, "You don't dance."), (1.95, 3.05, "I don't dance."), (3.15, 4.6, "Then watch."),
+        (8.6, 9.6, "Nora."), (9.7, 10.5, "Stop."), (10.55, 11.35, "Why?"), (11.5, 12.7, "Because I'm not a saint.")]),
     'fitb-what-do-you-sing': ('cover-fitb.jpg', [
-        (0.4, 2.0, "You're bleeding."), (2.0, 3.3, "I know."), (3.6, 5.4, "It'll get dirty."),
-        (5.4, 7.4, "Then it'll get dirty."), (8.2, 11.8, "What do you sing,\nwhen nobody's paying you?")]),
+        (0.85, 2.0, "You're bleeding."), (2.5, 3.35, "I know."), (3.95, 5.2, "It'll get dirty."),
+        (5.35, 7.0, "Then it'll get dirty."), (9.15, 10.6, "What do you sing,"), (10.7, 12.35, "when nobody's paying you?")]),
 }
 
 
