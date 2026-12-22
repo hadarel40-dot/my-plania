@@ -12,8 +12,8 @@ SCENES = {
         (0.25, 1.5, "You don't dance."), (1.95, 3.05, "I don't dance."), (3.15, 4.6, "Then watch."),
         (8.6, 9.6, "Nora."), (9.7, 10.5, "Stop."), (10.55, 11.35, "Why?"), (11.5, 12.7, "Because I'm not a saint.")]),
     'fitb-what-do-you-sing': ('cover-fitb.jpg', [
-        (0.85, 2.0, "You're bleeding."), (2.5, 3.35, "I know."), (3.95, 5.2, "It'll get dirty."),
-        (5.35, 7.0, "Then it'll get dirty."), (9.15, 10.6, "What do you sing,"), (10.7, 12.35, "when nobody's paying you?")]),
+        (0.0, 0.95, "You're bleeding."), (1.0, 1.66, "I know."), (2.25, 3.45, "It'll get dirty."),
+        (3.8, 5.3, "Then it'll get dirty."), (7.7, 8.95, "What do you sing,"), (9.1, 10.5, "when nobody's paying you?")]),
 }
 
 
