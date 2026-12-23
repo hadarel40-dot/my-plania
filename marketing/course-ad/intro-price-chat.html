@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Assistant:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#E5D9CF;--wine:#5D1519;--rose:#C9A0A4;--paper:#F3ECE6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Assistant',sans-serif}
+#flyer{width:1080px;height:1350px;background:var(--cream);color:var(--wine);position:relative;overflow:hidden}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(93,21,25,.10) 2px,transparent 2.5px);background-size:34px 34px}
+b{font-weight:800}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.top{position:relative;display:flex;justify-content:space-between;align-items:center;padding:34px 64px 0}
+.bsd{font-size:22px;font-weight:700}
+.logo{width:160px}
+.hdr{position:relative;text-align:center;margin-top:10px}
+.hdr .tag{display:inline-block;border:3px solid var(--wine);padding:4px 18px;font-weight:800;font-size:24px;border-radius:6px}
+.hdr h1{font-family:'Suez One',serif;font-weight:400;font-size:62px;line-height:1.05;margin-top:14px}
+.hdr h1 u{text-decoration:none;background:linear-gradient(transparent 62%,var(--rose) 62%)}
+
+.chat{position:relative;margin:40px 64px 0;display:flex;flex-direction:column;gap:26px}
+.m{max-width:74%;padding:16px 24px 26px;border-radius:26px;font-size:31px;font-weight:600;line-height:1.35;position:relative;box-shadow:0 6px 0 rgba(93,21,25,.12)}
+.m .t{position:absolute;bottom:6px;left:20px;font-size:17px;font-weight:700;opacity:.55}
+.in{align-self:flex-start;background:#fff;border-top-right-radius:6px}
+.out{align-self:flex-end;background:var(--wine);color:var(--cream);border-top-left-radius:6px}
+.out .t:after{content:" ✓✓";color:var(--rose);opacity:1}
+.big{display:inline-block;margin-top:6px;background:var(--cream);color:var(--wine);font-family:'Suez One',serif;font-weight:400;font-size:66px;line-height:1.1;padding:2px 26px 12px;border-radius:14px;transform:rotate(-2deg)}
+.list{list-style:none;margin-top:4px}
+.list li{padding-right:22px;position:relative;font-weight:500}
+.list li:before{content:"";position:absolute;right:0;top:20px;width:12px;height:3px;background:var(--rose)}
+.list b{color:#fff}
+.yes{font-family:'Suez One',serif;font-weight:400;font-size:54px;display:block;line-height:1.15}
+
+.stamp{position:absolute;left:40px;top:640px;width:180px;height:180px;border-radius:50%;border:4px dashed var(--wine);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:27px;line-height:1.15;transform:rotate(-14deg);background:var(--paper)}
+
+.foot{position:absolute;left:0;right:0;bottom:0;background:var(--wine);color:var(--cream);text-align:center;padding:24px 0 28px}
+.foot .reg{font-family:'Suez One',serif;font-size:34px}
+.foot .sep{opacity:.5;margin:0 12px}
+</style>
+</head>
+<body>
+<section id="flyer">
+  <div class="dots"></div>
+  <div class="top"><span class="bsd">בס"ד</span><img class="logo" src="logo.png" alt="Plania's"></div>
+  <div class="hdr">
+    <span class="tag">קורס AI לבעלות עסקים</span>
+    <h1>השאלות <u>שהכי שואלים אותי</u></h1>
+  </div>
+
+  <div class="chat">
+    <div class="m in">ראיתי את הקורס שלך. כמה זה עולה?<span class="t">20:14</span></div>
+    <div class="m out">עכשיו בדיוק הזמן. מתחילות<br><span class="big">במחירי היכרות</span><br>מחיר מיוחד לנרשמות הראשונות.<span class="t">20:15</span></div>
+    <div class="m in">ומה יוצאים איתו בסוף?<span class="t">20:15</span></div>
+    <div class="m out"><ul class="list">
+      <li><b>Claude מוכן לעבודה</b> ומותאם לעסק שלך</li>
+      <li><b>אתר או מוצר דיגיטלי</b> שהעסק צריך</li>
+      <li><b>עריכת פוסטים וסרטונים</b> לבד</li>
+      <li><b>קבוצת וואטסאפ לשאלות</b> במשך חודש</li></ul><span class="t">20:16</span></div>
+    <div class="m in">אנחנו כמה בעלות עסקים. אפשר להזמין אותך?<span class="t">20:17</span></div>
+    <div class="m out"><span class="yes">כן, באמת!</span>הזמינו אותי, ואעביר לכן את הקורס.<span class="t">20:17</span></div>
+  </div>
+
+  <div class="foot"><div class="reg">לפרטים: <span class="ltr">053-9306048</span><span class="sep">|</span>ההרשמה בקישור המצורף</div></div>
+</section>
+</body>
+</html>
