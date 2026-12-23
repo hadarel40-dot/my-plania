@@ -37,3 +37,18 @@ Flowers in the Barrel, a 1960s forbidden love story, is on Amazon Kindle. Link i
 
 #historicalromance #forbiddenlove #angstyromance #kindlebooks #booktok
 ```
+
+### dihi-now-you-know
+```
+The first time, he was the one who stopped.
+This time, she did.
+
+"Not tonight."
+
+Did he deserve it? 🖤
+
+Don't Invite Him In, a slow burn small-town romance with a dark secret, is on Amazon Kindle. Link in bio.
+
+#slowburn #darkromance #romanticsuspense #kindlebooks #booktok
+```
+בסגנון של "Not tonight" (הסרטון שהכי עבד, 1.2K צפיות): מעט מילים, מבטים, כמעט נשיקה. בלי טקסט פתיחה.
