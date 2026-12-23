@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Assistant:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#E5D9CF;--wine:#5D1519;--rose:#C9A0A4;--paper:#EFE6DE}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Assistant','Noto Color Emoji',sans-serif}
+#flyer{width:1080px;height:1350px;background:var(--cream);color:var(--wine);position:relative;overflow:hidden}
+.wall{position:absolute;inset:0;background-image:radial-gradient(rgba(93,21,25,.09) 2px,transparent 2.5px);background-size:34px 34px}
+b{font-weight:800}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+.bar{position:relative;background:var(--wine);color:var(--cream);display:flex;align-items:center;gap:22px;padding:20px 44px 18px}
+.av{width:84px;height:84px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;flex:none}
+.av img{width:74px}
+.who{flex:1}
+.who .n{font-family:'Suez One',serif;font-size:36px;line-height:1.1}
+.who .s{font-size:23px;font-weight:600;color:var(--rose);margin-top:2px}
+.bsd{font-size:20px;font-weight:700;align-self:flex-start;opacity:.85}
+
+.chat{position:relative;padding:20px 44px 0;display:flex;flex-direction:column;gap:17px}
+.day{align-self:center;background:rgba(93,21,25,.1);font-size:20px;font-weight:700;padding:4px 18px;border-radius:12px;margin-bottom:2px}
+.m{max-width:78%;padding:11px 20px 22px;border-radius:22px;font-size:27px;font-weight:600;line-height:1.32;position:relative;box-shadow:0 4px 0 rgba(93,21,25,.10)}
+.m .t{position:absolute;bottom:3px;left:16px;font-size:15px;font-weight:700;opacity:.55}
+.in{align-self:flex-start;background:#fff}
+.out{align-self:flex-end;background:var(--wine);color:var(--cream)}
+.in.f{border-top-right-radius:6px}.out.f{border-top-left-radius:6px}
+.out .t:after{content:" ✓✓";color:var(--rose);opacity:1}
+.out b{color:#fff}
+.big{display:inline-block;margin:6px 0 2px;background:var(--cream);color:var(--wine);font-family:'Suez One',serif;font-weight:400;font-size:60px;line-height:1.1;padding:0 24px 10px;margin-bottom:14px;border-radius:14px;transform:rotate(-2deg);box-shadow:6px 7px 0 rgba(0,0,0,.25)}
+.yes{font-family:'Suez One',serif;font-weight:400;font-size:44px;line-height:1.1;display:block;padding-left:70px}
+.gap{height:4px}
+
+.input{position:absolute;left:0;right:0;bottom:0;background:var(--paper);padding:18px 34px 22px;display:flex;align-items:center;gap:18px;border-top:2px solid rgba(93,21,25,.12)}
+.field{flex:1;background:#fff;border-radius:40px;padding:14px 30px;font-size:29px;font-weight:700}
+.field .sep{opacity:.35;margin:0 10px}
+.send{width:76px;height:76px;border-radius:50%;background:var(--wine);flex:none;display:flex;align-items:center;justify-content:center}
+.send svg{width:36px;height:36px;transform:scaleX(-1)}
+</style>
+</head>
+<body>
+<section id="flyer">
+  <div class="wall"></div>
+  <div class="bar">
+    <div class="av"><img src="logo.png" alt="Plania's"></div>
+    <div class="who"><div class="n">הדראל · קורס AI לבעלות עסקים</div><div class="s">מקלידה...</div></div>
+    <span class="bsd">בס"ד</span>
+  </div>
+
+  <div class="chat">
+    <div class="m in f">היי! ראיתי את הקורס שלך ואני מתה לבוא. רק שאני ממש לא טכנולוגית... זה בכלל בשבילי? 🙈<span class="t">20:14</span></div>
+    <div class="m out f">בדיוק בשבילך! מתחילות ממש מהבסיס, בקבוצה קטנה ❤️<span class="t">20:15</span></div>
+    <div class="m in f">ומה אני יוצאת עם זה בסוף?<span class="t">20:15</span></div>
+    <div class="m out f">עם <b>Claude שמכיר את העסק שלך</b>, עם <b>אתר או מוצר דיגיטלי</b> שאת צריכה, ותדעי <b>לערוך פוסטים וסרטונים לבד</b>. ואחרי זה עוד חודש אני איתכן <b>בקבוצת וואטסאפ</b> לכל שאלה<span class="t">20:16</span></div>
+    <div class="m in f">וואו. אוקיי, וכמה זה? 😅<span class="t">20:16</span></div>
+    <div class="m out f">תפסת אותי בזמן. אנחנו מתחילות<br><span class="big">במחירי היכרות</span><span class="t">20:17</span></div>
+    <div class="m in f">רגע, ואם אני ועוד כמה חברות רוצות ללמוד ביחד?<span class="t">20:18</span></div>
+    <div class="m out f">אז פשוט תזמינו אותי, ואני מעבירה את הקורס לקבוצה שלכן 😊<span class="t">20:18</span></div>
+    <div class="m in f">באמת?!<span class="t">20:18</span></div>
+    <div class="m out f"><span class="yes">כן, באמת!</span><span class="t">20:19</span></div>
+  </div>
+
+  <div class="input">
+    <div class="field">לפרטים: <span class="ltr">053-9306048</span><span class="sep">|</span>ההרשמה בקישור המצורף</div>
+    <div class="send"><svg viewBox="0 0 24 24"><path d="M3 20.5 21 12 3 3.5l2.2 7L15 12l-9.8 1.5z" fill="#E5D9CF"/></svg></div>
+  </div>
+</section>
+</body>
+</html>
